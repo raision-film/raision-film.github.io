@@ -352,6 +352,16 @@ button.logo{justify-self:start;justify-content:flex-start}
 @media(max-width:365px){.navbtn{gap:3px}.navbtn .counter{padding:0 4px;font-size:.75rem}nav{gap:1px}.tags .tinyhide{font-size:.745rem}.smallrow{gap:5px}}
 @media(min-width:901px) and (max-height:830px){.hero{margin:17px 0;height:122px}.head{height:62px}.formtitle{padding:15px 0 13px}.totalrow{padding:15px 0 18px}.dist>.row{margin:10px 0 1px}.range-row{min-height:70px}.paper-overview{padding:18px 24px}.donut{height:135px;width:135px}.ratio-wrap{gap:14px;margin:13px 0}.paper-options>div{min-height:40px}.paper-options{padding:7px 0}.allocation{margin:11px 0}.tiny-note{margin-top:8px}}
 
+.smallrow{gap:18px}
+.smallrow .reorder{color:var(--teal);min-height:38px}
+@media(max-width:690px){.smallrow{gap:11px}.meta{gap:6px;flex-wrap:wrap}}
+@media(max-width:485px){
+ .smallrow:has(.reorder) .light[data-act="star"]{font-size:0;gap:0;min-width:28px}
+ .smallrow{gap:7px}
+ .meta:has(.reorder) .tags .tinyhide{display:none}
+ .smallrow .light.reorder{font-size:.86rem;gap:4px}
+}
+@media(max-width:355px){.smallrow .light.reorder svg{display:none}.smallrow{gap:4px}}
 </style>
 </head>
 <body>
@@ -582,7 +592,7 @@ function builderAction(a,n){
  const cfg=state.cfg;
  switch(a){
  case 'resume':setTab(3);return true;
- case 'defaults':state.cfg=configDefault();state.opt.shuffle=false;Object.values(state.sets).forEach(s=>s.perms={});break;
+ case 'defaults':state.cfg=configDefault();setShuffle(true);break;
  case 'size':changeSize(n);break;
  case 'autoFill':changeSize(cfg.total);break;
  case 'randomFill':{
@@ -598,7 +608,7 @@ function builderAction(a,n){
  }
  case 'syncsize':cfg.total=sumOf(cfg.counts);break;
  case 'mix':cfg.mix=!cfg.mix;break;
- case 'shuffleopts':state.opt.shuffle=!state.opt.shuffle;Object.values(state.sets).forEach(s=>s.perms={});break;
+ case 'shuffleopts':setShuffle(!state.opt.shuffle);break;
  case 'begin':{
   const prev=state.sets[3];
   if(prev&&Object.keys(prev.done).length<prev.list.length&&(Object.keys(prev.done).length||Object.keys(prev.drafts).length||Object.values(prev.multi).some(Boolean))){
@@ -649,7 +659,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const btn=(act,txt,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+attrs+'>'+txt+'</button>';
 const TYPES=['单选题','多选题','材料题','论述题'],NAMES=['题库练习','错题本','收藏','组卷练习'],MODES=['顺序练习','随机练习','背题模式'],LETTERS='ABCD';
 const all=bank.map((q,i)=>i),key='jounialisa-mayuan-2026-v1';
-const initial=()=>({tab:0,setup:true,wrong:[],stars:[],sets:{},opt:{dark:false,big:false,shuffle:false,auto:false},drafts:{}});
+const initial=()=>({tab:0,setup:true,wrong:[],stars:[],sets:{},opt:{dark:false,big:false,shuffle:true,auto:false},drafts:{}});
 let state=initial(),session,see=false,selected='',page=0,timeout,toastTime,modal='',status='all';
 const dialog=$('dialog'),PAGE=30;
 const offlineSrc='<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jounialisa · 马克思主义基本原理</title>'+document.getElementById('theme').outerHTML+'</head><body>'+[document.querySelector('header'),document.querySelector('main'),dialog,$('toast'),$('bank'),$('logic')].map(e=>e.outerHTML).join('')+'</body></html>';
@@ -677,11 +687,56 @@ function setTab(tab,init=false){
  
  prepare();paint();if(!init)topPage()
 }
+// Each entry maps the displayed A–D buttons to the original option indices.
+const originalOrder=[0,1,2,3];
+const movedOrders=[
+ [1,0,3,2],[1,2,3,0],[1,3,0,2],
+ [2,0,3,1],[2,3,0,1],[2,3,1,0],
+ [3,0,1,2],[3,2,0,1],[3,2,1,0]
+];
+function upgradeOrders(){
+ state.lastOrders??={};
+ if(state.orderVersion===2)return;
+ // Keep previously submitted answers and partial selections exactly as displayed.
+ for(const s of Object.values(state.sets)){
+  const old=s.perms||{};s.perms={};
+  for(const id of new Set([...Object.keys(s.done),...Object.keys(s.multi)])){
+   if(!bank[id]?.o.length||(!s.done[id]&&!s.multi[id]))continue;
+   const order=state.opt.shuffle&&old[id]||originalOrder;
+   s.perms[id]=order;state.lastOrders[id]=order;
+  }
+ }
+ state.opt.shuffle=true;state.orderVersion=2;
+}
+function dealOptions(){
+ const id=current(),previous=session.perms[id]||state.lastOrders[id]||originalOrder;
+ // Every choice moves from its original slot and from the preceding attempt.
+ const pool=movedOrders.filter(order=>order.every((value,k)=>value!==previous[k]));
+ const other=pool.filter(order=>order.join('')!==session.lastPattern);
+ const choices=other.length?other:pool;
+ const next=choices[Math.floor(Math.random()*choices.length)];
+ session.lastPattern=next.join('');
+ session.perms[id]=next;state.lastOrders[id]=next;
+}
+function releaseOrder(s,id){
+ if(s.perms[id])state.lastOrders[id]=s.perms[id];
+ delete s.perms[id];
+}
+function setShuffle(enabled){
+ if(enabled===state.opt.shuffle)return;
+ state.opt.shuffle=enabled;
+ for(const s of Object.values(state.sets)){
+  for(const id of Object.keys(s.perms))if(!s.done[id])releaseOrder(s,id);
+ }
+ if(!state.setup)prepare();
+}
 function prepare(){
  clearTimeout(timeout);see=false;selected=session.multi[current()]||'';page=Math.floor(session.pos/PAGE);
- if(item()?.o.length&&state.opt.shuffle&&!session.perms[current()])session.perms[current()]=shuffled([0,1,2,3]);
+ if(state.setup||!item()?.o.length||session.perms[current()])return;
+ if(state.opt.shuffle)dealOptions();
+ else session.perms[current()]=originalOrder;
 }
-function perm(){return state.opt.shuffle&&session.perms[current()]||[0,1,2,3]}
+function perm(){return session.perms[current()]||originalOrder}
 function letters(a){return perm().map((n,k)=>a.includes(LETTERS[n])?LETTERS[k]:'').join('')}
 function topPage(){window.scrollTo({top:0,behavior:'instant'})}
 function go(p){
@@ -751,7 +806,8 @@ function question(){
  const show=!!(see||done()||read());
  const idTag='<span><b>'+String(s.pos+1).padStart(2,'0')+'</b><span class="slash">/</span>'+s.list.length+'</span>';
  const origin=(s.mode===1||state.tab!==0||s.pos+1!==q.n)?'<span class="mini tinyhide">原题 '+q.n+'</span>':'';
- let html='<div class="meta"><div class="tags"><span class="badge">'+TYPES[q.t]+'</span>'+idTag+origin+'</div><div class="smallrow">'+starButton()+btn('grid',ic('grid')+'答题卡','light mobile')+'</div></div>';
+ const swap=q.o.length&&!show?btn('reorder',ic('random')+'换序','light reorder','title="重新打乱本题选项" aria-label="重新打乱本题选项"'):'';
+ let html='<div class="meta"><div class="tags"><span class="badge">'+TYPES[q.t]+'</span>'+idTag+origin+'</div><div class="smallrow">'+swap+starButton()+btn('grid',ic('grid')+'答题卡','light mobile')+'</div></div>';
  html+=q.t<2?'<h2 class="stem">'+esc(q.q)+'</h2>':'<div class="stem reading">'+paragraphs(q.q)+'</div>';
  if(q.t===1&&!show)html+='<div class="origin">选择所有符合题意的选项，再提交答案。</div>';
  html+=q.o.length?(optionHTML(q,show)+(show?feedback(q):'')):written(q,show);
@@ -845,7 +901,7 @@ function hits(){
 function settings(){
  const opt=state.opt;
  const row=(field,title,note='')=>'<div class="toggleline"><div>'+title+'<small>'+note+'</small></div>'+btn('setting'+field,'','switch '+(opt[field]?'on':''),'role="switch" aria-checked="'+!!opt[field]+'" aria-label="'+title+'"')+'</div>';
- openModal('settings','练习设置',row('auto','答对后自动下一题','选择题答对后停留约 1 秒')+row('shuffle','打乱选项','按当前显示的字母判分，选项内容保持不变')+row('big','放大题目和选项')+row('dark','深色模式')+
+ openModal('settings','练习设置',row('auto','答对后自动下一题','选择题答对后停留约 1 秒')+row('shuffle','打乱选项','单选、多选自动换序，已提交的题目保留作答时的顺序。')+row('big','放大题目和选项')+row('dark','深色模式')+
  '<div class="toggleline"><div>离线版<small>含原题和解析，不含本次练习记录</small></div>'+btn('download','下载网页','light')+'</div>'+
  (state.setup?'':'<div class="toggleline"><div>本轮进度<small>保留错题本和收藏</small></div>'+btn('reset','重新开始','light',item()?'':'disabled')+'</div>')+
  '<p class="muted" style="margin-top:15px">题目与参考答案来自 2026–2027 学年第一学期学习通作业。选择题解析为辅助讲解。进度、收藏和提纲仅保存在当前浏览器中。</p>');
@@ -869,8 +925,9 @@ function act(action){
  if(builderAction(a,n))return;
  if(a.startsWith('flag')){status=a.slice(4);filterGrid();return}
  if(a.startsWith('setting')&&a!=='settings'){
-  let k=a.slice(7);state.opt[k]=!state.opt[k];
-  if(k==='shuffle'){Object.values(state.sets).forEach(s=>s.perms={});prepare()}
+  let k=a.slice(7);
+  if(k==='shuffle')setShuffle(!state.opt.shuffle);
+  else state.opt[k]=!state.opt[k];
   paint();settings();dialog.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});return
  }
  if(a==='download'){offline();return}
@@ -897,13 +954,18 @@ function act(action){
    if(state.tab===2&&!want){session.list.splice(session.pos,1);session.pos=Math.max(0,Math.min(session.pos,session.list.length-1));prepare()}
    paint();toast(want?'已加入我的收藏':'已取消收藏');break
   }
+  case 'reorder':
+   if(item()?.o.length&&!done()&&!see&&!read()){
+    dealOptions();question();save();toast(selected?'选项已换序，保留已选内容':'选项已换序')
+   }
+   break;
   case 'opt':choose(n);break;
   case 'submit':if(selected&&item()?.t===1&&!done()&&!see&&!read())answer(selected===item().a,selected);break;
   case 'prev':go(session.pos-1);break;
   case 'next':if(session.pos===session.list.length-1)summary();else go(session.pos+1);break;
   case 'show':see=true;question();revealScroll();break;
   case 'retry':{
-   const id=current();delete session.done[id];delete session.multi[id];delete session.perms[id];prepare();paint();topPage();break
+   const id=current();delete session.done[id];delete session.multi[id];releaseOrder(session,id);prepare();paint();topPage();break
   }
   case 'master':case 'miss':answer(a==='master');break;
   case 'jump':go(n);break;
@@ -918,7 +980,7 @@ function act(action){
   case 'gaps':go(session.list.findIndex(i=>!session.done[i]));break;
   case 'reset':confirmReset();break;
   case 'confirm':
-    for(const id of session.list){delete session.done[id];delete session.multi[id];delete session.perms[id]}
+    for(const id of session.list){delete session.done[id];delete session.multi[id];releaseOrder(session,id)}
     if(session.mode===1)session.list=shuffled(session.list);go(0);break
  }
 }
@@ -941,6 +1003,7 @@ document.addEventListener('keydown',e=>{
 });
 document.querySelectorAll('[data-ico]').forEach(el=>el.innerHTML=ic(el.dataset.ico));
 try{landscape();let paintTimer;window.addEventListener("resize",()=>{clearTimeout(paintTimer);paintTimer=setTimeout(landscape,160)})}catch{}
+upgradeOrders();
 initBuilder();
 setTab(state.tab,true);
 
