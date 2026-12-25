@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f4">
+<meta name="description" content="马克思主义基本原理 200 道练习题，自定义单选、多选、材料和论述题数量，随机组卷，复习错题。">
+<title>Jounialisa · 马克思主义基本原理</title>
+<style id="theme">
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f5f7f4;--paper:#fff;--ink:#1d302c;--body:#283933;--muted:#667770;--soft:#f4f6f4;--line:#e5eae6;--out:#dde5df;--teal:#146452;--hover:#f3f9f6;--green:#18735c;--mint:#e6f4ec;--red:#bf503a;--blush:#fff0ec;--star:#c48126;--shadow:0 3px 12px rgba(20,50,40,.025);--size:1;--radius:17px}
+:root.dark{color-scheme:dark;--bg:#141e1b;--paper:#1d2b27;--ink:#e6f0ea;--body:#dfe7e2;--muted:#a3b8af;--soft:#273832;--line:#31433c;--out:#3b5149;--teal:#83d7b8;--hover:#203b31;--green:#83dfb6;--mint:#234639;--red:#ff9c85;--blush:#492e2b;--star:#ffca6f}
+html{scroll-padding-top:20px}
+body{margin:0;font:1rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{color:inherit;font:inherit}
+button{border:0;padding:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .14s,border-color .14s,color .14s;line-height:1.4;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #76bfa9;outline-offset:2px}
+svg{display:block;flex-shrink:0}
+button svg,.sub svg,h3 svg,.ico{width:19px;height:19px}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.tools,.logo,nav,.title,.sub,.layout,.toolbar,.modes,.meta,.row,.smallrow,.navbtn,.legend,.foot,.tags,.selectrow,.marks,.categories,.toggleline,.answers,.emHead{display:flex;align-items:center}
+.head,.row,.meta,.toolbar,.foot,.toggleline{justify-content:space-between}
+.head{height:72px;position:relative}
+.logo{font-size:1.32rem;letter-spacing:.045em;font-weight:800;gap:11px;color:var(--ink)}
+nav{gap:38px;height:100%;position:absolute;left:50%;transform:translateX(-50%)}
+.navbtn{height:100%;position:relative;font-size:1rem;font-weight:500;color:var(--muted);padding:0 4px;gap:8px}
+.navbtn.active{color:var(--teal);font-weight:700}
+.navbtn.active:after{content:'';position:absolute;bottom:0;left:5%;right:5%;height:3px;border-radius:3px 3px 0 0;background:var(--teal)}
+.counter{font-size:.78rem;line-height:19px;min-width:19px;padding:0 5px;background:var(--blush);color:var(--red);border-radius:20px;font-weight:600}
+.tools{gap:12px}
+.tools button,.square{height:39px;width:39px;border-radius:10px;color:var(--body)}
+.tools svg{width:22px;height:22px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 22px;border-radius:var(--radius);height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:3.6%;background:#ecf0e6;color:#163e34}
+.hero canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1;object-fit:fill}
+.dark .hero{filter:brightness(.81)}
+.title{gap:15px}
+h1,.seal,.logo{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif}
+h1{font-size:clamp(1.85rem,3vw,2.22rem);letter-spacing:.05em;line-height:1.45;font-weight:800}
+.seal{font-size:.805rem;line-height:1.12;color:#b84931;border:1.5px solid #b84931;font-weight:700;padding:2px 2px 3px;writing-mode:vertical-rl;letter-spacing:.08em;border-radius:4px;transform:rotate(3deg)}
+.sub{font-size:.938rem;font-weight:500;gap:8px;margin-top:11px;color:#4b6659;letter-spacing:.025em}
+.sub svg{width:17px;height:17px}
+.sub i{height:13px;border-left:1px solid #a9b9ad;margin:0 6px}
+.layout{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(323px,1fr);align-items:start;gap:22px;padding-bottom:46px}
+.card{background:var(--paper);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.toolbar{padding:19px 29px;border-bottom:1px solid var(--line);gap:10px}
+.modes{gap:7px}
+.modes button,.filter,.light,.expand,.action,.category,.flags button{font-size:.925rem;border-radius:9px;color:var(--muted);padding:10px 14px;font-weight:500}
+.modes .active,.category.active,.flags .active{background:var(--mint);color:var(--teal);font-weight:650}
+.filter{border:1px solid var(--out);padding:9px 13px;color:var(--body);gap:10px}
+.filter svg{width:16px;height:16px}
+#question{padding:25px 31px 27px}
+.meta{margin-bottom:15px;min-height:31px}
+.tags{gap:12px;font-size:.938rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;background:var(--mint);color:var(--teal);font-weight:650;padding:4px 11px;border-radius:6px;font-size:.875rem;line-height:1.45;white-space:nowrap}
+.tags b{color:var(--ink);font-size:1.06rem}
+.tags .slash{color:var(--muted);opacity:.65;margin:0 5px}
+.light,.expand{padding:7px 0;gap:6px}
+.light svg{width:20px;height:20px}
+.light.lit{color:var(--star)}
+.mini{font-size:.85rem;color:var(--muted);font-weight:400}
+.stem{font-size:calc(1.2rem * var(--size));line-height:1.78;font-weight:570;letter-spacing:.012em;overflow-wrap:anywhere;white-space:pre-line}
+.stem.reading{font-size:calc(1.075rem * var(--size));font-weight:450;line-height:1.94}
+.stem.reading p+p,.longanswer p+p{margin-top:11px}
+.options{display:grid;gap:12px;margin:23px 0 0}
+.opt{width:100%;min-height:58px;gap:15px;border-radius:11px;text-align:left;justify-content:flex-start;color:var(--body);padding:11px 18px;white-space:normal;font-size:calc(1.035rem * var(--size));line-height:1.6;border:1px solid var(--out);background:var(--paper)}
+.letter{border:1px solid var(--out);border-radius:50%;height:30px;width:30px;flex-shrink:0;display:grid;place-items:center;font:500 1rem/1 Arial,sans-serif;color:var(--muted)}
+.multi .letter{border-radius:8px}
+.opt span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.opt svg{margin-left:auto}
+.opt.chosen,.opt.good{background:var(--mint);color:var(--green);border-color:#6eb79c}
+.opt.chosen .letter,.opt.good .letter{background:#1b8062;color:#fff;border-color:transparent}
+.opt.bad{background:var(--blush);color:var(--red);border-color:#e9a191}
+.opt.bad .letter{background:#cb5b43;color:white;border-color:transparent}
+.foot{border-top:1px solid var(--line);margin-top:27px;padding-top:23px;gap:12px}
+.action{color:var(--body);border:1px solid var(--out);min-height:44px;padding:11px 24px;font-size:1rem;font-weight:550;min-width:116px}
+.action:disabled,.page:disabled{opacity:.45}
+.solid{background:#176453;color:white;border-color:transparent}
+.foot .light {padding:10px 6px;min-height:44px}
+.result{position:relative;margin-top:20px;font-size:calc(1rem * var(--size));animation:open .18s ease-out}
+.feedback{padding:13px 16px;background:var(--mint);color:var(--teal);border-radius:10px;line-height:1.6;gap:12px;display:flex;align-items:center;flex-wrap:wrap}
+.feedback.err{color:var(--red);background:var(--blush)}
+.feedback b,.emHead{display:inline-flex;align-items:center;gap:7px}
+.feedback button{margin-left:auto;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+.explain{line-height:1.8;margin-top:17px;overflow-wrap:anywhere;color:var(--body);white-space:pre-line}
+.emHead{color:var(--teal);margin-bottom:6px;font-weight:650}
+.draft{margin-top:20px}
+.draft label{display:flex;justify-content:space-between;align-items:center;color:var(--body);margin:0 0 9px;font-weight:600}
+textarea,input[type=search]{display:block;background:var(--paper);width:100%;border:1px solid var(--out);padding:12px 14px;border-radius:10px;resize:vertical}
+textarea{min-height:135px;line-height:1.75;font-size:calc(1rem * var(--size))}
+.longanswer{line-height:1.88;padding:16px 20px;border-radius:12px;background:var(--soft);overflow-wrap:anywhere;white-space:pre-line}
+.marks{margin-top:15px;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.marks .action{min-width:0;padding:9px 18px}
+.marks span{margin-right:auto}
+#side{padding:25px 25px 19px}
+h3{display:flex;align-items:center;gap:8px;font-size:1.075rem;line-height:1.55}
+h3 svg{color:var(--teal)}
+.expand{font-size:.875rem;gap:5px}
+.expand svg,.origin svg{width:16px;height:16px}
+.progress{height:7px;margin:15px 0 19px;background:var(--soft);overflow:hidden;border-radius:10px}
+.progress div{height:100%;border-radius:10px;background:#338873}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:20px -9px 0}
+.stat{display:grid;justify-items:center;gap:4px;position:relative;font-size:.875rem;color:var(--muted)}
+.stat+.stat:before{content:'';height:30px;width:1px;background:var(--line);position:absolute;left:0;top:13px}
+.stat b{color:var(--ink);font:600 1.46rem/1.18 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.stat b.good,.goodtext{color:var(--green)}
+.stat b.bad{color:var(--red)}
+.fraction{color:var(--muted);font-size:.94rem;font-variant-numeric:tabular-nums}
+.fraction b{font-size:1.06rem;color:var(--teal)}
+.divider{height:1px;background:var(--line);margin:24px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:15px 0 17px}
+.cell{position:relative;font:500 .922rem/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;border-radius:8px;background:var(--soft);color:var(--body);min-height:37px;border:1.5px solid transparent}
+.cell.right,.dot.right{color:var(--green);background:var(--mint)}
+.cell.wrong,.dot.wrong{color:var(--red);background:var(--blush)}
+.cell.focus{background:#196957;color:white}
+.cell.focus.right,.cell.focus.wrong{outline:1.5px solid var(--teal);outline-offset:2px}
+.cell.focus.wrong{background:#be543d}
+.cell.star:before{content:'';position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#e9ae4e}
+.pageRow{display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--muted);font-size:.87rem}
+.page{padding:7px 9px;border-radius:6px;color:var(--body);border:1px solid var(--line)}
+.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.legend{gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;background:#e1e7e3}
+.dot.right{background:#52a78a}.dot.wrong{background:#dc8268}
+.mobile{display:none}
+.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:13px;min-height:350px;color:var(--muted);line-height:1.8}
+.empty>svg{width:45px;height:45px;color:var(--teal)}
+.empty h2{font-size:1.25rem;color:var(--ink)}
+.empty .action{margin-top:12px}
+.only{grid-template-columns:1fr}
+.origin{display:flex;align-items:center;gap:7px;font-size:.86rem;color:var(--muted);margin-top:14px}
+dialog{width:min(94%,580px);border:none;border-radius:19px;padding:0 24px 24px;max-height:85vh;max-height:85dvh;background:var(--paper);color:var(--ink);box-shadow:0 10px 60px #11271e33;overscroll-behavior:contain}
+dialog[open]{animation:open .16s ease-out}
+dialog::backdrop{background:rgba(13,33,25,.35);backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialoghead{position:sticky;top:0;background:var(--paper);z-index:2;padding:19px 0 15px}
+.dialoghead h2{font-size:1.22rem}
+.dialoghead .square{margin-right:-7px}
+.categories{align-items:stretch;flex-direction:column;gap:8px}
+.category{padding:14px 16px;justify-content:space-between;font-size:1rem;background:var(--soft);color:var(--body)}
+.categories .category small{opacity:.85}
+.toggleline{gap:15px;min-height:62px;padding:11px 0;border-bottom:1px solid var(--line)}
+.toggleline small{display:block;font-size:.84rem;color:var(--muted);margin-top:4px}
+.switch{width:44px;height:26px;background:#b6c2bd;border-radius:18px;position:relative;flex-shrink:0}
+.switch:before{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:white;left:3px;transition:transform .14s}
+.switch.on{background:#217660}
+.switch.on:before{transform:translateX(18px)}
+.flags{display:flex;gap:5px;flex-wrap:wrap}
+.flags button{padding:8px 11px}
+#allgrid{grid-template-columns:repeat(9,minmax(0,1fr));margin-top:19px}
+.modalactions{display:flex;gap:12px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.muted{color:var(--muted);line-height:1.7;font-size:.9rem}
+.results{overflow:auto;max-height:55vh;margin-top:8px}
+.hit{width:100%;display:block;white-space:normal;text-align:left;padding:14px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.6}
+.hit span{color:var(--teal);display:block;font-size:.88rem;margin-bottom:4px}
+.hit p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+mark{background:#fae5bb;color:#593516}
+#toast{position:fixed;bottom:35px;left:50%;transform:translate(-50%,12px);background:#153f34;color:white;font-size:.93rem;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;padding:11px 21px;border-radius:10px;z-index:30;max-width:94vw;width:max-content;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#warning{padding:12px 16px;background:var(--blush);color:var(--red);margin-bottom:12px;border-radius:9px;font-size:.9rem}
+[hidden]{display:none!important}
+@keyframes open{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(hover:hover){
+.opt:hover:not(:disabled){background:var(--hover);border-color:#76ac9a}
+.tools button:hover,.square:hover,.flags button:hover:not(.active),.modes button:hover:not(.active),.page:hover:not(:disabled),.category:hover:not(.active),.hit:hover,.action:not(.solid):hover:not(:disabled){background:var(--hover);color:var(--teal)}
+.solid:hover:not(:disabled){background:#0d5243}
+.navbtn:hover,.light:not(.lit):hover,.expand:hover{color:var(--teal)}
+.cell:hover,.filter:hover{border-color:var(--teal)}
+}
+@media(max-width:1050px){
+.wrap{width:94%}.layout{gap:16px;grid-template-columns:minmax(0,1fr) 300px}
+.toolbar{padding:15px 19px}.modes button{padding:10px 9px}.modes{gap:3px}.filter{padding:9px 10px}
+#question{padding:21px 23px 24px}#side{padding:19px 18px}.grid{gap:8px}.hero{margin:18px 0;height:133px}
+nav{gap:21px}.logo{gap:8px}
+}
+@media(max-width:900px){
+.layout{grid-template-columns:minmax(0,1fr)}#side{display:none}.mobile{display:flex}
+.wrap{width:min(94%,755px)}.hero{height:121px}.head{height:65px}.logo{font-size:1.125rem}.logo svg{width:34px}.tools{gap:6px}
+.sub{margin-top:7px}nav{gap:18px}.navbtn{font-size:.925rem}
+}
+@media(max-width:690px){
+.wrap{width:calc(100% - 24px)}.head{height:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:53px 44px;width:calc(100% - 32px)}
+nav{grid-column:1 / -1;grid-row:2;transform:none;position:static;justify-content:space-around;gap:10px}
+.navbtn{font-size:.925rem;gap:6px}.navbtn svg{width:17px;height:17px}.navbtn.active:after{height:2.5px}
+.tools{margin-right:-6px}.logo{font-size:1.16rem}.logo svg{width:32px}.tools svg{width:21px;height:21px}
+.hero{height:97px;margin:13px 0;padding-left:5%;border-radius:13px}
+.hero canvas{width:128%;left:-28%;mask-image:linear-gradient(90deg,transparent 0 66%,black 75%);-webkit-mask-image:linear-gradient(90deg,transparent 0 66%,black 75%)}
+.title{gap:8px}h1{font-size:clamp(1.12rem,5.3vw,1.65rem);letter-spacing:.025em}.seal{font-size:.75rem;line-height:1.05;padding:1px}
+.sub{font-size:.83rem;gap:5px;margin-top:6px}.sub svg{width:15px;height:15px}.sub i{height:11px}
+.layout{padding-bottom:24px}.card{border-radius:14px}
+.toolbar{padding:12px 15px;gap:3px}.modes{gap:1px}.modes button,.filter{font-size:.87rem;padding:9px 10px;gap:4px;border-radius:7px}
+.modes button svg{display:none}.filter{border:none;padding:8px 0 8px 4px;color:var(--teal)}
+#question{padding:16px 18px 18px}.tags{gap:9px;font-size:.875rem}.tags b{font-size:.97rem}
+.meta{margin-bottom:11px}.badge{font-size:.825rem;padding:3px 8px}.light{font-size:.88rem}
+.marks{gap:9px}.marks .action{font-size:.93rem}
+.stem{font-size:calc(1.08rem * var(--size));line-height:1.74}.stem.reading{font-size:calc(1rem * var(--size))}
+.options{gap:10px;margin:17px 0 0}.opt{font-size:calc(1rem * var(--size));padding:11px 13px;gap:12px;min-height:53px}
+.letter{width:28px;height:28px;font-size:.925rem}.foot{gap:6px;margin-top:21px;padding-top:17px}
+.foot .light{font-size:.875rem;padding:6px 3px;gap:4px}
+.foot svg{width:17px;height:17px}.action{min-width:0;padding:10px 18px;font-size:.95rem}
+.foot .action{min-width:27%;padding:10px 12px}.foot .action.solid{min-width:30%}
+.smallrow{gap:14px}.smallrow .light{gap:4px}.light svg,.smallrow svg{width:18px;height:18px}
+.longanswer{padding:13px}.result{font-size:calc(.96rem * var(--size))}.feedback{gap:7px;padding:12px}
+#allgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.flags button{font-size:.85rem;padding:7px 8px}
+dialog{padding:0 17px 19px;max-height:89dvh}.toggleline{gap:7px}.dialoghead{padding:12px 0 10px}
+.empty{min-height:290px}.emHead{margin-top:3px}
+}
+@media(max-width:395px){
+#question{padding:15px 14px}.toolbar{padding:11px 9px}.modes button{padding:9px 7px;font-size:.85rem}.filter{font-size:.84rem}.smallrow{gap:10px}.foot .action{font-size:.9rem;padding:10px}.tinyhide{display:none}.tags{gap:6px}.letter{width:27px;height:27px}
+}
+@media(max-width:355px){.navbtn svg,.seal{display:none}.modes button{font-size:.8rem;padding:8px 5px}.filter{font-size:.8rem;gap:2px}.foot .light svg{display:none}.foot .action{padding:10px 7px}.hero{padding-left:3.5%}.opt{padding:10px;gap:9px}.smallrow .light{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.feedback svg,.emHead svg{width:20px;height:20px}
+.feedback b{white-space:nowrap}
+.feedback strong{font-size:.98em}
+@media(max-width:690px){.tags .mini{font-size:.76rem}.tags .slash{margin:0 3px}.navbtn{gap:5px}}
+@media(min-width:365px) and (max-width:395px){.tags .tinyhide{display:inline}}
+
+@media(max-width:690px){.hero{background:#eff2ea}.opt{position:relative}.opt svg{display:none}.opt.bad .letter,.opt.good .letter{position:relative}.opt.good .letter:after,.opt.bad .letter:after{content:"✓";position:absolute;bottom:-4px;right:-5px;background:var(--paper);color:var(--green);font-size:.8rem;border-radius:50%;width:15px;height:15px;line-height:15px;font-weight:bold;text-align:center}.opt.bad .letter:after{content:"×";color:var(--red)}.foot{position:sticky;bottom:0;background:var(--paper);padding-bottom:calc(10px + env(safe-area-inset-bottom));padding-top:11px;margin-bottom:-10px;z-index:1}.foot .light{font-size:.86rem}.modes button{min-height:38px}.light{min-height:36px}.feedback{font-size:.94rem}.smallrow{gap:9px}.opt span:nth-child(2){text-wrap:pretty}}
+@media(max-width:365px){.tags .tinyhide{display:inline;font-size:.75rem}.tags{gap:4px}.smallrow .light:not(.mobile){font-size:0;gap:0}.smallrow .light svg{width:19px;height:19px}.tags .slash{margin:0 1px}.tags .badge{font-size:.78rem}.smallrow .light{min-width:30px}}
+@media(min-width:691px) and (max-width:900px){.hero canvas{mask-image:linear-gradient(90deg,transparent 0 40%,black 66%)}}
+/* Paper builder */
+:root{--c0:#1b7360;--c1:#68b5a0;--c2:#e9aa54;--c3:#d76e52}
+.dark{--c0:#5ab995;--c1:#86c9cc;--c2:#eab25d;--c3:#ec8d77}
+.t0{--tone:var(--c0)}.t1{--tone:var(--c1)}.t2{--tone:var(--c2)}.t3{--tone:var(--c3)}
+.logo{gap:10px;color:var(--teal)}.logo span{font:italic 700 1.75rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+nav{gap:33px}
+.assemble{display:grid;gap:22px;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);align-items:stretch;padding-bottom:40px}
+.resume,.resume>div,.kind,.presets,.preset-buttons,.range-row,.stepper,.paper-options>div,.counts>div,.allocation,#allocation,.tools-dist,#builder h2{display:flex;align-items:center}
+.resume{margin-bottom:15px;justify-content:space-between;padding:12px 24px;gap:12px}
+.resume>div{gap:10px;color:var(--teal);font-weight:600}.resume small{font-size:.9rem;color:var(--muted);font-weight:400}.resume svg{width:19px;height:19px}.resume button{color:var(--teal);font-weight:600}
+.paper-controls{padding:0 32px 18px;min-width:0}
+#builder h2{gap:10px;font-size:1.2rem;letter-spacing:.02em;font-weight:700}
+#builder h2 svg{width:21px;height:21px;color:var(--teal)}
+.formtitle{padding:21px 0 19px;border-bottom:1px solid var(--line)}
+.totalrow{padding:24px 0 26px;border-bottom:1px solid var(--line)}
+#builder h3{font-size:1.025rem}
+.presets,.range-row{--gap:clamp(18px,2.25vw,34px);gap:var(--gap)}
+.presets{margin-top:15px}
+.preset-buttons{flex:1;gap:10px}
+.preset{font-size:.96rem;font-weight:500;flex:1;min-width:0;padding:11px 4px;min-height:44px;border:1px solid var(--out);border-radius:10px}
+.preset.active{color:var(--teal);background:var(--mint);border-color:var(--teal);font-weight:650}
+.stepper{border:1px solid var(--out);border-radius:10px;overflow:hidden;width:142px;background:var(--paper);flex-shrink:0;height:42px;justify-content:space-between}
+.presets .stepper{height:46px}
+.stepper input{-moz-appearance:textfield;appearance:textfield;outline:none;border:0;min-width:0;background:none;width:100%;text-align:center;padding:0;font:600 1.04rem/1.2 -apple-system,Arial,sans-serif;color:var(--ink);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{margin:0;-webkit-appearance:none;appearance:none}
+.stepper:focus-within{outline:2px solid var(--c1);outline-offset:2px}
+.stepper:has([aria-invalid=true]){border-color:var(--red);background:var(--blush)}
+.stepper .step{flex:0 0 40px;height:100%;color:var(--body);font-weight:650}
+.step svg{width:17px;height:17px;stroke-width:2}
+.step:disabled,.tools-dist button:disabled{opacity:.35}
+.dist>.row{margin:18px 0 5px}
+.tools-dist{gap:20px}.tools-dist button{color:var(--teal);font-size:.89rem}.tools-dist svg{width:17px;height:17px}
+.range-row{min-height:80px}
+.range-row+.range-row{border-top:1px solid var(--line)}
+.kind{gap:13px;width:128px;flex-shrink:0}
+.kind .swatch{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft);background:color-mix(in srgb,var(--tone) 13%,var(--paper));color:color-mix(in srgb,var(--tone) 86%,var(--ink))}
+.kind .swatch svg{width:21px;height:21px}.kind strong{font-weight:600;display:block;line-height:1.5}.kind small{display:block;margin-top:1px;font-size:.84rem;color:var(--muted);white-space:nowrap}
+.slider{--track:linear-gradient(to right,var(--tone) 0% var(--pct),var(--line) var(--pct) 100%);min-width:0;flex:1;width:100%;border:none;appearance:none;-webkit-appearance:none;background:transparent;min-height:40px;margin:0;cursor:pointer;accent-color:var(--tone);touch-action:pan-y}
+.slider::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:var(--track)}
+.slider::-moz-range-track{height:6px;border-radius:8px;background:var(--track)}
+.slider::-webkit-slider-thumb{height:18px;width:18px;box-sizing:border-box;margin-top:-6px;-webkit-appearance:none;appearance:none;background:var(--paper);border:3.5px solid var(--tone);border-radius:50%;box-shadow:0 1px 5px #25372c1c}
+.slider::-moz-range-thumb{height:12px;width:12px;background:var(--paper);border:3px solid var(--tone);border-radius:50%;box-shadow:0 1px 5px #25372c1c}
+.paper-overview{padding:25px 26px;display:flex;flex-direction:column}
+.ratio-wrap{display:flex;flex-direction:column;gap:22px;flex:1;justify-content:center;margin:19px 0 22px}
+.donut,.donut>div{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.donut{width:158px;height:158px;margin:auto;flex-shrink:0}
+.donut>div{width:78%;height:78%;background:var(--paper);flex-direction:column;gap:5px}
+.donut strong{font:600 2.2rem/1.1 -apple-system,Arial,sans-serif;letter-spacing:-.035em}
+.donut span{font-size:.86rem;color:var(--muted)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;font-size:.92rem;color:var(--muted)}
+.counts>div{gap:7px}.counts i{width:10px;height:10px;background:var(--tone);border-radius:3px}
+.counts b{margin-left:auto;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.paper-options{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.paper-options>div{min-height:46px;font-size:.975rem;gap:10px}
+.paper-options svg{width:18px;height:18px;color:var(--muted)}
+.paper-options .switch{margin-left:auto;width:40px;height:23px}.paper-options .switch:before{width:17px;height:17px}.paper-options .switch.on:before{transform:translateX(17px)}
+.allocation{gap:8px;justify-content:center;margin:15px 0 12px;font-size:.9rem;flex-wrap:wrap;color:var(--teal)}
+#allocation{gap:6px}.allocation svg{width:17px;height:17px}
+.allocation.notice{color:var(--red)}
+.syncsize{font-size:.875rem;text-decoration:underline;text-underline-offset:3px;color:var(--teal);font-weight:550}
+#begin{width:100%;min-height:49px;font-weight:600;letter-spacing:.035em;gap:10px;font-size:1.045rem;border-radius:11px}
+#begin:disabled{background:var(--muted)}
+.tiny-note{font-size:.84rem;text-align:center;color:var(--muted);margin-top:11px;line-height:1.6}
+.mobilebar{display:none}
+@media(hover:hover){.preset:hover:not(.active),.step:not(:disabled):hover{background:var(--hover);color:var(--teal);border-color:var(--teal)}.tools-dist button:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:1050px){
+ .assemble{grid-template-columns:minmax(0,1.9fr) minmax(289px,1fr);gap:16px}.paper-controls{padding:0 20px 14px}.paper-overview{padding:23px 21px}
+ nav{gap:18px}.logo span{font-size:1.5rem}.range-row,.presets{--gap:17px}.kind{width:111px;gap:10px}
+ .stepper{width:122px}.stepper .step{flex-basis:34px}.preset-buttons{gap:7px}.counts{gap:12px 16px}
+}
+@media(max-width:900px){
+ nav{gap:12px}.navbtn{gap:5px;padding:0 2px}.head{width:95%}
+ .assemble{grid-template-columns:1fr;gap:15px}.ratio-wrap,.paper-overview h2,.paper-overview .tiny-note{display:none!important}
+ .paper-overview{display:contents}.paper-options,.startarea{border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;gap:16px;background:var(--paper);padding:12px 22px}
+ .paper-options>div{flex:1;min-height:37px}.paper-options>div+div{border-left:1px solid var(--line);padding-left:20px}
+ .mobilebar{display:block;position:absolute;top:0;left:0;right:0;height:5px;border-radius:4px;overflow:hidden}
+ .paper-controls{padding:0 23px 10px}.range-row{min-height:65px}.totalrow{padding:17px 0 20px}
+ .startarea{position:sticky;bottom:0;padding:14px 19px calc(11px + env(safe-area-inset-bottom));z-index:1;justify-content:space-between;box-shadow:0 -4px 18px #17372c09;border-radius:8px 8px 14px 14px}
+ .allocation{margin:0;justify-content:flex-start;row-gap:2px}#begin{width:43%;min-height:46px;flex-shrink:0}.assemble{padding-bottom:16px}
+}
+@media(min-width:691px) and (max-width:800px){nav .navbtn svg{display:none}.logo span{font-size:1.42rem}.tools{gap:2px}}
+@media(max-width:690px){
+ .head{width:calc(100% - 26px)}.logo span{font-size:1.5rem}
+ nav{gap:8px;justify-content:space-between}.navbtn{font-size:.875rem;gap:4px}
+ .navbtn svg{width:16px;height:16px}
+ .hero{height:94px}.paper-controls{padding:0 17px 5px}
+ #builder h2{font-size:1.06rem;gap:8px}.formtitle{padding:10px 0 8px}
+ #builder h3{font-size:.96rem}.totalrow{padding:13px 0 15px}
+ .presets{margin-top:10px;gap:11px}.stepper,.presets .stepper{height:40px;width:111px;border-radius:9px}
+ .stepper .step{flex-basis:33px}.stepper input{font-size:1rem}
+ .preset-buttons{gap:6px}.preset{font-size:.88rem;padding:8px 3px;min-height:40px;border-radius:8px}
+ .dist>.row{margin:7px 0 0}.range-row{min-height:64px;--gap:15px}
+ .kind{width:95px;gap:9px}.kind strong{font-size:.935rem}.kind small{font-size:.78rem}.kind .swatch{width:32px;height:32px;border-radius:9px}
+ .kind .swatch svg{width:18px;height:18px}.tools-dist{gap:13px}.tools-dist button{font-size:.84rem}
+ .paper-options{padding:9px 16px;gap:15px}.paper-options>div{font-size:.9rem;gap:6px;min-height:35px}
+ .paper-options>div+div{padding-left:14px}.paper-options svg{width:16px;height:16px}
+ .assemble{gap:11px}.startarea{padding:14px 13px calc(10px + env(safe-area-inset-bottom));gap:9px}
+ #begin{min-height:44px;width:44%;font-size:.98rem;padding:10px 12px}.allocation{font-size:.86rem}.syncsize{font-size:.835rem}
+ .resume{padding:8px 14px;gap:6px;margin-bottom:11px}.resume>div{gap:6px;font-size:.88rem}.resume small{font-size:.83rem}
+ .in-quiz .hero{display:none}.in-quiz .layout{margin-top:12px}
+ .in-quiz .toolbar .modes button{min-height:39px}
+}
+@media(max-width:540px){
+ .presets .preset{font-size:.83rem}
+ .presets .preset:nth-child(4){display:none}
+ .presets .stepper{width:111px}
+}
+@media(max-width:420px){
+ nav .navbtn svg,.paper-options svg{display:none}.head{grid-template-rows:50px 41px}
+ .hero{height:84px;margin:11px 0}
+ .presets{gap:8px}.range-row{--gap:12px}.paper-controls{padding:0 14px 6px}.kind{width:91px;gap:7px}
+ .preset-buttons{gap:5px}.stepper,.presets .stepper{width:105px}
+ .stepper .step{flex-basis:31px}
+ .paper-options>div+div{padding-left:12px}.paper-options{gap:12px}
+ .range-row{min-height:61px}.resume svg{display:none}
+}
+@media(max-width:365px){
+ .navbtn{font-size:.81rem}nav{gap:4px}.logo span{font-size:1.42rem}
+ .paper-controls{padding-inline:12px}.stepper,.presets .stepper{width:101px}.stepper .step{flex-basis:29px}
+ .kind{width:63px}.kind .swatch{display:none}.tools-dist{gap:9px}.tools-dist button{font-size:.8rem}
+ .preset-buttons{gap:4px}.preset{padding-inline:1px}.presets .preset{font-size:.79rem}.preset:nth-child(5){display:none}
+ .paper-options{padding-inline:12px}.allocation{font-size:.82rem}#begin svg{display:none}.resume>div{flex-wrap:wrap}
+}
+button.logo>svg{width:39px;height:39px}
+@media(max-width:900px){button.logo>svg{width:34px;height:34px}}
+@media(max-width:690px){button.logo>svg{width:32px;height:32px}}
+button.logo{justify-self:start;justify-content:flex-start}
+@media(max-width:365px){.navbtn{gap:3px}.navbtn .counter{padding:0 4px;font-size:.75rem}nav{gap:1px}.tags .tinyhide{font-size:.745rem}.smallrow{gap:5px}}
+@media(min-width:901px) and (max-height:830px){.hero{margin:17px 0;height:122px}.head{height:62px}.formtitle{padding:15px 0 13px}.totalrow{padding:15px 0 18px}.dist>.row{margin:10px 0 1px}.range-row{min-height:70px}.paper-overview{padding:18px 24px}.donut{height:135px;width:135px}.ratio-wrap{gap:14px;margin:13px 0}.paper-options>div{min-height:40px}.paper-options{padding:7px 0}.allocation{margin:11px 0}.tiny-note{margin-top:8px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<button type="button" data-act="setup" class="logo" aria-label="Jounialisa 组卷首页"><svg aria-hidden="true" viewBox="0 0 42 42" width="40" height="40"><rect x="1" y="1" width="40" height="40" rx="12" fill="#196352"/><path fill="#fff" d="M7.8 12Q14 11.6 19.7 15v17Q14 28.5 7.8 29ZM22 15Q26 11.8 34.3 12v17Q27 28.5 22 32Z"/><path fill="#e87851" d="M26.2 8.6h5v13l-2.5-1.8-2.5 1.8Z"/></svg><span>Jounialisa</span></button>
+<nav id="nav" aria-label="练习栏目"></nav>
+<div class="tools"><button data-act="search" title="搜索题目" aria-label="搜索题目" data-ico="search"></button><button data-act="settings" aria-label="练习设置" title="练习设置" data-ico="gear"></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="课程信息">
+<canvas id="hills" width="2400" height="300" aria-hidden="true"></canvas>
+<div class="title"><h1>马克思主义基本原理</h1><span class="seal">马原</span></div>
+<div class="sub"><span data-ico="layers"></span>学习通原题<i></i>共 200 题</div>
+</section>
+<div id="warning" hidden>当前浏览器无法保存记录。请保持页面打开，以免丢失本轮进度。</div>
+<section id="builder" aria-label="自定义组卷" hidden></section>
+<div class="layout" hidden>
+<article class="card" id="quiz" aria-label="答题区">
+<div class="toolbar" id="toolbar"></div>
+<div id="question"></div>
+</article>
+<aside class="card" id="side" aria-label="练习进度和答题卡"></aside>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div role="status" aria-live="polite" id="toast"></div>
+<script type="application/json" id="bank">[{"t":0,"n":1,"q":"金融资本是由工业垄断资本和银行垄断资本融合在一起而实现的一种垄断资本。金融资本的形成主要是通过（ ）来实现的。","o":["金融联系、资本参与、人事参与","生产集中、资本集中和金融联系","人事参与、金融创新和金融自由化","参与制、个人联合、建立政策咨询机构"],"a":"A","e":"答题时区分金融资本的形成和金融寡头的统治。银行与工业企业先有信贷等金融联系，再通过相互持股和人员兼任走向融合。"},{"t":0,"n":2,"q":"某企业投资汽车生产，生产一辆汽车所耗费的生产资料价值为20万元，支付给工人的工资为5万元，假定市场的平均利润率为20%，那么，在自由竞争条件下，该汽车的生产价格是（ ）。","o":["35万元","30万元","25万元","29万元"],"a":"B","e":"成本价格为 20＋5＝25 万元。平均利润为 25×20%＝5 万元，所以生产价格为 25＋5＝30 万元。"},{"t":0,"n":3,"q":"社会意识形式中，反映特定经济基础、体现一定阶级利益并具有鲜明阶级性的部分属于意识形态。下列社会意识形式中，不属于意识形态的是（ ）。","o":["道德","政治法律思想","自然科学","宗教"],"a":"C","e":"题干要求找出不具有阶级性的形式。自然科学研究自然界的客观规律，区别于道德、宗教和政治法律思想。"},{"t":0,"n":4,"q":"同样生产一匹棉布，甲厂用老式织机，效率只有行业一般水平的一半；乙厂用新织机，效率是行业平均水平的两倍，两厂却按同一价格出售。决定商品价值量的“社会必要劳动时间”中的“正常生产条件”是指在社会平均的劳动熟练程度和劳动强度下（ ）。","o":["某一生产部门大多数产品已经达到的生产条件","某一生产部门内部的先进技术装备水平","全社会大多数部门的技术装备水平","全社会各部门的平均技术装备水平"],"a":"A","e":"判断“正常”要看该部门生产大多数产品所用的条件。不能只取效率最低或最高的一家作为标准。"},{"t":0,"n":5,"q":"毛泽东强调“抓住主要矛盾，其他问题就迎刃而解了”，这一思想体现的方法论，正是主要矛盾和矛盾的主要方面原理的必然要求，即（ ）。","o":["均衡论","二元论","一点论","重点论"],"a":"D","e":"处理复杂问题时抓住主要矛盾，看待同一矛盾时抓住主要方面。二者都强调分清主次、突出重点。"},{"t":0,"n":6,"q":"毛泽东在《实践论》中指出：“实践、认识、再实践、再认识，这种形式，循环往复以至无穷，而实践和认识之每一循环的内容，都比较地进到了高一级的程度。”这段论述所揭示的认识运动规律是（ ）。","o":["认识运动是反复性和无限性的统一，并呈现螺旋式上升","认识可以脱离实践而依靠纯粹思辨自我发展","认识是一次完成、直线前进的过程","理性认识是认识运动的终点，形成后无须再回到实践"],"a":"A","e":"每次循环都回到实践，又在更高的水平上重新认识。往复体现反复性，持续发展体现无限性。"},{"t":0,"n":7,"q":"党的二十大报告指出，“中国式现代化是物质文明和精神文明相协调的现代化”，强调要推动物质文明与精神文明协同发展。这一要求体现的唯物史观原理是（ ）。","o":["社会存在决定社会意识，社会意识反作用于社会存在","生产力是社会发展的唯一动力","上层建筑决定经济基础","社会意识具有绝对独立性"],"a":"A","e":"物质生活条件影响思想文化，精神文明成果又能通过实践推动物质文明建设，两种作用要一起看。"},{"t":0,"n":8,"q":"当前，我国一些地方仍存在封建迷信、陈规陋习等落后观念，它们赖以产生的经济基础早已改变，却依然在一定范围内影响人们的行为；与此同时，马克思主义等先进理论又能科学预见社会发展趋势，引领社会前进。这一现象表明（ ）。","o":["社会意识具有相对独立性，与社会存在的发展变化具有不完全同步性","社会意识对社会存在的反映总是落后于社会存在","社会意识可以脱离社会存在而独立存在和发展","社会意识与社会存在的发展变化总是完全同步的"],"a":"A","e":"旧观念可能落后于现实，先进理论也能预见发展方向。两种情况都说明社会意识有自身的发展节奏。"},{"t":0,"n":9,"q":"中国古代哲学家公孙龙“白马非马”之说的错误在于割裂了（ ）。","o":["矛盾统一性和斗争性的关系","内因和外因的关系","矛盾主要方面和次要方面的关系","矛盾普遍性和特殊性的关系"],"a":"D","e":"“白马”具有特殊性，同时也具有“马”的共性。以白马的个性排除它的共性，就割裂了二者。"},{"t":0,"n":10,"q":"“鸡蛋从外面打破是食物，从内部打破是生命。”受精卵在适宜条件下通过自身生命活动发育为雏鸡，这一过程主要体现辩证否定的哪一特点（ ）。","o":["否定完全由外力决定","真理是主观性和相对性的辩证统一","辩证否定是事物内部矛盾运动的结果","必然产生于事物内部的根本矛盾"],"a":"C","e":"外部温度等为孵化提供条件，发育的根据在受精卵内部。题眼是“自身生命活动”。"},{"t":0,"n":11,"q":"历史和实践都告诉我们，没有民主就没有社会主义，就没有社会主义现代化，就没有中华民族伟大复兴。那么，社会主义民主的本质特征是（ ）。","o":["法律面前人人平等","比资本主义民主具有不可比拟的优越性","人民当家作主","绝大多数人的民主"],"a":"C","e":"判断民主的本质要看国家权力归谁所有。社会主义民主强调人民是国家的主人。"},{"t":0,"n":12,"q":"“任何英雄人物的历史作用都不能超出他们所处历史条件所许可的范围”，这种看法是（ ）。","o":["历史唯物主义观点","历史循环论观点","宿命论观点","机械论观点"],"a":"A","e":"个人能够影响历史进程，其作用受到社会物质生活条件和历史环境的制约。"},{"t":0,"n":13,"q":"陆游说：“纸上得来终觉浅，绝知此事要躬行。” 这句诗强调，要深化对事物的认识，不能停留于书本知识，还需要积极投身实践。它主要体现（ ）。","o":["认识来源于实践","实践是改造世界的活动","感性认识比理性认识更深刻","认识总是落后于实践的"],"a":"A","e":"书本知识属于间接经验，追溯其最初来源仍是实践。诗中强调亲身躬行对理解知识的意义。"},{"t":0,"n":14,"q":"感性认识和理性认识是人对客观世界的两种不同水平的反映形式。下列关于感性认识和理性认识的表述，正确的是（ ）。","o":["感性认识包含错觉，理性认识则正确可靠","感性认识是错误的认识，理性认识是正确的认识","感性认识反映事物的内部联系，理性认识反映事物的外部联系","感性认识反映事物的表面现象，理性认识反映事物的内在本质"],"a":"D","e":"感性认识把握现象、外部联系和各个方面，理性认识进一步把握本质、内部联系和规律。"},{"t":0,"n":15,"q":"北斗卫星导航系统建设需要将轨道设计、信号传播和定位授时等科学理论运用于工程设计、测试与部署，使科学认识转化为实际技术成果。这一案例主要体现（ ）。","o":["认识对实践具有能动的指导作用","实践是认识发展的动力","实践是检验认识真理性的唯一标准","实践是认识的唯一来源"],"a":"A","e":"从科学理论走向工程设计和实际应用，方向是由认识到实践，侧重理论对行动的指导。"},{"t":0,"n":16,"q":"某纺织企业用100万元购买棉花、纺织机和劳动力，随即组织生产，把棉花纺成布匹，再将布匹投放市场售出，收回120万元。在这一过程中，产业资本的职能形式依次发生变化，其顺序是（ ）。","o":["生产资本——货币资本——商品资本","货币资本——生产资本——商品资本","货币资本——商品资本——生产资本","商品资本——生产资本——货币资本"],"a":"B","e":"购买时为货币资本，进入生产过程为生产资本，待售产品为商品资本，售出后又回到货币形式。"},{"t":0,"n":17,"q":"在实行多党制的资本主义国家中，我们常常观察到不同政党在选举时相互攻击，政策主张各异，但资本主义主导下的政党竞争总体上不改变资本主义国家的阶级性质。这一现象最能说明，资本主义政党制度的实质是（ ）。","o":["不受资本主义国家政权的资本主义性质制约","允许工人阶级及其政党参与国家政治生活","资产阶级选择自己的国家管理者，实现其内部利益平衡的政治机制","允许马克思主义政党独立执政"],"a":"C","e":"政党轮替可以调节资产阶级内部不同集团的利益，政权的阶级基础仍然延续。"},{"t":0,"n":18,"q":"习近平总书记指出，“时代是出卷人，我们是答卷人，人民是阅卷人”，这一重要论述生动体现了唯物史观的哪一原理（ ）。","o":["社会存在决定社会意识","社会基本矛盾是社会发展的根本动力","人民群众是历史的创造者，是评价社会实践成效的重要主体","上层建筑服务于经济基础"],"a":"C","e":"“人民是阅卷人”把评价实践成果的地位赋予人民，体现人民主体地位。"},{"t":0,"n":19,"q":"垄断利润的来源包括对雇佣劳动者创造的剩余价值的占有，以及通过垄断价格对其他经济主体收入的再分配。其根本来源是（ ）。","o":["国家财政补贴","雇佣劳动者创造的剩余价值","垄断低价收购原材料","中小企业的利润让渡"],"a":"B","e":"垄断价格能够改变收入的分配。追问利润的根本来源，要回到雇佣劳动者在生产中创造的剩余价值。"},{"t":0,"n":20,"q":"资本主义经济危机的周期性表现为危机、萧条、复苏、高涨四个阶段循环，核心是生产相对过剩与矛盾暂时缓解后的再激化。资本主义经济危机呈现出周期性的原因在于（ ）。","o":["资本主义再生产的周期性","生产资料补偿的周期性","使用价值和价值的矛盾运动","资本主义基本矛盾运动的阶段性决定的"],"a":"D","e":"基本矛盾会经历激化、危机爆发、暂时缓和和再次激化的过程，因此危机呈现周期性。"},{"t":0,"n":21,"q":"随着人工智能技术持续迭代发展，依托硬件、算法等客观物质条件，AI能够模拟、复刻人类部分意识活动与思维过程，但人工智能本身不具备真正的意识。从物质和意识辩证关系视角来看，这一现象的哲学启示是（ ）。","o":["否定了意识对物质的能动作用","否定了电脑与人脑的本质区别","证明了电脑在整体上可以超越人脑","证明了意识对物质的依赖性"],"a":"D","e":"人工智能依靠芯片、数据与算法运行。题目从物质条件入手，考查意识对物质的依赖。"},{"t":0,"n":22,"q":"俗话说：“一分钱一分货”，但是在实际的商品交换过程中，既有“一分钱二分货”的现象，也有“一分钱半分货”的现象。这说明（ ）。","o":["价格的变化都是价值变化的表现","供求关系变动决定商品的价值量","价格并不反映价值","价格围绕商品的价值自发波动"],"a":"D","e":"供求变化会使价格高于或低于价值，价格从两个方向偏离价值，体现围绕价值波动。"},{"t":0,"n":23,"q":"辩证唯物主义是中国共产党人的世界观和方法论。辩证唯物主义最基本、最核心的观点是（ ）。","o":["资本主义必然灭亡，社会主义必然胜利","人民群众创造历史","对立统一规律","世界的物质统一性原理"],"a":"D","e":"注意区分考点。辩证唯物主义强调世界的物质统一性，唯物辩证法的实质和核心是对立统一规律。"},{"t":0,"n":24,"q":"在生产关系中，生产资料所有制关系是最基本的方面，是整个生产关系的基础。这是因为（ ）。","o":["生产资料所有制属于上层建筑范畴，是政治制度的核心内容","生产资料所有制只反映人与自然之间的物质变换关系","生产资料所有制决定人们在生产中的地位和相互关系，并决定产品的分配方式","生产资料所有制由产品分配方式决定，分配方式才是生产关系的基础"],"a":"C","e":"谁占有生产资料，会影响人们在生产中的地位、相互关系以及产品怎样分配。"},{"t":0,"n":25,"q":"资本主义自身无法从根本上克服、决定其终将走向灭亡的是（）。","o":["科技革命的推动","社会贫富差距","生产社会化与私有制的根本矛盾","经济危机的周期性爆发"],"a":"C","e":"生产过程具有社会性，生产资料却由资本私人占有。这一矛盾贯穿资本主义生产方式。"},{"t":0,"n":26,"q":"面对同一项湿地生态修复工程，开发者看重其文旅收益，周边居民看重其人居环境改善，生态学家看重其生物多样性恢复。有人据此断言“价值评价纯属各说各话，没有客观标准”。从马克思主义价值论看，这一断言的错误在于（ ）。","o":["否认了价值评价依赖于对客体状况和主体需要的正确认识","否认了价值具有多维性","否认了价值评价属于观念性的评价活动","否认了价值具有主体性"],"a":"A","e":"评价要同时了解对象能提供什么、主体需要什么。评价可能因人而异，仍有客观依据。"},{"t":0,"n":27,"q":"某同学在研读《资本论》时发现：马克思正是借助一个关键理论，才第一次科学地说明了商品的二因素、货币的起源以及剩余价值的生产过程，并因此把它称为“理解政治经济学的枢纽”。这一理论是（ ）。","o":["价值规律理论","商品二因素理论","剩余价值理论","劳动二重性理论"],"a":"D","e":"具体劳动创造使用价值，抽象劳动形成价值。劳动二重性解释了商品二因素的由来。"},{"t":0,"n":28,"q":"生产商品的社会必要劳动时间随着生产技术的进步和劳动生产率的提高而发生变化。假定商品价格与价值一致，且其他条件不变，这时商品的价值、价格二者和劳动生产率的关系是（ ）。","o":["价值与价格将随之发生反方向的变化","价格不变，价值发生反方向的变化","价值不变，价格发生反方向的变化","价值与价格将随之发生同方向的变化"],"a":"A","e":"同一时间生产的商品越多，平均到每件商品的社会必要劳动时间越短，单位价值量随之下降。"},{"t":0,"n":29,"q":"马克思主义哲学认为“物质不依赖于人的意识而存在，并能为人的意识所反映”，这一表述体现物质范畴的唯一特性是（ ）。","o":["科学性","客观实在性","普遍性","客观存在性"],"a":"B","e":"“不依赖于人的意识”强调客观实在性。“能为人的意识所反映”则说明世界具有可知性。"},{"t":0,"n":30,"q":"某私营企业连续五年把大部分税后利润用于新建厂房、更新设备、增聘工人，企业规模不断扩大，而企业主个人消费占比很小。这种把剩余价值重新转化为资本的过程，其实质是（ ）。","o":["生产资料在资本家之间重新分配的过程","资本家用无偿占有的剩余价值扩大资本规模，进而占有更多的剩余价值","提高工人工资、改善工人生活水平的主要途径","资本家节制消费、勤俭积累个人财富的结果"],"a":"B","e":"把剩余价值再投入生产就形成资本积累，扩大后的资本可以支配更多雇佣劳动。"},{"t":0,"n":31,"q":"科研人员通过田间观察获取水稻生长、抗病性等资料，经过分析综合，总结出有关性状的规律性认识。从认识运动看，这一过程主要体现（ ）。","o":["理性认识回到实践，实现认识的第二次飞跃","认识运动具有无限性，认识永远不会停止","实践是检验认识真理性的唯一标准","感性认识上升为理性认识，实现认识的第一次飞跃"],"a":"D","e":"从观察、记录到分析、概括规律，是由感性认识到理性认识的第一次飞跃。第二次飞跃才回到实践。"},{"t":0,"n":32,"q":"社会形态的更替由社会基本矛盾运动规律所决定，具有客观必然性；但不同民族、国家究竟走向何种社会形态，又表现出一定的历史选择性。这表明（ ）。","o":["社会形态更替的客观规律可以被人为地改变","社会形态更替完全取决于人们的主观愿望","社会形态更替只有特殊性，不存在普遍规律","社会形态更替的必然性通过人们的自觉选择来实现，而这种选择归根到底取决于人民群众的根本利益和对社会发展规律的把握"],"a":"D","e":"社会规律通过人的活动实现，人们作出选择时也受现实条件和客观规律制约。"},{"t":0,"n":33,"q":"马克思主义哲学认为，物质和运动是不可分割的。在哲学上，设想存在不运动的物质，将会导致（ ）。","o":["形而上学","相对主义","唯心主义","庸俗唯物主义"],"a":"A","e":"把物质想成绝对静止，否认运动的普遍性，会落入用静止眼光看世界的形而上学。"},{"t":0,"n":34,"q":"某服装企业去年上线的款式因消费潮流变化而滞销，仓库里积压了数十万件成衣，企业不但收不回成本，还要按月支付仓储费用。这一事实表明（ ）。","o":["价值的存在与物的有用性互为前提","物只要有用，就有价值","价值与物品有没有用没关系","价值的存在以物的有用性为前提"],"a":"D","e":"有用性是商品价值的物质承担者。只有使用价值还不够，自然界的空气有用，却未必具备商品价值。"},{"t":0,"n":35,"q":"“和而不同，同则不和”，这种对和谐的看法表明（ ）。","o":["和谐和矛盾是统一的","和谐包含着矛盾","有矛盾就没有和谐","和谐与矛盾是排斥的"],"a":"B","e":"“和而不同”允许差异和对立存在，和谐体现矛盾双方在一定条件下的协调统一。"},{"t":0,"n":36,"q":"新时代我国加强法治建设，完善中国特色社会主义法律体系，推进国家治理体系和治理能力现代化。从唯物史观角度看，法治建设属于（ ）。","o":["观念上层建筑范畴","生产关系范畴","生产力范畴","政治上层建筑范畴"],"a":"D","e":"法律制度和国家治理机构属于政治上层建筑。注意把法律制度与作为观念的法律思想区分开。"},{"t":0,"n":37,"q":"“沉舟侧畔千帆过，病树前头万木春。”“芳林新叶催陈叶，流水前波让后波。”这两句诗包含的哲学道理是（ ）。","o":["新事物代替旧事物是事物发展的总趋势","矛盾是事物发展的动力","事物的发展是量变和质变的统一","事物是本质和现象的统一"],"a":"A","e":"“千帆过”“新叶催陈叶”描写新旧更替，指向事物发展的前进方向。"},{"t":0,"n":38,"q":"列宁在《唯物主义和经验批判主义》中指出：“实践标准实质上决不能完全地证实或驳倒人类的任何表象。这个标准也是这样的‘不确定’，以便不让人的知识变成‘绝对’，同时它又是这样的确定，以便同唯心主义和不可知论的一切变种进行无情的斗争。”这段论述表明（ ）。","o":["实践标准是确定性与不确定性的统一","实践标准是不确定的，因而不能充当检验真理的标准","实践标准是确定的，因而一次实践即可一劳永逸地证实全部认识","检验真理需要实践标准与逻辑证明两个并列的独立标准"],"a":"A","e":"实践是检验真理的唯一标准，但具体实践受历史条件限制，不能一次检验完一切认识。"},{"t":0,"n":39,"q":"民间有一种迷信说法叫作“喜鹊叫喜，乌鸦叫丧”。这句话的错误在于否定了联系的（ ）。","o":["条件性","客观性","普遍性","多样性"],"a":"B","e":"把鸟叫和人的吉凶主观拼接起来，缺少客观依据。联系有客观性，不能任意臆造。"},{"t":0,"n":40,"q":"1917年十月革命一声炮响，社会主义没有在马克思恩格斯曾经预想的西欧发达资本主义国家同时胜利，却首先在俄国这样一个经济文化相对落后的国家取得胜利。关于这一历史现象，下列理解最准确的是（ ）。","o":["证明生产力发展水平对社会主义革命并不重要","意味着经济文化越落后，社会主义革命越容易成功","说明马克思恩格斯关于“同时胜利”的设想从一开始就是错误的","表明社会主义革命的发生和突破点，是由帝国主义世界体系中矛盾最集中、最薄弱的环节决定的"],"a":"D","e":"分析突破口要看当时世界体系中各种矛盾的集中程度，单看一国经济发展水平解释不了这段历史。"},{"t":0,"n":41,"q":"实践主体与客体之间同时存在着实践、认识和价值等多种关系。在这些关系中，作为其他一切关系存在和发展基础的最根本关系是（ ）。","o":["实践关系","认识关系","价值关系","交互关系"],"a":"A","e":"人在实践中接触和改变世界，在此基础上才能形成对世界的认识与价值判断。"},{"t":0,"n":42,"q":"货币能够衡量一切商品的价值并促进交换，体现货币的本质是（ ）。","o":["一般等价物","价值","商品","使用价值"],"a":"A","e":"货币从商品世界中分离出来，固定地充当一般等价物，由此具备衡量价值和媒介交换等职能。"},{"t":0,"n":43,"q":"因果联系作为唯物辩证法的重要范畴，其区别于其他联系的根本标志是（ ）。","o":["一切前后相继的现象之间的联系","引起和被引起的现象之间的联系","反映和被反映的现象之间的联系","一切同时并存的现象之间的联系"],"a":"B","e":"先后相继的两个现象未必有因果关系。关键在于其中一个现象引起另一个现象。"},{"t":0,"n":44,"q":"在阶级对立社会中，阶级斗争是推动社会发展的重要力量。阶级斗争对阶级对立社会发展所起的作用是（ ）。","o":["唯一动力","直接动力","最终决定力量","根本动力"],"a":"B","e":"社会基本矛盾是根本动力。在阶级社会中，阶级斗争是推动社会发展的直接动力。"},{"t":0,"n":45,"q":"某建材经销商向水泥厂赊购一批水泥，双方约定三个月后一次性结清货款；到期日，经销商通过银行转账付清了全部款项。就“到期结清货款”这一行为而言，货币执行的职能主要是（ ）。","o":["价值尺度","支付手段","贮藏手段","流通手段"],"a":"B","e":"先交货、后结款，货币用于清偿既有债务。若是当场一手交钱一手交货，则主要是流通手段。"},{"t":0,"n":46,"q":"人类的出现，使世界发生了二重分化，即从自然界中分化出人类社会，从客观世界中分化出主观世界。自然界与人类社会、客观世界与主观世界相分化的关键是（ ）。","o":["人脑的出现","人的实践活动","语言文字的出现","人的意识活动"],"a":"B","e":"人在实践中改造自然、形成社会关系，同时形成主观认识，从而推动题中的两重分化。"},{"t":0,"n":47,"q":"国家垄断资本主义是国家政权与私人垄断资本相结合的资本主义。国家对经济生活进行干预和调节，其阶级实质是（ ）。","o":["消灭了资本主义基本矛盾","实现了生产资料公有制","彻底改变了资产阶级统治本质","维护资本主义制度和垄断资本的整体利益"],"a":"D","e":"题目问“阶级实质”，着眼于国家干预最终维护的制度和阶级整体利益。"},{"t":0,"n":48,"q":"习近平指出：“历史地看，经济全球化是社会生产力发展的客观要求和科技进步的必然结果，不是哪些人、哪些国家人为造出来的。”经济全球化的根本动因是（ ）。","o":["跨国公司的发展","科学技术革命和生产力的发展","国际贸易自由化","各国经济体制改革"],"a":"B","e":"科技进步和生产力发展使跨国分工成为可能。跨国公司是重要载体，贸易自由化属于促进条件。"},{"t":0,"n":49,"q":"某资本家经营的企业通过改进技术、提高劳动生产率，使其生产商品花费的劳动时间比社会必要劳动时间减少20%，由此，形成商品个别价值低于社会价值的部分是（  ）。","o":["相对剩余价值","剩余价值","超额剩余价值","绝对剩余价值"],"a":"C","e":"个别企业效率领先，使个别价值低于社会价值，按社会价值出售就能获得超额剩余价值。"},{"t":0,"n":50,"q":"认识我国改革开放和社会主义现代化建设的形势，必须分清主流和支流，看到取得的成绩是主流，只有这样才能不迷失方向，坚定信心。这在哲学上坚持了（ ）。","o":["运动发展的观点","“两点论 ”的观点","普遍联系的观点","“重点论”的观点"],"a":"D","e":"既看主流又看支流体现两点论，题干进一步强调把握主流，落脚在重点论。"},{"t":0,"n":51,"q":"某机械厂年初投入资本800万元，其中厂房、机床等共600万元，可在多个生产周期中使用并逐步磨损；钢材、电力和工人工资等共200万元，在一个生产周期内全部消耗并收回。把资本区分为上述两部分，其依据是（ ）。","o":["资本所有者身份的不同","资本价值周转方式的不同","资本在不同生产部门之间的分配比例","资本在价值增殖过程中的不同作用"],"a":"B","e":"固定资本的价值分多次转移和收回，流动资本的价值一次周转收回。分类依据是价值周转方式。"},{"t":0,"n":52,"q":"“世界上各种事物千差万别，但本质上具有统一性”，这种统一性是（ ）的统一。","o":["单一性","多样性","物质性","精神性"],"a":"C","e":"世界万物形态多样，其统一性在于物质性，不能把这种统一归结为某一种具体物质。"},{"t":0,"n":53,"q":"毛泽东在《改造我们的学习》中对“实事求是”作了经典界定：“‘实事’就是客观存在着的一切事物，‘是’就是客观事物的内部联系，即规律性，‘求’就是我们去研究。”这一界定所要求的认识论方法论是（ ）。","o":["以主观愿望和情感好恶作为判断是非的标准","把零散的感性经验直接等同于客观规律","一切从实际出发，在实践中探求并按客观规律办事","从原则和本本出发推导现实，以理论裁剪事实"],"a":"C","e":"“实事”要求立足客观实际，“求是”要求通过实践探求事物内在规律并按规律行动。"},{"t":0,"n":54,"q":"垄断利润是垄断资本家凭借其在生产和流通中的垄断地位而获得的超过平均利润的高额利润。垄断利润主要是通过（ ）实现的。","o":["垄断组织制定垄断价格","垄断组织在经济生活中起决定作用","率先提高劳动生产率以获取超额剩余价值","国家垄断资本主义的发展"],"a":"A","e":"区分“来源”和“实现方式”。垄断利润通过垄断高价出售或垄断低价收购等方式实现。"},{"t":0,"n":55,"q":"在新时代坚持和发展中国特色社会主义的伟大实践中，我们党不断推进理论创新，形成了马克思主义中国化时代化的最新成果，这一重大理论成果是（ ）。","o":["习近平新时代中国特色社会主义思想","三民主义","邓小平理论","毛泽东思想"],"a":"A","e":"题干限定“马克思主义中国化时代化的最新成果”，对应习近平新时代中国特色社会主义思想。"},{"t":0,"n":56,"q":"资本主义国家的职能是以（  ）为根本内容。","o":["服务于资本主义制度和资产阶级的利益","服务于广大人民群众的利益","服务于高级知识分子的利益","服务于农民和工人阶级的利益"],"a":"A","e":"政治统治和社会管理职能都要放在国家的阶级性质下理解，关键是看其根本服务对象。"},{"t":0,"n":57,"q":"某企业与新招录的工人约定：每日工作8小时，日工资200元。而该工人一天劳动所创造的新价值为320元。企业主之所以愿意雇用工人，从根本上说是因为劳动力这种商品（ ）。","o":["其价值在劳动中会全部丧失","其价值在劳动中会转移到新产品中","只会创造出和自身价值相等的价值","使用时会创造出大于自身价值的新价值"],"a":"D","e":"资本家支付劳动力的价值，获得劳动力的使用权。劳动者在劳动中创造的新价值可以超过工资。"},{"t":0,"n":58,"q":"一些西方国家长期向世界输出所谓“普世价值”，把资产阶级的自由、民主、人权说成是“全人类共同的价值”，并以此评判他国制度。马克思主义认为，资本主义意识形态归根到底是（ ）。","o":["在资本主义经济基础上产生、为资产阶级统治服务的观念体系","反映全体社会成员共同利益的观念体系","超阶级的、适用于一切社会的普遍真理","由少数思想家个人偏好决定的文化现象"],"a":"A","e":"意识形态以一定经济基础为根源，并为相应阶级利益和政治统治提供观念支持。"},{"t":0,"n":59,"q":"某工厂的招工广告写明：“每天工作8小时，日薪200元。”工人进厂后，机器和原料由厂方提供，工人按厂方安排的操作规程劳动，产品全部归厂方所有并由厂方出售。马克思指出：“实际上，在商品市场上同货币所有者对立的不是劳动，而是工人。”这说明资本家在市场上购买的是（ ）。","o":["工人的人身自由","工人的劳动能力","工人的劳动","工人的消费能力"],"a":"B","e":"交易发生在生产之前，工人出卖一定时间内可供使用的劳动能力。劳动是这种能力的实际使用。"},{"t":0,"n":60,"q":"高铁匀速行驶时，车厢桌板上的水杯相对于车厢保持静止，相对于站台则随列车运动。这说明（ ）。","o":["运动是绝对的，静止是相对的，二者相互联系","静不是动，动不是静","动是必然的，静是偶然的","动是静的原因，静是动的结果"],"a":"A","e":"水杯相对车厢位置不变，又随车相对站台运动。静止有具体条件，运动具有绝对性。"},{"t":0,"n":61,"q":"在对待社会历史发展及其规律问题上，有唯物史观与唯心史观两种根本对立的观点，划分其根本对立的标准是对（ ）问题的不同立场。","o":["是否承认社会历史的规律性","是否承认社会存在决定社会意识","是否承认社会意识的能动作用","是否承认阶级斗争"],"a":"B","e":"划分两种历史观，要看如何回答社会存在和社会意识谁决定谁这个问题。"},{"t":0,"n":62,"q":"列宁指出“辩证的转化和非辩证的转化的区别在哪里呢？在于飞跃，在于矛盾性，在于渐进过程的中断”，这一论述表明，区分量变与质变的根本标志是（ ）。","o":["事物的变化是大还是小","事物的变化是否超出度的范围","事物的变化是否显著","事物的变化是否迅速"],"a":"B","e":"“度”是事物保持自身质的数量界限。度内变化是量变，突破这一界限就发生质变。"},{"t":0,"n":63,"q":"马克思主义哲学强调“实践”是全部社会生活的本质。下列选项中，哪一项最准确地把握了马克思主义“实践”概念的根本属性。（ ）","o":["人类为了生存而必须适应环境的活动","人类能动地改造世界的社会性的物质性活动","人类一切有意识有目的的活动","人们处理相互之间关系的活动"],"a":"B","e":"实践同时具有客观实在性、自觉能动性和社会历史性，单纯的思考也有目的，却不等于实践。"},{"t":0,"n":64,"q":"毛泽东同志曾为党的思想路线奠定了坚实的哲学基础，并为其确立了一个经典的表达。这一表达，至今仍被视作党的思想路线的核心，它是（ ）。","o":["在实践中检验和发展真理","实事求是","理论联系实际","一切从实际出发"],"a":"B","e":"从客观事实出发，探求事物规律，把认识运用于实际，这一思想路线的核心概括是实事求是。"},{"t":0,"n":65,"q":"柏拉图提出 “认识即回忆”，主张人的知识来源于先天理念世界，这一观点属于（ ）。","o":["实践认识论","辩证唯物主义认识论","唯心主义先验论","旧唯物主义反映论"],"a":"C","e":"把知识的根源追溯到经验之前的理念世界，符合唯心主义先验论的特征。"},{"t":0,"n":66,"q":"19世纪自然科学的一系列重大成就，为马克思主义的产生提供了自然科学前提。其中，被恩格斯誉为奠定辩证唯物主义自然观基础的“三大发现”是（ ）。","o":["天体演化学说、地质渐变论、板块构造学说","万有引力定律、电磁感应定律、原子—分子学说","细胞学说、能量守恒与转化定律、生物进化论","相对论、量子力学、基因工程"],"a":"C","e":"三项发现分别揭示生物结构的统一、自然界能量形式的联系和生物界的历史发展。"},{"t":0,"n":67,"q":"马克思主义哲学中，辩证否定的“扬弃”体现了事物发展的辩证关系，“扬弃”的本质是（ ）。","o":["既克服又保留","彻底抛弃","全部继承","矛盾的调和"],"a":"A","e":"“扬弃”包含克服消极因素和保留积极因素两个方面，由此把新旧事物联系起来。"},{"t":0,"n":68,"q":"“吾爱吾师，吾更爱真理”表达了不因权威而改变对真理的判断。真理的内容不依赖于人的地位、权势或个人好恶。这主要体现真理的（ ）。","o":["直接现实性","客观性","能动性","相对性"],"a":"B","e":"权威和个人好恶无法决定认识是否符合客观对象。真理的客观性首先指真理内容的客观性。"},{"t":0,"n":69,"q":"在认识的本质问题上，存在两条根本对立的认识路线，这两条路线是（ ）。","o":["唯物主义反映论与唯心主义先验论的对立","可知论与不可知论的对立","能动的反映论与被动的反映论的对立","唯物辩证法与形而上学的对立"],"a":"A","e":"一条路线从物到感觉和思想，另一条从思想和感觉到物，区别在于认识从何处出发。"},{"t":0,"n":70,"q":"在对未来社会进行预判与构想这一问题上，马克思主义和空想社会主义的根本区别是（ ）。","o":["是否站在无产阶级立场上，坚持科学的立场、观点和方法","是否对未来社会进行了描绘","是否对资本主义进行了辛辣批判","是否看到了资本主义旧制度灭亡的命运"],"a":"A","e":"科学预见未来社会需要立足无产阶级立场，分析现实矛盾和社会发展规律。"},{"t":0,"n":71,"q":"劳动力商品的价值可以还原为维持劳动者自身生存所需要的生活资料价值，此外还包括劳动者家属所必需的生活资料价值、劳动者接受教育和训练的费用，并受历史和道德因素的影响。由此可见，劳动力商品的价值（ ）。","o":["是由劳动者的劳动强度和熟练程度决定的","是由劳动者为资本家创造的剩余价值决定的","是由生产、发展、维持和延续劳动力所必须的生活必需品的价值决定的","是由劳动者劳动时间的长短决定的"],"a":"C","e":"劳动力作为商品，其再生产需要劳动者及家庭的生活资料，也包括必要的教育训练费用。"},{"t":0,"n":72,"q":"垄断资本主义形成后，垄断组织虽然在经济生活中占据重要地位，但竞争并没有消失。关于垄断与竞争的关系，下列说法正确的是（ ）。","o":["垄断使资本主义社会的基本矛盾得到根本解决","垄断形成后自由竞争与一切竞争完全消失","垄断不能消除竞争，而是使竞争在新的条件下继续存在","垄断组织之间不再存在竞争"],"a":"C","e":"垄断没有消除商品经济和竞争的条件，垄断组织之间、内部及其与非垄断企业之间仍会竞争。"},{"t":0,"n":73,"q":"面对资本主义社会的深刻矛盾与无产阶级的现实苦难，马克思和恩格斯致力于探索人类解放的道路。马克思、恩格斯创立马克思主义的现实需求是（ ）。","o":["证明社会主义革命可能在一国或者数国首先发生并取得胜利","推动无产阶级从自觉转向自发","适应无产阶级实际斗争的要求","将无产阶级夺取政权的成功经验推广到所有国家"],"a":"C","e":"题干强调“现实需求”。工人运动发展迫切需要科学理论指导，构成创立新理论的实践要求。"},{"t":0,"n":74,"q":"金融寡头是指操控国民经济命脉，并在实际上控制国家政权的少数垄断资本家或垄断资本家集团。金融寡头在经济领域中的统治主要是通过“参与制”实现的。所谓“参与制”是指金融寡头（ ）。","o":["通过掌握一定数量的股票来层层控制企业","私人与国家共同投资开办合营企业","通过把自己的代理人送进政府或议会来为其垄断统治服务","通过建立政策咨询机构等方式参与政府的政策制定"],"a":"A","e":"通过持有控制性股份掌握母公司，再借母公司控制子公司，便能用较少资本控制更大资本。"},{"t":0,"n":75,"q":"人类社会生活中存在着复杂多样的关系，如家庭关系、政治关系、民族关系等。在唯物史观看来，所有这些关系得以建立和发展的最基础、最根本的关系是（ ）。","o":["思想关系","社会生产关系","血缘关系","法律关系"],"a":"B","e":"物质生产是社会生活的基础，生产关系构成其他社会关系建立和发展的基础。"},{"t":0,"n":76,"q":"第二次世界大战以后，（ ）崛起并成为资本主义社会居主导地位的资本所有制形式。","o":["劳动者个人所有制","法人资本所有制","私人股份资本所有制","个体资本所有制"],"a":"B","e":"二战后法人之间相互持股发展，法人资本所有制逐渐占据主导地位。"},{"t":0,"n":77,"q":"“社会一旦有技术上的需要，这种需要就会比十所大学更能把科学推向前进”。这句话包含的认识论道理是（ ）。","o":["实践是检验认识正确与否的标准","实践是认识的目的","实践是认识的来源","实践是认识发展的动力"],"a":"D","e":"技术需求提出新的研究课题，推动科学向前发展，关键词是“推向前进”。"},{"t":0,"n":78,"q":"列宁指出：“只要再多走一小步，哪怕是向同一方向迈的一小步，真理便会变成谬误。”这句话表明（ ）。","o":["真理和谬误是认识的两个阶段","真理和谬误在一定条件下可以相互转化","真理和谬误没有确定的区别","真理的标准是双重的"],"a":"B","e":"真理有适用条件和范围，超出条件而照搬正确结论，就可能走向谬误。"},{"t":0,"n":79,"q":"1848年2月，马克思、恩格斯合著的《共产党宣言》在伦敦发表。这部著作的发表标志着（ ）。","o":["剩余价值学说的创立","马克思主义的公开问世","马克思主义哲学的形成","唯物史观的初步形成"],"a":"B","e":"《共产党宣言》发表于 1848 年 2 月，是马克思主义公开问世的标志。"},{"t":0,"n":80,"q":"列宁指出：“统一物之分为两个部分以及对它的矛盾着的部分的认识…… 是辩证法的实质。” 矛盾是（ ）。","o":["对立面之间相互排斥和否定的关系","主体和客体相互作用关系","对立面之间相互联系和转化的关系","事物内部或事物之间既对立又统一的关系"],"a":"D","e":"矛盾双方既相互区别、相互排斥，又相互依存。斗争性和同一性是它的两种基本属性。"},{"t":0,"n":81,"q":"2023年9月习近平总书记在黑龙江考察时首次提出“新质生产力”，从共产主义条件看，新质生产力（ ）","o":["只是技术问题，与社会制度无关","可以直接过渡到共产主义","是实现共产主义物质基础的重要步骤","与共产主义无关"],"a":"C","e":"共产主义需要高度发展的生产力。发展新质生产力有助于为这一目标积累物质条件。"},{"t":0,"n":82,"q":"鲁迅说：“天才们无论怎样说大话，归根结底，还是不能凭空创造。描神画鬼，毫无对证，本可以专靠了神思，所谓‘天马行空 ’似的挥写了，然而他们写出来的，也不过是三只眼，长颈子，就是在常见的人体上，增加了眼睛一只，增长了颈子二三尺而已。 ”这表明（ ）。","o":["人能主观自生一些观念","一切要从实际出发","意识是对客观存在的能动反映","事物之间是普遍联系的"],"a":"C","e":"想象可以重新组合现实中的形象。新形象体现能动创造，构成它的素材仍来自客观存在。"},{"t":0,"n":83,"q":"圣西门、傅立叶、欧文等人的空想社会主义学说，是马克思主义的重要思想来源之一。这一学说的主要局限在于（ ）。","o":["主张用暴力革命推翻资本主义制度","没有对未来社会作出任何设想","没有揭露资本主义制度的种种弊端","没有找到实现社会变革的正确途径和依靠力量"],"a":"D","e":"空想社会主义批判了旧制度，也描绘了理想社会，但未能找到改造社会的现实力量和科学道路。"},{"t":0,"n":84,"q":"黑格尔说：同一句哲理，未经世事的青年与饱经沧桑的老人，理解的内涵与深度完全不同。这一现象说明（ ）。","o":["理性认识依赖于感性认识","理性认识以感性认识为基础，并随实践经验的积累而不断深化","理性指导下的感性认识丰富","感性认识依赖于理性认识"],"a":"B","e":"同一句话在不同阅历下有不同理解，说明理性认识要扎根感性经验，并随实践深化。"},{"t":0,"n":85,"q":"唯物辩证法作为揭示事物发展规律的科学体系，其贯穿所有规律和范畴的实质与核心是（ ）。","o":["对立统一规律","否定之否定规律","联系和发展的规律","质量互变规律"],"a":"A","e":"对立统一规律揭示发展动力，贯穿其他规律和范畴，是唯物辩证法的实质与核心。"},{"t":0,"n":86,"q":"某资本家投资150万元，每次投资所获得的利润为30万元，假定其预付资本的有机构成为4:1，那么该资本家每次投资所实现的剩余价值率为（ ）。","o":["1.5","0.75","1","1.25"],"a":"C","e":"资本有机构成 c∶v＝4∶1，可变资本 v＝150÷5＝30 万元。剩余价值 m＝30 万元，剩余价值率 m÷v＝1，即 100%。若除以全部预付资本，算出的是利润率。"},{"t":0,"n":87,"q":"恩格斯曾强调：“辩证法在考察事物及其在观念上的反映时，本质上是从它们的联系、它们的联结、它们的运动、它们的产生和消逝方面去考察的。”唯物辩证法的总特征是（ ）。","o":["唯物辩证法的范畴体系","矛盾的对立面又统一又斗争的观点","运动和静止辩证统一的观点","普遍联系和永恒发展的观点"],"a":"D","e":"从相互联结看事物体现联系观点，从产生与消逝看事物体现发展观点。"},{"t":0,"n":88,"q":"恩格斯指出，国家并不是从来就有的，它是社会在一定发展阶段上的产物，是阶级矛盾不可调和的产物。关于国家的实质，下列理解正确的是（ ）。","o":["国家是管理社会公共事务的中立机构，本身不具有阶级属性","国家是氏族组织自然演化的结果，与阶级的分化和对立无关","国家是经济上占统治地位的阶级维护自身利益、实施阶级统治的政治权力机关","国家是全体社会成员通过订立契约让渡权利而形成的公共机构，代表全社会共同利益"],"a":"C","e":"国家是阶级矛盾不可调和的产物，理解其实质要看它维护哪个阶级的统治。"},{"t":0,"n":89,"q":"在哲学基本问题上，客观唯心主义认为世界的本原是独立于人的意识之外的某种客观精神。下列观点中，属于客观唯心主义的是（ ）。","o":["原子是世界的共同基础","水是万物的始基","存在就是被感知","绝对精神是世界的主宰"],"a":"D","e":"客观唯心主义将独立于个人意识的某种精神实体当成世界本原，“绝对精神”是典型表述。"},{"t":0,"n":90,"q":"马克思、恩格斯批判地继承了德国古典哲学的优秀成果，把黑格尔辩证法的“合理内核”和费尔巴哈唯物主义的“基本内核”加以改造，创立了马克思主义哲学。这说明马克思主义哲学（ ）。","o":["是在批判继承中实现的理论创新","对德国古典哲学采取了全盘否定的态度","是对德国古典哲学的简单照搬","与德国古典哲学在性质上完全一致"],"a":"A","e":"吸收已有成果中的合理因素，同时改造其理论基础，体现批判继承与创新的统一。"},{"t":0,"n":91,"q":"习近平总书记指出，马克思主义具有鲜明的实践品格，不仅致力于科学解释世界，更致力于积极改变世界。这体现马克思主义首要和基本的观点是（ ）。","o":["矛盾对立统一观点","普遍联系发展观点","物质第一性观点","实践的观点"],"a":"D","e":"“改变世界”把理论与现实行动联系起来，突出马克思主义的实践观点。"},{"t":0,"n":92,"q":"在无产阶级解放斗争与革命事业发展进程中，发挥领导核心作用、始终站在斗争最前列的政治组织，被明确为无产阶级的先锋队。关于无产阶级政党的根本定位，下列表述正确的是（ ）。","o":["资产阶级的对立联合体","无产阶级的先锋队","普通群众的自治团体","全体社会成员的代表组织"],"a":"B","e":"题干问的是政党的根本定位。无产阶级政党作为先锋队，代表无产阶级的根本利益。"},{"t":0,"n":93,"q":"某种农作物的种子萌发、生长、结出新种子，新的种子既延续了原有生命过程，又包含新的发展可能。由此说明否定之否定规律揭示事物发展的（ ）。","o":["源泉和动力","结构和功能","方向和道路","形式和状态"],"a":"C","e":"否定之否定揭示前进性与曲折性的统一，回答事物朝什么方向、沿什么道路发展。"},{"t":0,"n":94,"q":"在社会主义根本制度不变的前提下，我国通过深化经济体制、政治体制、文化体制、社会体制改革，破除束缚生产力发展的体制机制障碍，推动经济社会持续发展。唯物史观认为，这一活动属于（ ）。","o":["社会改革，是同一社会形态发展过程中的自我调整和自我完善","阶级斗争的最高形式","社会形态的根本更替","社会革命，是一个阶级推翻另一个阶级统治的政治斗争"],"a":"A","e":"在同一社会形态内部调整和完善制度属于改革。社会革命涉及社会形态的根本变革。"},{"t":0,"n":95,"q":"中医治病讲究“对症下药”，根据患者不同病症、体质配不同的药。下列成语与“对症下药”体现相同哲学原理的是（ ）。","o":["好事多磨","量体裁衣","掩耳盗铃","祸福相依"],"a":"B","e":"“对症”和“量体”都要求先了解对象的特殊情况，再确定解决办法。"},{"t":0,"n":96,"q":"马克思认为，社会基本矛盾是社会发展的根本动力，下列关于社会基本矛盾表述正确的是（ ）。","o":["社会物质生产和社会精神生产之间的矛盾","生产和消费之间的矛盾","社会存在与社会意识之间的矛盾","生产力和生产关系、经济基础和上层建筑的矛盾"],"a":"D","e":"生产力与生产关系、经济基础与上层建筑两对矛盾贯穿社会发展过程，构成社会基本矛盾。"},{"t":0,"n":97,"q":"毛泽东指出“事物的矛盾法则，即对立统一的法则，是唯物辩证法的最根本的法则”，这一法则揭示矛盾是事物发展的（ ）。","o":["不同状态","辩证形式","趋势和道路","源泉和动力"],"a":"D","e":"对立统一规律回答发展动力问题，量变质变规律回答发展的形式和状态问题。"},{"t":0,"n":98,"q":"如果为早期的空想社会主义思想绘制一条时间线，那么在这条线的开端，作为整个谱系的奠基之作，首次系统性地描绘了空想社会主义蓝图的著作是（ ）。","o":["《乌托邦》","《太阳城》","《自然法典》","《论法制和法律的原则》"],"a":"A","e":"托马斯·莫尔的《乌托邦》以理想社会图景开启了近代空想社会主义思想史。"},{"t":0,"n":99,"q":"社会形态是建立在一定生产力水平之上的经济基础与上层建筑的统一体。马克思主义认为，区分不同社会形态的根本标志是（ ）。","o":["该社会的生产力发展水平和科学技术程度","该社会占统治地位的生产关系即经济基础的性质","该社会政治法律制度及设施的性质","该社会占主导地位的意识形态"],"a":"B","e":"社会形态是经济基础和上层建筑的统一体，其性质由占统治地位的生产关系决定。"},{"t":0,"n":100,"q":"实现人的自由而全面的发展，是马克思主义追求的根本价值目标，也是共产主义社会的根本特征。当年恩格斯回应卡内帕请求，为《新纪元》周刊题词，摘录了《共产党宣言》中区分新旧纪元的经典表述，这句话是（ ）。","o":["资产阶级的灭亡和无产阶级的胜利是同样不可避免的","哲学家们只是用不同的方式解释世界，问题在于改变世界","代替那存在着阶级和阶级对立的资产阶级旧社会的，将是这样一个联合体，在那里，每个人的自由发展是一切人的自由发展的条件","全部社会生活在本质上是实践的"],"a":"C","e":"注意原文的逻辑顺序。每个人的自由发展，是一切人的自由发展的条件。"},{"t":0,"n":101,"q":"马克思主义能够不断回应时代提出的新问题，并在实践中丰富和发展。马克思主义强大生命力的重要根源在于（ ）。","o":["科学性与阶级性的统一","实事求是","对抗性","以实践为基础的科学性与革命性的统一"],"a":"D","e":"科学性要求揭示客观规律，革命性指向改造世界和人的解放。实践使两者结合起来。"},{"t":0,"n":102,"q":"在资本主义社会再生产过程中，要连续不断地进行生产，必须把上一轮生产出来的产品顺利投入市场，并用换回的货币重新取得下一轮生产所需的各种要素。这一过程即社会总产品的实现，它包括（ ）。","o":["价值补偿和实物补偿","有形补偿和无形补偿","商品补偿和货币补偿","物质补偿和精神补偿"],"a":"A","e":"卖出产品取得货币实现价值补偿，用货币重新取得生产和生活资料实现实物补偿。"},{"t":0,"n":103,"q":"说一个人看问题：“只见树木、不见森林，只见局部，不见整体”，这体现他遵循的是（ ）。","o":["唯心辩证法观点","唯心主义观点","唯物辩证法观点","形而上学观点"],"a":"D","e":"把局部从整体联系中割裂开来，用孤立、片面的眼光看问题，体现形而上学思维。"},{"t":0,"n":104,"q":"利润平均化规律反映了在瓜分剩余价值上，资本家之间虽然存在竞争和矛盾，但在加强对工人阶级的剥削以榨取更大量的剩余价值这一点上，资本家之间有着共同的阶级利益。平均利润的出现是（ ）。","o":["同一部门内不同企业之间竞争的结果","不同行业之间工人联合斗争的结果","不同部门之间竞争的结果","国际上同类企业之间竞争的结果，不同行业之间工人联合斗争的结果"],"a":"C","e":"不同部门间资本流动使利润率趋于平均。同一部门内部竞争则促成社会价值的形成。"},{"t":0,"n":105,"q":"在私有制商品经济中，“生产者自认为付出了劳动、社会却不予承认”的现象反复出现。隐藏在这一现象背后、并衍生出其他各种矛盾的基本矛盾是（ ）。","o":["简单劳动和复杂劳动的矛盾","脑力劳动和体力劳动的矛盾","私人劳动和社会劳动的矛盾","具体劳动和抽象劳动的矛盾"],"a":"C","e":"劳动由私人独立进行，能否取得社会承认要经过交换。两者的矛盾贯穿私有制商品经济。"},{"t":0,"n":106,"q":"“善泳者溺，善骑者堕，各以其所好反自为祸”这句古话蕴含的哲理是（ ）。","o":["矛盾是事物发展的动力","矛盾双方在一定条件下可以相互转化","矛盾的主要方面决定事物的性质","要透过现象认识事物的本质"],"a":"B","e":"擅长游泳可能因大意而遇险，优势在一定条件下可以转化为劣势。"},{"t":0,"n":107,"q":"部分人片面夸大意识的作用，相信“意念移物”，甚至认为仅凭意念就能够直接改变物质结构，这种思想观念属于（ ）。","o":["认为人的思想是特殊物质的机械唯物主义","认为人具有主观能动性的实践唯物主义","主张精神是脱离人脑独立存在的客观唯心论","主张精神主宰客观物质世界的主观唯心论"],"a":"D","e":"把个人意念当成主宰外部世界的力量，是对主体精神作用的夸大。"},{"t":0,"n":108,"q":"唯物史观常将社会结构形象地比作一座大厦，其中，构成这座大厦的“地基”由特定历史时期的生产关系总和构成，它不仅支撑着整个社会结构，更决定着社会的根本性质。这一“地基”在唯物史观中的科学称谓是（ ）。","o":["生产力","经济基础","上层建筑","社会文化"],"a":"B","e":"经济基础指一定社会中占统治地位的生产关系的总和，上层建筑建立在它的基础之上。"},{"t":0,"n":109,"q":"当今世界，正在经历一场百年未有之大变局，世界进入新的动荡变革期。近年来，国际金融市场动荡不安，世界经济复苏脆弱乏力。有分析指出，经济衰退与扩张交替出现。过去50年里，每8年就发生一轮全球经济衰退，而每一次经济危机都会造成社会财富的巨大浪费。资本主义经济危机的本质特征是（ ）。","o":["周期性爆发","生产相对过剩","社会生产结构严重失调","虚拟经济脱离实体经济"],"a":"B","e":"过剩是相对于有支付能力的需求而言的。社会中仍然有人需要这些商品，却买不起。"},{"t":0,"n":110,"q":"古希腊米利都学派的代表人物泰勒斯提出了“水是万物的本原 ”的论点，春秋时代《管子》书中的《水地》篇中也表述了“水是万物的根源 ”的学说。上述观点（ ）。","o":["否认了意识是物质的产物和反映","是古代朴素唯物主义的观点，既具有合理性和进步性，又具有明显的局限性","是完全正确的，属于辩证唯物主义的观点","不符合客观实际，属于唯心主义的观点"],"a":"B","e":"用水等具体物质解释世界，坚持了物质第一性，又把物质一般归结为某种具体形态。"},{"t":0,"n":111,"q":"古希腊哲学家赫拉克利特提出“人不能两次踏入同一条河流”，深刻揭示了物质世界永恒变化的本质。从马克思主义哲学角度来看，物质的根本属性或存在方式是（ ）。","o":["静止","时空","客观实在性","运动"],"a":"D","e":"运动是物质的根本属性和存在方式。若问物质的唯一特性，则选客观实在性。"},{"t":0,"n":112,"q":"在资本主义社会里，资本家雇佣工人进行劳动并支付相应的工资。资本主义工资的本质是（ ）。","o":["工人所创造的剩余价值的一部分","工人所获得的资本家的预付部分","工人全部劳动的报酬","工人劳动力的价值或价格"],"a":"D","e":"工资表面上是全部劳动的报酬，实质是劳动力价值或价格的转化形式。"},{"t":1,"n":1,"q":"人们往往将汉语中的“价”和“值”二字与金银财宝等联系起来，而这两个字的偏旁却都是“人”，示意价值在“人”。马克思劳动价值论透过商品交换的物与物的关系，揭示了商品价值的科学内涵。其主要观点有（ ）。","o":["价值是凝结在商品中的一般人类劳动","价值在本质上体现了生产者之间的社会关系","具体劳动是商品价值的实体","劳动是社会财富的唯一源泉"],"a":"AB","e":"价值的实体是抽象劳动，体现商品生产者之间的社会关系。具体劳动创造使用价值，自然界也是物质财富的源泉。"},{"t":1,"n":2,"q":"绝对剩余价值是在必要劳动时间不变的条件下，由于工作日长度的绝对延长而生产的剩余价值。相对剩余价值是指在工作日长度不变的条件下，由于缩短必要劳动时间，相对延长剩余劳动时间而生产的剩余价值。二者的区别在于（ ）。","o":["是否通过缩短必要劳动时间生产","是否追逐超额剩余价值","是否延长了剩余劳动时间","是否通过延长工作日生产"],"a":"AD","e":"绝对剩余价值靠延长工作日，相对剩余价值靠缩短必要劳动时间。二者都会延长剩余劳动时间。"},{"t":1,"n":3,"q":"制鞋行业普遍推广自动化裁切线以后，生产一双鞋所耗费的社会必要劳动时间大幅下降，同一劳动时间内产出的鞋成倍增加。假定其他条件不变，该行业劳动生产率提高会使（ ）。","o":["该劳动者所生产商品的总价值量提高","该劳动者所生产商品的使用价值总量提高","单位商品的价值量不变","单位商品的价值量降低"],"a":"BD","e":"同样长的劳动时间生产出更多双鞋，使用价值总量增加。总价值量不变，分到每双鞋的价值量减少。"},{"t":1,"n":4,"q":"1844年2月，马克思、恩格斯发表在《德法年鉴》上的论文表明了，他们完成了（ ）的转变，为创立马克思主义奠定了思想前提。","o":["从革命民主主义转向共产主义","从唯物主义转向唯心主义","从空想社会主义转向改良主义","从唯心主义转向唯物主义"],"a":"AD","e":"两项转变分别发生在哲学立场和政治立场上，即转向唯物主义和共产主义。"},{"t":1,"n":5,"q":"“最蹩脚的建筑师从一开始就比最灵巧的蜜蜂高明的地方，是他在建房以前，就已经在自己的头脑中把它建成了。”这表明（ ）。","o":["意识活动具有创造性","意识指导实践改造世界","意识活动具有目的性和计划性","意识先于物质，意识决定物质"],"a":"ABC","e":"建筑师先在头脑中构思，再按计划建造，分别体现创造性、目的性和意识对实践的指导。"},{"t":1,"n":6,"q":"马克思提出“两个决不会”：无论哪一个社会形态，在它所能容纳的全部生产力发挥出来以前，是决不会灭亡的；而新的更高的生产关系，在它的物质存在条件在旧社会的胎胞里成熟以前，是决不会出现的。结合当代世界发展及我国社会主义建设，理解正确的有（ ）。","o":["社会形态更替受生产力发展及历史条件制约，具有长期性和复杂性","否定了“两个必然”的历史发展总趋势","不能主观冒进、超越历史发展阶段","资本主义仍有一定发展空间，不会瞬间消亡"],"a":"ACD","e":"新制度的产生受物质条件制约。既要看到历史发展趋势，也要认识到旧制度尚有发展空间、过渡需要时间。"},{"t":1,"n":7,"q":"依据唯物史观，上层建筑分为政治上层建筑与作为意识形态的观念上层建筑。下列各项中，属于观念上层建筑范畴的有（ ）。","o":["社会心理","道德、艺术","宗教、哲学","政治法律思想"],"a":"BCD","e":"观念上层建筑包括政治法律思想、道德、艺术、宗教和哲学等。国家机构、政治法律制度归入政治上层建筑。"},{"t":1,"n":8,"q":"价值是反映主体和客体之间意义关系的哲学范畴，是客体对个人、群体乃至整个社会的生活和活动所具有的意义，其基本特性有哪些（ ）。","o":["主体性","客观性","多维性","社会历史性"],"a":"ABCD","e":"价值依存于主体需要和客体属性，具有主体性与客观性。需要有多个维度，也会随社会历史条件变化。"},{"t":1,"n":9,"q":"关于认识主体和认识客体的相互关系，下列说法正确的有（ ）。","o":["二者没有关系","二者具有改造与被改造的实践关系","二者具有相互作用的关系","二者具有反映与被反映的认识关系"],"a":"BCD","e":"主体通过实践作用于客体，同时在认识中反映客体。二者之间存在双向作用。"},{"t":1,"n":10,"q":"随着生产技术的不断进步，某行业资本积累过程中，由技术构成变化引起且价格因素不变的不变资本与可变资本的比例由3∶1上升到5∶1。关于资本有机构成，下列说法正确的有（ ）。","o":["资本有机构成是由资本技术构成决定并反映其变化的资本价值构成","资本有机构成的提高意味着可变资本在总资本中所占比重上升","资本有机构成的提高使同量资本对劳动力的需求相对减少","资本有机构成通常用不变资本与可变资本的比例（c∶v）来表示"],"a":"ACD","e":"技术构成变化带动价值构成变化，形成资本有机构成的变化。c∶v 上升意味着可变资本相对份额下降。"},{"t":1,"n":11,"q":"从生产技术、资本运行和社会结构等方面看，当代资本主义出现了多种新变化。下列描述符合这些变化的有（ ）。","o":["社会阶级和阶层结构呈现复杂化、多样化趋势","科技创新加速资本主义生产方式变化","社会保障和收入分配政策发生一定调整","生产组织形式和企业经营方式不断调整"],"a":"ABCD","e":"观察当代资本主义的变化，可以从科技、生产组织、分配保障政策和阶级阶层结构四个层面入手。"},{"t":1,"n":12,"q":"马克思主义的基本特征体现了马克思主义的本质和使命，也展现了马克思主义的理论形象。下列属于马克思主义基本特征的有（ ）。","o":["人民性","实践性","科学性","发展性"],"a":"ABCD","e":"科学性体现揭示规律，人民性体现根本立场，实践性体现改造世界，发展性体现与时俱进。"},{"t":1,"n":13,"q":"劳动力是指人的劳动能力，是人的体力和脑力的总和，劳动力的使用价值即劳动。而劳动力要成为商品必须具备的基本条件有（ ）。","o":["劳动者必须使货币转化为资本","劳动者只能出卖自己的劳动力才能获取必需的物质条件","劳动者可以支配自己的劳动力","劳动者必须创造出比劳动力本身价值更大的价值"],"a":"BC","e":"劳动者必须能自由支配自己的劳动力，同时缺少独立谋生所需的生产资料，因而需要出卖劳动力。"},{"t":1,"n":14,"q":"历史唯物主义将人类社会生活划分为社会存在与社会意识两大范畴。其中，社会存在作为社会物质生活条件的总和，具体包括（ ）。","o":["人口因素","物质生产方式","自然地理环境","自然科学"],"a":"ABC","e":"社会存在包括自然地理环境、人口因素和物质生产方式。其中物质生产方式起决定作用。"},{"t":1,"n":15,"q":"马克思主义认为，资本主义终究要被社会主义所取代，这是历史发展的必然趋势，但这并不意味着资本主义会在短期内自行消亡。对于资本主义向社会主义过渡的长期性，理解正确的有（）。","o":["资本主义生产关系还有容纳生产力继续发展的空间","资本主义发展不平衡，决定过渡过程是一个逐步推进的过程","资本主义基本矛盾的激化会自然而然引导资本主义走向灭亡","资本主义向社会主义的过渡是一个复杂而长期的历史过程"],"a":"ABD","e":"旧生产关系尚有调整空间，各国发展也不平衡，因此这种社会转型具有复杂性和长期性。"},{"t":1,"n":16,"q":"不同事物有着不同矛盾，同一事物在发展不同时期矛盾也各不相同。下列体现矛盾特殊性原理的有（ ）。","o":["欲擒故纵，声东击西","对症下药，量体裁衣","物极必反，相反相成","因时制宜，因地制宜"],"a":"BD","e":"因人、因时、因地采取不同办法，才直接体现具体问题具体分析。物极必反主要讲矛盾转化。"},{"t":1,"n":17,"q":"以下各项中包含矛盾相互依存、相互转化思想的有（ ）。","o":["乐极生悲，苦尽甘来","千里之堤，溃于蚁穴","物极必反，相反相成","祸兮福所倚，福兮祸所伏"],"a":"ACD","e":"乐与悲、苦与甘、祸与福这些对立面相互联系，在一定条件下能够向对方转化。"},{"t":1,"n":18,"q":"交往是人类实践活动的重要组成部分，对社会生活有着重要的影响。这种影响主要表现在（ ）。","o":["促进生产力的发展","促进文化的发展与传播","促进社会关系的进步","促进人的全面发展"],"a":"ABCD","e":"交往使生产经验和文化得以传播，推动分工协作和社会关系发展，也为人的全面发展创造条件。"},{"t":1,"n":19,"q":"根据马克思主义经典理论，资本主义社会发展的两个基本历史阶段是（ ）。","o":["国家垄断资本主义","自由竞争资本主义","私人垄断资本主义","垄断资本主义"],"a":"BD","e":"阶段划分依据是竞争与垄断的地位变化。国家垄断资本主义属于垄断资本主义阶段的发展形式。"},{"t":1,"n":20,"q":"在社会生产过程中，生产力并非单一因素，而是具有内在结构的动态系统。根据马克思主义基本原理，构成生产力的基本要素包括（ ）。","o":["劳动关系","劳动资料","劳动对象","劳动者"],"a":"BCD","e":"劳动者借助劳动资料作用于劳动对象。这三者构成生产力的基本要素，劳动关系属于生产关系。"},{"t":1,"n":21,"q":"钱钟书在《围城》中写道：“天下就没有偶然，那不过是化了妆的、戴了面具的必然。”“偶然是化了妆的必然”的哲理在于（ ）。","o":["偶然是不存在的","偶然和必然产生和形成的原因相同","没有纯粹的偶然","偶然背后隐藏着必然"],"a":"CD","e":"偶然性有其客观原因，必然性通过大量偶然现象表现出来。这里保留偶然性和必然性的区别。"},{"t":1,"n":22,"q":"科学社会主义基本原则是科学社会主义理论体系的核心内容，是社会主义本质的集中体现，也是判断一种社会制度是否属于社会主义的根本标准。下列选项中，符合科学社会主义基本原则的有（ ）。","o":["在生产资料公有制基础上组织社会生产，不断满足全体社会成员的需要","在社会主义阶段就实行按需分配，取消商品生产和市场交换","坚持共产党的领导，坚持马克思主义的指导地位","实行投资分配、按资分红，允许资本无限扩张"],"a":"AC","e":"公有制基础上的生产要满足全体社会成员的需要，社会主义事业也需要无产阶级政党领导。"},{"t":1,"n":23,"q":"经济基础与上层建筑的矛盾运动是社会基本矛盾的重要内容。下列关于二者关系的表述，正确的有（ ）。","o":["上层建筑适合先进经济基础并促进其巩固发展时，推动社会进步","经济基础决定上层建筑的产生、性质和变革方向","上层建筑的性质决定经济基础的性质，并能脱离经济基础独立发展","上层建筑对经济基础具有能动的反作用，为自己的经济基础服务"],"a":"ABD","e":"经济基础决定上层建筑，上层建筑又反作用于经济基础。判断它是否推动进步，还要看它服务的经济基础是否先进。"},{"t":1,"n":24,"q":"在其他条件不变的情况下，随着资本家不断进行资本积累，且资本有机构成不断提高（按资本主义积累的一般规律考察），将会导致（ ）。","o":["平均利润率提高","可变资本在总资本中的比例降低","资本有机构成提高","相对过剩人口的形成"],"a":"BCD","e":"资本有机构成上升时，用于购买劳动力的资本所占比重降低，对劳动的相对需求下降，形成相对过剩人口。"},{"t":1,"n":25,"q":"恩格斯曾说：“正像达尔文发现有机界的发展规律一样，马克思发现了人类历史的发展规律。”马克思主义是（ ）。","o":["关于无产阶级解放、全人类解放和每个人自由而全面发展的学说","关于社会主义必然代替资本主义最终实现共产主义的学说","关于自然、社会和人类思维发展一般规律的学说","由马克思和恩格斯创立并为后继者所不断发展的科学理论体系"],"a":"ABCD","e":"从创立和发展、研究对象、社会发展方向、人的解放目标四方面可以理解马克思主义的理论内涵。"},{"t":1,"n":26,"q":"习近平总书记强调：“马克思主义是科学的理论，创造性地揭示了人类社会发展规律。”马克思主义理论体系的三个主要组成部分是（ ）。","o":["马克思主义政治经济学","马克思主义政治学","马克思主义哲学","科学社会主义"],"a":"ACD","e":"三个组成部分分别研究世界观和方法论、社会生产关系、社会主义和共产主义的发展规律。"},{"t":1,"n":27,"q":"在制定城市公共交通改进方案时，既要识别影响通勤的主要问题，又要兼顾不同群体和区域的具体条件。这体现的矛盾分析方法有（ ）。","o":["以一种方案解决所有地区全部问题","具体问题具体分析","坚持两点论和重点论相统一","抓主要矛盾，统筹兼顾"],"a":"BCD","e":"抓住主要矛盾不等于只管一件事。还要统筹其他矛盾，并根据各地情况采取具体办法。"},{"t":1,"n":28,"q":"哈士奇在寒冷地区可能被训练用于拉雪橇，在城市家庭则可能表现出不同活动需求。具体表现受环境、训练和饲养条件等因素影响。这启示我们（ ）。","o":["联系是有条件的，“二哈”的秉性与表现总是在特定条件下呈现","联系是为人服务的，动物与环境之间的联系可以随人的心意安排","条件是可以改变的，人可以在尊重客观联系的基础上发挥主观能动性","联系随条件而变化，不能脱离条件抽象地谈联系"],"a":"ACD","e":"表现随环境和训练条件而变，说明联系有条件性。人们可以在尊重客观联系的前提下改变条件。"},{"t":1,"n":29,"q":"以下属于主观唯心主义观点的是（ ）。","o":["人的理性为自然立法","存在就是被感知","物是绝对观念的外化","万物皆备于我"],"a":"ABD","e":"判断时看世界的根据被放在哪里。把人的理性、感知或自我作为根本依据，是本题的识别线索。"},{"t":1,"n":30,"q":"认识世界和改造世界是辩证的统一，表现在（ ）。","o":["认识的任务不仅在于解释世界，更重要的在于改造世界","认识和改造客观世界的过程也是认识和改造主观世界的过程","认识的任务归根到底在于解释世界","要有效改造世界，必须正确地认识世界"],"a":"ABD","e":"改造世界需要正确认识作指导。人在改造客观世界的实践中，也会丰富认识、改造自己的主观世界。"},{"t":1,"n":31,"q":"今天，贸易自由化、生产国际化、资本全球化已经深深嵌入全球经济的肌体和血脉，全面融入各国人民的日常生产生活中。经济全球化的表现有（ ）。","o":["金融的全球化","贸易的全球化","科技的全球化","生产的全球化"],"a":"ABD","e":"题目问的是经济全球化的主要表现，按本题口径记“生产、贸易、金融”。科技进步是重要推动力量，在这里不单列为一项。"},{"t":1,"n":32,"q":"我国持续放宽外商投资准入，外资进入虽会给本土部分行业带来冲击，但也能产生“鲶鱼效应”，倒逼国产品牌提升竞争力。新能源汽车行业的开放竞争，带动了自主品牌成长，促进行业良性发展。这给我们的启示有（ ）。","o":["矛盾双方既对立又统一，由此推动事物发展","矛盾双方可以相互吸取有利于自身的因素而获得发展","斗争性是事物存在和发展的前提","矛盾一方的发展以另一方的发展为条件"],"a":"ABD","e":"竞争双方相互制约，也互为发展条件。竞争中的学习和借鉴能够推动双方进步。"},{"t":1,"n":33,"q":"物联网是通过信息传感设备将各种物品与互联网连接起来，实现物品的自动识别、定位、跟踪、控制和信息的互联共享。近几年来，物联网技术开始越来越广泛地应用于经济和社会生活之中。这表明（ ）。","o":["人们可以根据自己的主观要求随意地创造事物间的联系","联系具有普遍性，事物之间的联系形式是多样的","人们可以根据事物固有的联系建立新的具体联系","事物间的联系因具有“人化”的特点进而主观化"],"a":"BC","e":"物联网建立在物体和信号已有的客观属性上。人可以建立新的具体联系，但这种联系有客观依据。"},{"t":1,"n":34,"q":"一个正确的认识常常不是一次完成的，而是要经过由实践到认识、再由认识到实践的多次反复才能完成。这是因为（ ）。","o":["人的认识受社会历史条件和科学技术条件的限制","事物的矛盾有个展开和发展的过程","认识受主体的生理因素和认识能力的限制","客观事物是多种矛盾的复杂的统一体"],"a":"ABCD","e":"从两方面理解认识的反复性。主体受能力和历史条件限制，客体本身复杂，矛盾还有逐步展开的过程。"},{"t":1,"n":35,"q":"价值评价是主体对客体价值及其实现程度的判断，下列关于价值评价的表述正确的有（ ）。","o":["价值评价的标准具有客观性，可以依社会历史发展的要求确立","价值评价以对客体属性的事实性认知为基础","价值评价的结果会因评价主体的不同而不同","价值评价的结果是否正确，只需看它是否符合评价者的主观愿望"],"a":"ABC","e":"价值评价需要事实基础和客观标准。不同主体的需要不同，评价结果也可能存在差异。"},{"t":1,"n":36,"q":"社会意识具有相对独立性。下列各项中，属于社会意识相对独立性表现的有（ ）。","o":["社会意识对社会存在具有能动的反作用","社会意识与社会存在的发展变化具有不完全同步性，存在不平衡性","社会意识的发展具有历史继承性，各种社会意识形式之间相互影响","社会意识的发展水平始终与社会经济发展水平成正比"],"a":"ABC","e":"社会意识有自身的传承和相互影响，与社会存在的变化不完全同步，并能反作用于社会存在。"},{"t":1,"n":37,"q":"当代资本主义在劳资关系、分配制度、社会保障等方面出现不少新的调整，很多人据此认为资本主义已经发生质的改变。关于当代资本主义新变化的原因，说法正确的有（）","o":["科学技术革命推动生产力发展","工人阶级争取权利的斗争","社会主义制度的优越性影响","资产阶级及其政府为维持资本主义制度而采取的政策调整"],"a":"ABCD","e":"新技术、工人斗争、社会主义制度的影响以及资本主义自身的政策调整共同推动了变化。"},{"t":1,"n":38,"q":"下列对共产主义实现的理解，正确的有（ ）。","o":["是无产阶级肩负的历史使命","是历史发展的必然","仅依靠理论假设无需实践","是一个长期的历史过程"],"a":"ABD","e":"要把实现共产主义的历史趋势、长期过程和承担这一使命的主体放在一起理解。"},{"t":1,"n":39,"q":"恩格斯曾指出，马克思毕生有两个具有划时代意义的理论贡献，它们彻底改变了人类对社会历史和经济运动规律的认识，这两大发现分别是（ ）。","o":["剩余价值学说","辩证法","劳动价值论","唯物史观"],"a":"AD","e":"唯物史观揭示社会历史发展规律，剩余价值学说揭示资本主义剥削的秘密。两者使社会主义从空想发展为科学。"},{"t":1,"n":40,"q":"19世纪30—40年代，法国里昂工人起义、英国宪章运动和德国西里西亚纺织工人起义相继爆发。三大工人运动的兴起（ ）。","o":["为马克思主义的产生提供了阶级基础和实践基础","说明工人阶级已经掌握了科学社会主义的理论武装","表明无产阶级作为独立的政治力量登上了历史舞台","推动马克思、恩格斯深入工人运动、总结斗争经验并探寻理论答案"],"a":"ACD","e":"三大工人运动表明无产阶级作为独立政治力量登上历史舞台，也为理论创立提供了阶级和实践基础。"},{"t":1,"n":41,"q":"下列选项能够体现实践是认识发展动力原理的是（ ）。","o":["实践不断地为人们提出新的研究课题","实践不断为人们提供新的经验","实践不断为人们的认识提供新的物质手段","实践改造了人的主观世界，锻炼和提高了人的认识能力"],"a":"ABCD","e":"实践向认识提出问题，提供经验和工具，同时锻炼人的认识能力，这些都是推动认识发展的途径。"},{"t":1,"n":42,"q":"价值规律像一只“看不见的手”，自发地调节着商品的生产和交换，但它的作用并不是万能的。在私有制商品经济中，价值规律的自发作用还会带来一系列消极后果。下列属于其消极后果的有（ ）。","o":["可能造成社会资源的浪费","可能阻碍技术的进步","使商品的价格始终等于其价值","可能引起商品生产者的两极分化"],"a":"ABD","e":"自发调节存在滞后性，可能带来资源浪费。竞争还可能促使生产者保守技术秘密，导致两极分化。"},{"t":1,"n":43,"q":"生产力与生产关系的相互作用构成生产方式的矛盾运动，这一规律是社会发展的基本规律。下列表述正确的有（ ）。","o":["生产力决定生产关系，生产力的状况决定生产关系的性质","生产关系对生产力具有反作用：适合生产力发展要求时推动生产力发展，不适合时阻碍生产力发展","生产关系可以长期超越生产力发展水平而独立起作用","生产关系一定要适合生产力状况的规律，是社会形态更替的重要规律"],"a":"ABD","e":"生产力决定生产关系，生产关系反作用于生产力。适合时促进发展，不适合时就会产生阻碍。"},{"t":1,"n":44,"q":"马克思在《资本论》中把人类社会历史划分为“必然王国”与“自由王国”两个递进的阶段，并把“自由王国”视为真正的人类历史的开端。某班围绕这一划分展开讨论，下列同学的发言正确的有（ ）。","o":["从必然王国走向自由王国，以生产力高度发展和消灭私有制为根本前提","必然王国是指人受自然力和社会关系支配、被异己力量奴役的状态","进入自由王国意味着人类不再受任何客观规律的制约","自由王国是指人摆脱盲目必然性的支配，成为自然界、社会关系和自身主人的状态"],"a":"ABD","e":"从受盲目力量支配到自觉掌握自身命运，需要高度发展的生产力和社会关系的根本变革。"},{"t":1,"n":45,"q":"下列关于中国传统哲学知行关系的观点，体现先验倾向、容易脱离实践经验的有（ ）。","o":["不登高山，不知天之高也，不临深溪，不知地之厚也（荀子）","“不出户，知天下”（《道德经》）","生而知之（孔子）","不虑而知（孟子）"],"a":"BCD","e":"注意题干问“先验倾向”。按题意，强调无需亲身经验即可知晓的说法符合要求，荀子强调亲身经历。"},{"t":1,"n":46,"q":"事物的发展通过自我否定实现螺旋式上升、波浪式前进，经历 “肯定—否定—否定之否定” 的完整过程。下列属于否定之否定现象的有（ ）。","o":["光的微粒说—光的波动说—光的波粒二象说","冰—水—汽","团结—批评—团结","麦粒—麦株—麦粒"],"a":"ACD","e":"否定之否定有克服与保留，表现为在更高阶段上复归。冰、水、汽只是物态变化，未体现这种发展过程。"},{"t":1,"n":47,"q":"唯物史观颠覆英雄史观的错误观点，明确人民群众是社会历史实践的主体与历史的创造者。依据唯物史观关于历史创造者的基本原理，作为社会历史主体的人民群众（ ）。","o":["从质上说是对社会历史发展起推动作用的人们","在任何历史时期都不包括剥削阶级","最稳定的主体部分始终是从事物质资料生产的劳动群众及其知识分子","从量上说是指社会人口中的绝大多数"],"a":"ACD","e":"从质看是否推动历史发展，从量看占社会人口的绝大多数。人民群众的具体范围随历史条件变化。"},{"t":1,"n":48,"q":"事物发展总是从量变开始，积累到一定程度就会引发质变，量变与质变相互依存、相互转化。下列格言中体现量变、质变规律的有（ ）。","o":["九层之台，始于垒土","千里之堤，溃于蚁穴","月晕而风，础润而雨","有无相生，前后相随"],"a":"AB","e":"累土成台强调逐步积累，蚁穴溃堤强调积累到一定程度引起质变。月晕与风讲联系，有无相生讲对立统一。"},{"t":2,"n":1,"q":"材料一：“广大航天人培育铸就了‘特别能吃苦、特别能战斗、特别能攻关、特别能奉献’的载人航天精神。这种精神是‘两弹一星’精神在新时期的发扬光大，是中华民族宝贵的精神财富。”材料来源：习近平《在会见天宫二号和神舟十一号载人飞行任务航天员及参研参试人员代表时的讲话》（2016年11月）。材料二：“载人航天精神纳入中国共产党人精神谱系第一批伟大精神，彰显了中国特色社会主义文化的先进性，为新时代奋斗提供了强大价值引领。”材料来源：中共中央党史和文献研究院《中国共产党人精神谱系（第一批）》发布文件（2021年9月）。材料三：“航天文化强调‘国家利益高于一切’的价值观，使不同机构、不同代际的航天工作者形成共同使命认同。在北斗工程中，20余万名科研人员跨部门协作，关键技术攻关周期缩短40%。”材料来源：国务院《国家创新驱动发展战略纲要》（2016年）。请运用“文化在社会发展中的作用”相关知识，分析上述材料。（15分）","o":[],"a":"1.文化为社会发展提供思想指引。学生结合材料进行阐述。（5分） 2.文化为社会发展提供精神动力。学生结合材料进行阐述。（5分） 3.文化为社会发展凝聚力量。学生结合材料进行阐述。（5分）"},{"t":2,"n":2,"q":"材料：贫穷不是社会主义！邓小平指出：“社会主义的本质，是解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。”……走自己的道路，建设有中国特色的社会主义！我们深刻认识到我国处于并将长期处于社会主义初级阶段，提出党在社会主义初级阶段的基本路线，积极发展公有制为主体、多种所有制经济共同发展的基本经济制度，不断完善社会主义市场经济体制，提出小康社会目标和现代化分步走战略，开创和发展了中国特色社会主义。 材料来源：摘编自《社会主义没有辜负中国》，新华社2021年6月6日电，新华网，https://www.xinhuanet.com/politics/2021-06/06/c_1127535562.htm，有删节 结合材料，说明社会主义本质理论对科学社会主义基本原则的丰富和发展，以及坚持和发展中国特色社会主义的重大意义。（15分）","o":[],"a":"1.社会主义本质理论强调“解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕”，把生产力标准与人民共同富裕的价值目标统一起来，深化了对“什么是社会主义”的认识，丰富和发展了科学社会主义关于公有制、按劳分配、满足全体社会成员需要等基本原则。（6分）2.坚持和发展中国特色社会主义，使科学社会主义基本原则在中国大地获得现实形态，使具有五百年历史的社会主义主张在世界上人口最多的国家开辟出具有高度现实性和可行性的正确道路，让科学社会主义在21世纪焕发出新的蓬勃生机，也为人类探索更好社会制度提供了中国方案。（9分）言之有理即可给分。"},{"t":2,"n":3,"q":"材料：恩格斯总结概括了哲学发展特别是近代哲学发展的历史事实，第一次明确指出“全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。”材料来源：《马克思恩格斯选集》第四卷，人民出版社2012年版，第229页。请根据材料，谈谈你对哲学基本问题的认识。（15分）","o":[],"a":"哲学的基本问题是存在和思维、物质与意识的关系问题，（5分）包括两个方面的内容：一是存在和思维、物质和意识谁为本原的问题，即何者为第一性的问题，对这一问题的不同回答，形成了唯物主义和唯心主义两种根本对立的哲学派别；（5分）二是存在和思维、物质和意识是否具有同一性的问题，即思维能否正确地反映存在、人能否认识或彻底认识世界的问题，对这一问题的不同回答，产生了可知论和不可知论的理论分野（5分）。（观点正确言之有理即可酌情给分）。"},{"t":2,"n":4,"q":"材料：马克思提到“在纺纱者看来，纱锭只是纺纱用的手段，亚麻只是纺纱的对象”，还有部分马克思经典作家也提出，纺织厂工人主要处理的是棉花、羊毛、麻等天然纤维或化学纤维等原材料，将其纺成纱线，或把纱线织成布。例如，纺纱工人把棉花通过梳理、牵伸、加捻等工序纺成棉纱；织布工人则将棉纱通过经纬交织织成布匹，而印染厂工人的劳动对象是已经织好的布匹，他们要在这些布匹上进行染色、印花等加工处理，赋予布匹各种颜色和图案。 材料来源：马克思：《资本论》第一卷，人民出版社 2004 年版，第 207页。 恩格斯：《英国工人阶级状况》，人民出版社 1956 年版，第 23—25 页。结合上述材料，分析商品二因素和劳动二重性之间的相互关系。（15分）","o":[],"a":"1.商品二因素：商品具有使用价值和价值两个因素，二者是对立统一的。（3分）劳动二重性：劳动二重性是指劳动既是具体劳动又是抽象劳动，是二者的辩证统一。（3分） 2.劳动二重性决定商品二因素。（3分） 具体劳动决定商品的使用价值，结合纺织厂工人的具体操作进行分析。（3分） 抽象劳动决定商品的价值，结合纺织厂工人的劳动进行分析。（3分）"},{"t":2,"n":5,"q":"材料：2023年9月15日，美国汽车工人联合会（UAW）组织福特、通用、斯特兰蒂斯三大车企的近5万名工人同时罢工，波及9家装配厂和38家零部件分销设施，罢工持续6周。同年11月20日，劳资双方达成新合同：到2028年4月，工人基本工资累计上涨25%，并恢复生活补贴调整，涨薪幅度超过过去22年数份合同的总和；约10.3万名工会成员参加投票，64%投了赞成票。福特公司估计，新合同将使每辆汽车的人工成本增加850至900美元；罢工期间，三大车企及供应商损失达数十亿美元。 材料来源：《经济参考报》2023年11月22日《美国汽车工人联合会与三大车企达成劳资协议》。 （1）结合材料，说明资本主义工资的本质是什么，并分析它为什么会表现为“劳动的价格”或“劳动的全部报酬”。（7分） （2）有人认为：“既然工会通过罢工和谈判就能让工资上涨25%，说明工人的地位已经改变，工人与资本家之间并不存在根本的利益对立。”请结合材料，运用所学知识对这一观点加以评析。（8分）","o":[],"a":"1.（7分）（1）本质：资本主义工资是劳动力价值或价格的转化形式，而不是劳动的价值或价格（3分）。 （2）它表现为“劳动的价格”，原因在于：工人出卖的是劳动力，而工资是在劳动之后按劳动时间（计时工资）或产品数量支付（计件工资）的，形式上就像是对全部劳动支付的报酬（4分）。 2.（8分）（1）这一观点是错误，它只看到工资上涨的现象，没有看到工人受雇佣、受剥削的地位并没有改变（2分）。（2）工资确实上涨了，但原因不是“工人地位改变”：罢工和谈判只是让工资更接近劳动力价值，这是工人斗争争来的结果，并不是资本家的恩赐（3分）。（3）生产资料仍然掌握在资本家手中，工人除了出卖劳动力没有别的出路；涨薪只是改变了新创造的价值在劳资之间的分配比例，剩余价值仍被资本家无偿占有，剥削关系并没有被触动。 因此，资本与雇佣劳动在根本利益上是对立的。工会斗争能够改善工人的眼前生活，却不能改变资本主义剥削制度本身（3分）。"},{"t":2,"n":6,"q":"材料一：古代中国和欧洲普遍认为地球是平的，这一观念在15世纪后逐渐被科学观测和航海实践所推翻。16世纪哥白尼提出日心说，麦哲伦环球航行证实地球为球体，科学真理最终取代了旧有观念。 材料来源：林超《中国大百科全书》（地理学卷）1980年（中文版） 材料二：列宁说：“只要再多走一小步，仿佛是向同一方向迈的一小步，真理就会变成谬误。” 材料来源：《列宁全集》俄文第2版第39卷《共产主义运动中的“左派”幼稚病》，1930年。 请结合材料，根据真理与谬误的关系原理谈谈你的启示。（15分）","o":[],"a":"1.真理与谬误是对立统一的辩证关系。（2分）2.真理与谬误相互对立。真理是人们对客观事物及其规律的正确反映，谬误则是错误或歪曲反映，二者在一定范围内具有明确界限。学生结合材料阐述。（4分） 3.真理与谬误相互依存，在一定条件下相互转化。二者相比较而存在，没有谬误也就无所谓真理。学生结合材料阐述。（4分） 4.围绕真理的特点、真理与谬误的关系以及方法论意义、检验真理的标准等方面展开论述。（5分）"},{"t":2,"n":7,"q":"材料：列宁在《帝国主义是资本主义的最高阶段》中指出，垄断是帝国主义最深厚的经济基础。帝国主义是资本主义发展到一定历史阶段的产物，其经济特征与自由竞争资本主义相比发生了重要变化。 材料依据：列宁《帝国主义是资本主义的最高阶段》，《列宁选集》第2卷，人民出版社2012年版，结合原著内容整理，非直接引文。 结合材料，运用马克思主义关于垄断资本主义的相关原理，阐述帝国主义的五个基本特征。（15分）","o":[],"a":"垄断资本主义有五个基本特征:(1)垄断组织在经济生活中起决定作用（3分）；(2)在金融资本的基础上形成金融寡头的统治（3分）；(3）资本输出有了特别重要的意义（3分）；(4)瓜分世界的资本家国际垄断同盟已经形成（3分）；(5)最大资本主义大国已把世界上的领土瓜分完毕（3分）。（学生结合材料，从垄断组织的地位，资本输出与垄断资本角度回答合理、观点正确即可）"},{"t":2,"n":8,"q":"材料一：你要有知识，你就得参加变革现实的实践。你要知道梨子的滋味，你就得变革梨子，亲口吃一吃。材料来源：毛泽东：《毛泽东选集》第一卷，人民出版社1991年版，材料二：“社会一旦有技术上的需要，这种需要就会比十所大学更能把科学推向前进。”材料来源：恩格斯《致瓦尔特·博尔吉乌斯》（1894年1月25日）材料三：“认识从实践始，经过实践得到了理论的认识，还须再回到实践去。”材料来源：毛泽东《实践论》（1937年），《毛泽东选集》第1卷，人民出版社1991年版。材料四：判定认识或理论之是否真理，不是依主观上觉得如何而定，而是依客观上社会实践的结果如何而定。真理的标准只能是社会的实践。 材料来源：毛泽东：《毛泽东选集》第一卷，人民出版社1991年版，请运用“实践在认识活动中的决定作用”原理，分析上述材料。（15分）","o":[],"a":"1.实践是认识的来源并结合材料进行阐述。（4分） 2.实践是认识发展的动力并结合材料进行阐述。（4分） 3.实践是认识的目的并结合材料进行阐述。（4分） 4.实践是检验真理的唯一标准并结合材料进行阐述。（3分）"},{"t":2,"n":9,"q":"材料一：新中国的成立，使中华民族从此进入了发展进步的历史新纪元，勤劳的中国人民响应党和国家号召积极投身社会生产建设、修建基础设施、支援边疆开发等，为恢复发展国民经济和社会主义现代化建设作出了巨大贡献。材料来源：王炳林《人民群众是推动新中国发展进步的力量源泉》（《光明日报》2019年10月30日） 材料二：社会主义文化事业是亿万人民群众的事业。人民群众是文化建设的主体，也是文化创新创造的主体，人民群众中蕴藏着深厚的文化创造源泉和昂扬的文化创造热情。 材料来源：沈江平《激发全民族文化创新创造活力》（《经济日报》2024年10月17日） 材料三：1978年冬，小岗村率先实行“包干到户”生产责任制，成为“农村改革的主要发源地”，中国的农村改革由此拉开序幕。“包干到户”之所以能够首先诞生于小岗村，既有党和政府工作重心转向的政策安排，又源于小岗村有着一群勤劳质朴，敢闯敢干的“大包干”带头人。 材料来源：《勇闯新路的小岗村“大包干”带头人》（光明网2025年1月3日）从马克思主义哲学原理角度，阐述人民群众是历史创造者的具体体现，并分析三则材料分别从哪些层面反映了这一观点？（15分）","o":[],"a":"马克思主义哲学认为人民群众是历史的创造者，主要体现在以下几个方面： 1.人民群众是社会物质财富的创造者。材料一中人民投身社会生产建设、修建基础设施、支援边疆开发等，为恢复发展国民经济和社会主义现代化建设作出了巨大贡献。（5分） 2.人民群众是社会精神财富的创造者。材料二中人民群众是文化建设的主体，也是文化创新创造的主体，体现了人民群众是精神财富的创造者。（5分） 3.人民群众是社会变革的决定力量。材料三中小岗村率先实行“包干到户”的家庭联产承包责任制，打破了旧的生产关系的束缚，推动了中国农村经济体制的深刻变革。（5分）"},{"t":2,"n":10,"q":"材料：在当代，从“批判地继承”到“有扬弃地继承”中华优秀传统文化，再到“创造性转化、创新性发展”中华优秀传统文化，表明在传统文化传承主导方针上，我们十分注重时代发展要求。与时俱进基础上的传承发展，有利于激发中华优秀传统文化的内生动力，实现与现代社会的有效对接与融合。 材料来源：李嘉楠《与时俱进推动中华优秀传统文化守正创新》（中国文化报，2024） 请联系材料，结合唯物辩证法中“否定”的深刻内涵，分析中华优秀传统文化在当代实现“创造性转化、创新性发展”的哲学依据。（15分）","o":[],"a":"1.材料中体现了辩证否定观。理论阐述：辩证的否定是事物的自我否定；辩证的否定是发展的环节；辩证的否定是联系的环节；辩证否定的实质是“扬弃”（5分）。2.结合原理合理阐述。第一级：能紧密联系材料，对原理与材料的结合进行充分、深刻的论述，逻辑严密，并形成正确的个人认识。（7—10分）第二级：能联系材料对原理进行论述，观点正确，逻辑较为清晰，并有一定的个人认识。（4—6分）第三级：能结合材料对原理进行一般性论述，观点基本正确，有主动思考意识。（1—3分）第四级：存在政治立场、意识形态严重错误，或完全离题。（0分）"},{"t":2,"n":11,"q":"材料一：“手推磨产生的是封建主的社会，蒸汽磨产生的是工业资本家的社会。科技革命改变了生产工具与劳动形式，推动产业结构与生产关系深刻变革。”材料来源：马克思《哲学的贫困》（1847年），《马克思恩格斯文集》第1卷，人民出版社2009年版，第602页。 材料二：“科学技术从来没有像今天这样深刻影响着国家前途命运，从来没有像今天这样深刻影响着人民生活福祉。” 材料来源：习近平《在中国科学院第十九次院士大会、中国工程院第十四次院士大会上的讲话》（2018年5月28日）。 材料三：“科学技术的进步拓展了人类认识视野，推动思维走向系统性、开放性与精确性，促使人们以理性与创新视角把握世界。” 材料来源：恩格斯《自然辩证法》（1883年），《马克思恩格斯文集》第9卷，人民出版社2009年版，第480页。请结合材料，分析科学技术在社会发展中的作用。（15分）","o":[],"a":"1.科学技术是推动经济和社会发展的强大杠杆。对生产方式产生了深刻影响，对生活方式产生了巨大影响，促进了思维方式的变革。（5分）2.结合材料对科技在社会发展中的作用进行阐述。第一级：能联系材料对科技在社会发展中的作用进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（7—10分）第二级：能联系材料对科技在社会发展中的作用进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（4—6分）第三级：能联系材料对科技在社会发展中的作用进行一定论述，观点正确，有主动思考意识。（1—3分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":2,"n":12,"q":"材料一：调查研究是感性与理性相互启发、实践与理论相互激发的过程。调查是感性的认知、实践的积累，研究是思辨的总结、理论的升华。材料来源：共产党员网，《让大地赋我们无穷力量——写在全党大兴调查研究之际》，2023年4月21日 。 材料二 ：习近平总书记指出：“通过深入实际调查研究，把大量和零碎的材料经过去粗取精、去伪存真、由此及彼、由表及里的思考、分析、综合，加以系统化、条理化，透过纷繁复杂的现象抓住事物的本质，找出它的内在规律，由感性认识上升为理性认识，在此基础上作出正确的决策。” 材料来源：共产党员网，《谈谈调查研究》，2015年12月15日。 请结合上述材料，谈谈感性认识和理性认识的关系。（15分）","o":[],"a":"1.理性认识依赖于感性认识。学生结合材料阐述。（5分） 2.感性认识有待于发展和深化为理性认识。学生结合材料阐述。（5分） 3.感性认识和理性认识相互渗透、相互包含。学生结合材料阐述。（5分）"},{"t":2,"n":13,"q":"马克思主义经典作家揭示了共产主义社会的基本特征，各国马克思主义者在自身的实践中不断深化对这些特征的认识。当代中国共产党人指出，共产主义社会，将是物质财富极大丰富，人民精神境界极大提高，每个人自由而全面发展的社会。材料一：“因地制宜发展新质生产力，把扎实推动共同富裕和人的全面发展作为价值取向。”（何立峰：《因地制宜发展新质生产力》，2025 年 11 月 11 日，人民网）。材料二：“中国式现代化是物质文明和精神文明相协调的现代化，物质富足、精神富有是社会主义现代化的根本要求。”（2022 年 10 月 16 日，党的二十大报告）。材料 三：“要进一步加强理论研究和实践探索，使我们的认识、政策、举措更加符合客观规律，从而逐步进入中国式现代化建设的‘自由王国’。”（求是网，2025 年 4 月 4 日） 结合材料，简述共产主义社会的基本特征。（15分）","o":[],"a":"1.物质财富极大丰富，消费资料按需分配（5分）。2.社会关系高度和谐，人们精神境界极大提高（5分）。3.实现每个人自由而全面的发展，人类从必然王国向自由王国的飞跃（5分）。学生结合材料进行阐述，言之有理即可给分。"},{"t":2,"n":14,"q":"材料一：“资产阶级的灭亡和无产阶级的胜利是同样不可避免的。”材料来源：马克思、恩格斯《共产党宣言》（1848年），《马克思恩格斯文集》第2卷，人民出版社2009年版，第43页。 材料二：“无论哪一个社会形态，在它所能容纳的全部生产力发挥出来以前，是决不会灭亡的；而新的更高的生产关系，在它的物质存在条件在旧社会的胎胞里成熟以前，是决不会出现的。”材料来源：马克思《〈政治经济学批判〉序言》（1859年），《马克思恩格斯文集》第2卷，人民出版社2009年版，第592页。 材料三：“社会主义经历一个长过程发展后必然代替资本主义。这是社会历史发展不可逆转的总趋势，但道路是曲折的。”材料来源：邓小平《在武昌、深圳、珠海、上海等地的谈话要点》（1992年），《邓小平文选》第3卷，人民出版社1993年版，第382—383页。 请结合材料，分析社会形态更替的前进性与曲折性的统一。（15分）","o":[],"a":"1.社会形态更替是前进性与曲折性的统一。社会形态更替的总趋势是前进的、上升的，社会基本矛盾运动决定了社会形态由低级向高级发展；但这一过程不是直线式的，新社会形态的成长需要长期的历史过程，社会发展中可能出现停滞、倒退甚至暂时的复辟。（5分）2.结合材料对社会形态更替的前进性与曲折性进行阐述。第一级：能联系材料对社会形态更替的前进性与曲折性进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（7—10分）第二级：能联系材料对社会形态更替的前进性与曲折性进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（4—6分）第三级：能联系材料对社会形态更替的前进性与曲折性进行一定论述，观点正确，有主动思考意识。（1—3分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":2,"n":15,"q":"材料一：“人们在自己生活的社会生产中发生一定的、必然的、不以他们的意志为转移的关系，即同他们的物质生产力的一定发展阶段相适合的生产关系。”材料来源：马克思《〈政治经济学批判〉序言》（1859年），《马克思恩格斯文集》第2卷，人民出版社2009年版，第591页。\n\n材料二：“学习马克思，就要学习和实践马克思主义关于生产力和生产关系的思想……自觉通过调整生产关系激发社会生产力发展活力，自觉通过完善上层建筑适应经济基础发展要求。”材料来源：习近平《在纪念马克思诞辰200周年大会上的讲话》（2018年5月4日）\n\n材料三：“推动生产关系和生产力、上层建筑和经济基础、国家治理和社会发展更好相适应，为中国式现代化提供强大动力和制度保障。”材料来源：《中共中央关于进一步全面深化改革、推进中国式现代化的决定》（2024年7月18日，中国共产党第二十届中央委员会第三次全体会议通过）\n\n请结合材料，分析生产力与生产关系的辩证关系及其对我国改革的指导意义。（15分）","o":[],"a":"1.生产力与生产关系是辩证统一的关系。（2分）生产力决定生产关系，生产力的状况决定生产关系的性质，生产力的发展变化决定生产关系的变革；（4分）生产关系对生产力具有反作用，适合生产力发展要求时推动生产力发展，不适合时阻碍生产力发展。生产关系一定要适合生产力状况的规律是社会发展的基本规律。（4分）2.结合生产力与生产关系的辩证关系谈谈对我国改革的指导意义，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（5分）"},{"t":2,"n":16,"q":"材料：美联储报告显示，截至2025年第三季度，美国1%最富裕家庭的财富占比达31.7%，创1989年有记录以来的最高水平，这部分家庭的资产合计约55万亿美元，大致相当于后90%家庭财富的总和；中间40%家庭的财富占比由20世纪末的约36%降至不足30%。同期，以工资和薪酬形式分配给劳动者的国内生产总值占比降至75年来最低水平；低收入和中等收入家庭的税后工资增幅分别为0.9%和1.6%，明显低于高收入家庭的3.7%。 材料来源：美联储相关报告，转引自《中国基金报》2026年1月23日报道《美联储报告：美国贫富差距达36年峰值，最富1%掌握超三成财富》；《经济日报》2026年2月《世经述评：“美式赢学”难掩经济弊病丛生》。 （1）结合材料，运用资本积累的理论，分析资本主义社会贫富两极分化不断加剧的根源。（8分） （2）有人认为：“只要不断提高最低工资标准、完善社会保障和税收调节，就能从根本上消除资本主义社会的贫富分化。”请结合材料，谈谈你对这一观点的认识。（7分）","o":[],"a":"1.（8分） （1）资本积累的实质，是资本家把无偿占有的剩余价值重新转化为资本，扩大生产规模，从而占有更多的剩余价值。资本积累的过程同时是资本有机构成提高的过程：不变资本的比重上升，可变资本的比重相对下降，资本对劳动力的需求相对减少，形成相对过剩人口（3分）。 （2）相对过剩人口的存在使劳动力供过于求，工人不得不在更差的条件下出卖劳动力，工资被压到劳动力价值以下甚至更低；而资本积累带来的社会财富则日益集中于少数资本家手中，由此形成“一极是财富的积累，一极是贫困的积累”的一般规律。材料中1%家庭财富占比达31.7%、劳动者报酬占GDP比重降至75年来最低，正是这一规律作用的结果（3分）。 （3）可见，贫富两极分化不是分配政策失误的偶然结果，而是根源于资本主义私有制和资本积累规律，是资本主义制度自身无法克服的痼疾（2分）。 2.（7分）该观点看到了再分配手段在一定范围内的调节作用，但认为可以“从根本上消除”贫富分化，是错误的。（参考要点：生产资料所有制决定分配关系；再分配只能在资本主义制度框架内起缓和作用；消除两极分化必须以生产资料公有制和按劳分配为前提。） 第一级：能正确判断观点，从生产资料所有制、资本积累规律、再分配手段的限度等角度展开较为充分的论述，逻辑清晰，并能结合材料形成正确的个人认识。（5—7分） 第二级：能正确判断观点，对所有制与分配的关系、再分配手段的局限性有一定论述，层次较清楚，有一定的个人思考。（2—4分） 第三级：能作出基本正确的判断，有主动思考意识，但论述不够充分。（1分） 第四级：存在政治立场、意识形态方面的严重错误。（0分）"},{"t":2,"n":17,"q":"材料：套袋技术是提升苹果品质的关键环节，不仅能优化果色、减少病虫害，还能显著提高商品率和经济效益。在阳川镇红土坡村，果农赵旺旭正带领工人娴熟地为果树套袋。“套袋技术的提升，种植苹果也能赚得更多，大家也都愿意投资种苹果，今年10亩初挂果的果园树势不错，预计能套6万袋，如果行情好，收入能超10万元，当然不同的果农因生产条件、技术运用等差异，收入各不相同。”作为当地支柱产业，庄浪县苹果种植总面积已达65万亩，其中挂果园45万亩。2024年，全县苹果产量76万吨，全产业链产值55亿元，成为乡村振兴的重要支撑。 材料来源：赵军宝 杜亮亮《庄浪：45万亩苹果穿“新衣”》（庄浪融媒2025年5月22日） 根据上述材料，阐述价值规律的三点积极作用。（15分）","o":[],"a":"1.自发调节生产资料和劳动力在社会各生产部门之间的分配比例。种植苹果也能赚得更多，大家也都愿意投资种苹果，体现了这一点。（5分）2.自发地刺激社会生产力的发展。套袋技术作为提升苹果品质的关键环节，被广泛应用于庄浪县的苹果种植中。果农们积极采用套袋技术，促进生产力的发展。（5分） 3.自发地调节社会收入的分配。在庄浪县苹果产业中，不同果农因生产条件、技术运用等差异，收入各不相同。（5分）"},{"t":2,"n":18,"q":"材料：十几年前，新能源汽车刚上路时，曾是被全民群嘲的“笑柄”：续航“腰斩”、冬天不敢开暖风，充电桩比车还难找，车主自嘲买的不是车，是伺候不起的“电动爹”。不少燃油车拥趸放话：“电动车就是政策催生的怪胎，烧不了几年。”然而，这个曾被预言“活不长”的“新生儿”，却以肉眼可见的速度长大：刀片电池、超级混动、智能驾驶等核心技术接连突破，充换电网络从“一桩难求”长成全球规模最大的充电体系（截至2025年底全国充电设施突破2000万个）。2022年，比亚迪宣布成为全球第一个停产燃油车的传统车企；到2025年，剧情彻底反转——全国新能源乘用车零售1280.9万辆，渗透率达57%，年度销量首次反超传统燃油车；比亚迪年销超460万辆，连续四年蝉联全球新能源汽车销冠，纯电销量超越特斯拉跻身世界第一，中国车企首次闯入全球车企销量前五。当年嘲笑电动车的人，如今排队试驾；当年“伺候不起的电动爹”，成了年轻人眼中的“真香”首选。（材料来源：综合整理自《中国新闻周刊》〔2026年2月24日〕《国产新能源车，首次反超了》、南方+〔2026年〕《从“中国巨头”到“全球玩家”，比亚迪高质量发展再启新程》等公开报道）结合材料，运用“新事物是不可战胜的”原理，分析新能源汽车从被群嘲到“真香”的原因及其给我们的启示。（15分）","o":[],"a":"1.新事物能够适应已经变化的环境和条件，具有新的要素、结构和功能。结合材料进行合理阐述。（4分）2.新事物是在旧事物的基础上发展起来的，既克服旧事物中消极的因素，又保留其合理因素，并增添旧事物所不能容纳的新内容。结合材料进行合理阐述。（4分）3.在社会历史领域，新事物符合人民群众的根本利益和要求，能够得到人民群众的拥护和支持。结合材料进行合理阐述。（4分）4.启示：要坚持用发展的眼光看待新事物，积极支持和促进新事物成长。（学生结合材料，从与环境、旧事物、与人民群众的关系角度论述合理、观点正确即可）（3分）"},{"t":2,"n":19,"q":"材料一：新时代以来，党中央立足我国生态治理现实国情，坚持把马克思主义生态基本原理同中国具体实际相结合、同中华优秀传统文化相结合，系统回答了生态文明建设重大理论和实践问题，创立并不断丰富习近平生态文明思想。我国坚持绿水青山就是金山银山理念，统筹污染治理、生态保护与绿色发展，持续推进生物多样性保护重大工程，积极参与全球环境治理，推动构建人与自然生命共同体，充分彰显了马克思主义在当代中国的强大生命力。材料来源：《求是》2025年第8期，《以中国式现代化全面推进美丽中国建设》 材料二：乡村振兴是新时代“三农”工作的总抓手，也是马克思主义关于城乡协调发展、共同富裕思想的生动实践。各地坚持以人民为中心的发展思想，依托乡村特色资源，大力发展特色种养、农产品加工、乡村旅游、农村电商等新业态，壮大乡村产业，拓宽农民增收渠道，改善农村人居环境，逐步缩小城乡差距，让广大农民共享改革发展成果。 材料来源：《人民论坛》2025年第5期，《以乡村振兴夯实共同富裕根基》 请结合材料谈谈你对马克思主义当代价值的理解。（15分）","o":[],"a":"1.马克思主义是观察当代世界变化的认识工具，马克思主义是指引当代中国发展的行动指南，马克思主义是引领人类社会进步的科学真理。（5分）2.结合马克思主义当代价值理论进行合理阐述。第一级：能联系材料对马克思主义当代价值进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（7—10分）第二级：能联系材料对马克思主义当代价值进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（4—6分）第三级：能联系材料对马克思主义当代价值进行一般性论述，观点正确，有主动思考意识；存在政治立场、意识形态严重错误0分。（0-3分）"},{"t":2,"n":20,"q":"材料一：喀什古城夜市通过形式多样的歌舞表演、模特大赛与整点抽奖等活动，成功营造夜间经济氛围，激发消费活力。夜市自2020年11月开业以来，开业率已达80%，不仅满足了群众消费需求，还带动周边群众增收致富。这一系列举措，是通过实践探索夜间经济发展路径的具体行动。 材料来源：《夜间经济升温 增添消费活力 提高劳动就业》（澎湃新闻·澎湃号·政务 2022年1月19日） 材料二：在夜市规划初期，对于“应主打餐饮还是文娱融合”存在争议。一种观点认为，夜市核心是“吃”，增加表演会挤占经营空间；另一种观点则认为，“餐饮+文化体验”才能形成独特吸引力。决策者没有停留于争论，而是决定先行先试，在夜市中划出特定区域进行歌舞表演、模特大赛等试点。结果，文娱区域人气火爆，显著拉动了周边餐饮摊位的客流和消费。正是这一实践效果，让各方统一了认识，最终确定了“增强文娱体验方式打造特色夜市”的发展路径。 材料来源：综合自喀什古城夜市调研报告及相关报道 请结合材料分析，为什么实践是检验真理的唯一标准？（15分）","o":[],"a":"1.实践是检验真理的唯一标准，这是由真理的本性和实践的特点所决定的。从真理的本性来看，真理是人们对客观事物及其发展规律的正确反映，其本性在于主观和客观相符。从实践的特点来看，实践具有直接现实性。（5分）2.结合真理的本性和实践的特点相关原理合理阐述。第一级：能联系材料对真理的本性和实践的特点相关原理进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（7—10分）第二级：能结合材料说明真理的本性和实践的直接现实性，并解释试点效果为什么能够检验认识。（4—6分）第三级：能联系材料对真理的本性和实践的特点相关原理进行一般性论述，观点正确，有主动思考意识。（1—3分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":2,"n":21,"q":"材料：在传统水稻制种生产中，农户主要依靠个人经验判断农时，对气象规律的把握不足，常因短时异常天气造成不可逆损失。随着气象监测与数字化预警能力的提升，浙江省宁海县在水稻制种基地布设了40个农田小气候监测站，建立“红黄绿”三色风险预警体系，并通过AI机器人向农户秒级推送精准预警信息。2025年梅汛期间，该预警系统帮助农户提前74分钟启动排涝，有效规避了灾害损失，实现亩产提升约20%。材料来源：中国气象报社《宁海：气象智护“种业芯片” 全链条赋能稻种丰产》（2025年12月16日）根据材料，结合“主观能动性和客观规律性的辩证关系”原理，分析宁海水稻制种前后结果不同的原因。（15分）","o":[],"a":"1.尊重客观规律是正确发挥主观能动性的前提。只有充分发挥主观能动性，才能正确认识和利用客观规律。尊重事物发展的客观规律性与发挥人的主观能动性，是辩证统一的，实践是客观规律性与主观能动性统一的基础。（5分）2.结合客观规律与主观能动性关系原理合理阐述。第一级：能联系材料对客观规律与主观能动性关系原理进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（7—10分）第二级：能联系材料对客观规律与主观能动性关系原理进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（4—6分）第三级：能联系材料对客观规律与主观能动性关系原理进行一般性论述，观点正确，有主动思考意识。（1—3分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":1,"q":"有人认为，社会革命就是推翻旧政权的暴力行动，只是特定历史时期的产物，与今天的和平建设年代没有关系；也有人认为，没有近代以来反帝反封建的新民主主义革命，就不可能有社会主义新中国的诞生和发展。马克思指出：“革命是历史的火车头。”请结合唯物史观关于社会革命的相关知识，评析上述观点并论述社会革命在社会发展中的作用。（20分）","o":[],"a":"（1）社会革命是阶级斗争的最高形式，是社会形态的质变，其实质是革命阶级推翻反动阶级的统治，用新的社会制度代替旧的社会制度。（2分）（2）社会革命是推动社会形态更替的重要动力。在社会形态更替过程中，只有通过社会革命，才能摧毁或瓦解过时的生产关系与上层建筑，为新社会制度的诞生扫清道路。（请联系实际对原理进行阐述）（6分）（3）社会革命能充分发挥人民群众创造历史的积极性和创造性。革命是被压迫者和被剥削者的盛大节日，人民群众在革命中焕发出巨大的历史主动性和创造性。（请联系实际对原理进行阐述）（6分）（4）社会革命改造教育了群众，也为无产阶级政党的产生和发展创造了条件。中国近代以来的历史证明，正是新民主主义革命的胜利才有社会主义制度的确立和中国式现代化的推进，社会革命并未远去，新时代坚持和发展中国特色社会主义是一场新的伟大社会革命。（请联系实际对原理进行阐述）（6分）"},{"t":3,"n":2,"q":"有人指出，资本主义民主实质是囿于“钱主”的民主、迷于“游戏”的民主、止于“选举”的民主。请结合所学知识，系统论述资本主义政治制度的阶级本质，并从民主运行、权力监督、利益代表等维度分析其固有的局限性。（20分）","o":[],"a":"1.资本主义的民主是金钱操纵下的民主，实际是资产阶级精英统治下的民主；法律名义上的平等掩盖了事实上的不平等；资本主义国家的政党制是一种维护资产阶级统治的政治制度；政党恶斗相互掣肘，决策效率低下，激化社会矛盾。（8分） 2.结合资本主义制度的局限性相关理论进行阐述。 第一级：能联系实际对资本主义制度的局限性相关理论进行充分论述，观点正确，逻辑清晰，并形成正确的个人认识。（9—12分） 第二级：能联系实际对资本主义制度的局限性相关理论进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（5—8分） 第三级：能联系实际对资本主义制度的局限性相关理论进行一定论述，观点正确，有主动思考意识。（1—4分） 第四级：存在知识性错误、论证严重偏离题意或仅作空洞表态而无知识内容的。（0分）"},{"t":3,"n":3,"q":"乡村振兴是全国的共同任务，各地乡村振兴都面临产业升级、生态保护、农民增收等共性问题。习近平总书记强调：“各地情况千差万别，抓落实务必实事求是、因地制宜，‘一把钥匙开一把锁’。”立足这一发展要求，我国各地依托自身资源禀赋与发展基础，探索形成差异化乡村振兴发展路径：浙江持续深化“千万工程”建设，依托水乡生态优势发展乡村文旅，打造宜居宜业和美乡村；贵州结合山地区位特征，运用大数据技术赋能现代农业，大力发展智慧农业；重庆立足山地、库区独特市情，深入推进巴渝和美乡村建设，石柱土家族自治县发展林下黄精特色产业、云阳县做强晚熟柑橘全产业链，走出贴合地方实际的特色振兴道路。请运用“矛盾的普遍性与特殊性关系”原理，论述乡村振兴战略的实施如何体现这一哲学观点。（20分）","o":[],"a":"1.矛盾的普遍性（共性）与特殊性（个性）是辩证统一的关系。矛盾的共性是无条件的、绝对的，矛盾的个性是有条件的、相对的。任何现存事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。（5分）2.结合矛盾的普遍性和特殊性关系原理合理阐述。第一级：能结合材料指出乡村振兴普遍性与各地差异化路径的特殊性，并说明二者如何统一，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（11—15分）第二级：能联系实际对矛盾的普遍性和特殊性关系原理进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（6—10分）第三级：能联系实际对矛盾的普遍性和特殊性关系原理进行一般性论述，观点正确，有主动思考意识。（1—5分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":4,"q":"近年来，新能源汽车行业快速发展。某国产电动车品牌最初通过持续改进电池技术（如提升能量密度、缩短充电时间），逐步扩大市场份额。2023年，该品牌电池技术取得重大突破，研发出固态电池技术，使续航里程突破1000公里，推动企业从行业追随者跃升为技术引领者，并带动整个产业链升级。请运用“量变质变规律”原理，分析该企业发展过程中如何体现这一哲学原理。（20分）","o":[],"a":"1.量变是质变的必要准备，质变以量变为基础，需要渐进积累过程。（5分） 2.质变是量变的必然结果，量变突破临界点（度）后必然引起质变。（5分） 3.量变与质变相互渗透。（2分）（1）量变过程中存在部分质变和阶段性质变。（4分） （2）质变过程中有量的扩张。（4分）学生能围绕问题，结合实际针对技术升级带动该企业发展展开分析，观点正确，论述较为充分，逻辑清晰。"},{"t":3,"n":5,"q":"立足我国资源环境客观现状与民生需求，习近平总书记提出“绿水青山就是金山银山”科学发展理念，引领全国转变发展思路，统筹污染治理、生态修复与产业绿色转型。经过多年综合治理，我国生态建设成效显著：全国森林覆盖率突破 25%，地级及以上城市空气质量优良天数比例达 89.3%，江河湖泊水质稳步改善。其中重庆南川区依托金佛山优良生态资源，深耕高山茶叶、特色康养、绿色现代农业等业态；湖南新宁立足崀山丹霞生态禀赋，做大脐橙、林下经济、生态文旅产业，两地走出生态产业化路径，实现生态环境提质、地方经济增收、群众收入上涨，真正达成 “天更蓝、水更清、腰包更鼓” 的发展实效。请结合“物质和意识的辩证关系”原理，谈谈你的认识。（20分）","o":[],"a":"1.物质决定意识，意识是人脑的机能和属性，是客观世界的主观映象。物质对意识的决定作用表现在意识的起源和本质上。意识具有能动的反作用，意识具有目的性和计划性；具有创造性；具有指导实践改造客观世界的作用，具有调控人的行为和生理活动的作用。（5分）2.结合物质和意识的辩证关系，进行论述。第一级：能准确完整地阐述物质和意识的辩证关系原理，紧密结合材料进行分析，既指出环境问题和人民群众呼声决定了绿色发展理念的产生，又阐述绿色发展理念指导实践取得了空气质量改善、森林覆盖率提高、绿色产业增收等成效，观点正确，论述充分，逻辑清晰，并能形成正确的个人认识。（ 11—15分）第二级：能正确阐述物质和意识的辩证关系原理，能够联系材料进行分析，或侧重物质决定意识或侧重意识的反作用，观点正确，逻辑较为清晰，有一定的个人认识。（ 6—10分）第三级 ：对物质和意识的辩证关系原理有基本理解，能简单联系材料或仅作原理陈述，观点正确，有主动思考意识但论述不够充分。（1—5分）第四级：存在政治立场、意识形态严重错误。（ 0分）"},{"t":3,"n":6,"q":"科学社会主义基本原则揭示了社会主义的共性规定，是各国建设社会主义必须坚守的根本遵循，但科学社会主义基本原则不是僵化的教条，不存在放之四海而皆准的固定建设模式。世界上不同社会主义国家，生产力水平、历史文化传统、所处时代条件各不相同，社会主义的发展也各有不同。请运用社会主义发展道路多样性的相关原理，论述各国社会主义建设为什么既要坚持科学社会主义基本原则，又要走适合本国国情的道路。（20分）","o":[],"a":"1.社会主义发展道路具有多样性，同时各国社会主义建设必须坚持科学社会主义基本原则。社会主义发展道路多样性，是由各国生产力发展状况与发展阶段、历史文化传统差异、时代条件变化共同决定的；坚持科学社会主义基本原则是社会主义的本质要求，基本原则与民族特色是辩证统一的。（5 分）2.结合原理阐述。 第一级：能够结合实际准确阐明科学社会主义基本原则是共性，各国具体道路是个性，说明共性寓于个性之中，坚持基本原则与立足本国国情不可分割，论述充分、逻辑严谨，认识正确深刻。（11-15分） 第二级：能够联系实际阐述社会主义道路多样性原理，观点正确，层次清晰，有自己的理解。（6-10分） 第三级：能够简单复述原理，观点正确，有一定思考。（1-5分） 第四级：存在知识性错误、论证严重偏离题意或仅作空洞表态而无知识内容的。（0分）"},{"t":3,"n":7,"q":"材料：经济全球化是社会生产力发展和科学技术进步推动的客观历史进程。它促进国际贸易、投资、技术传播与人员交流，也可能扩大不同国家在经济发展中的地位和收益差距，并通过全球产业链传导金融、贸易和供应链风险。对于发展中国家而言，经济全球化既带来发展机遇，也带来严峻挑战。 材料依据：习近平《共担时代责任，共促全球发展——在世界经济论坛2017年年会开幕式上的主旨演讲》（2017年1月17日），结合课程知识整理，非直接引文。 结合材料，运用马克思主义关于经济全球化的相关原理，分析经济全球化给发展中国家带来的机遇与挑战，并说明发展中国家应如何应对。（20分）","o":[],"a":"经济全球化对发展中国家的积极作用主要表现在：第一，经济全球化为发展中国家提供先进技术和管理经验。第二，经济全球化为发展中国家提供更多的就业机会。第三，经济全球化推动发展中国家国际贸易的发展。第四，经济全球化促进发展中国家跨国公司的发展。（8分）经济全球化是一把“双刃剑”，也带来了一些负面影响：第一，发达国家与发展中国家在经济全球化进程中的地位和收益不平等、不平衡。第二，加剧了发展中国家资源短缺和环境污染。第三，一定程度上增加了经济风险。（6分））主动参与并推动国际经济秩序朝着更加公正合理方向发展、立足国情维护经济安全与自主发展能力、趋利避害以高水平开放促高质量发展等，观点正确、论述合理的，可按相应要点给分。（6分）"},{"t":3,"n":8,"q":"马克思主义的产生既是时代发展的必然结果，也离不开马克思、恩格斯的革命实践和理论创造。请结合19世纪的社会历史背景及马克思、恩格斯的个人经历，论述马克思主义产生的客观条件和主观条件。（20分）","o":[],"a":"（1）马克思主义产生于19世纪40年代,创始人是马克思和恩格斯，《共产党宣言》的发表标志着马克思主义的诞生，马克思主义产生有深刻的社会根源、阶级基础和思想渊源（3分，学生答到社会根源、阶级基础和思想渊源即可得3分）。客观条件：A.资本主义大工业的发展，资本主义生产方式的成熟和基本矛盾的发展，是马克思主义产生的最根本的社会经济根源。B.19世纪三大工人运动标志着无产阶级作为一支独立的政治力量开始登上历史的舞台，是马克思主义产生的阶级基础。C.德国古典哲学、英国古典政治经济学和19世纪三大空想社会主义学说以及其他关于社会的学说的合理成分，是马克思主义产生的最直接的理论来源。D.自然科学的伟大发现及其科学技术革命的发展，是马克思主义产生的科学和技术条件。（8分）主观条件：马克思、恩格斯的革命实践以及个人品格是马克思主义诞生的主观条件（3分）。第一，青年马克思，恩格斯对剥削制度的憎恨和对劳动者的热爱，为人类幸福而斗争的崇高理想和愿望，促使他们转到无产阶级的立场上，进而创立无产阶级的新的世界观。第二，高扬彻底的批判的革命精神，义无反顾地在科学的道路上攀登，进行艰苦的科学研究，不断进行理论创新。第三，注重现实，亲自参加革命实践，是他们能够实现思想转变、作出伟大的理论创造的最深厚的根基（6分）。（观点正确、言之有理，酌情给分）"},{"t":3,"n":9,"q":"随着新能源汽车产业的快速崛起，某私有电池生产企业投入大量资金研发新型锂电池。企业基于市场需求预测，全力扩大生产规模，年产量达50万组。然而，由于行业技术迭代加速，龙头企业推出能量密度更高、成本更低的产品，导致该企业生产的锂电池大量滞销，前期投入难以收回，企业资金链濒临断裂，老板也濒临破产。请结合“私人劳动与社会劳动的矛盾是以私有制为基础的商品经济的基本矛盾”这一理论，分析该企业陷入困境的根本原因。（20分）","o":[],"a":"1.私人劳动和社会劳动的矛盾决定着商品经济的本质及发展过程，私人劳动和社会劳动的矛盾是商品经济其他一切矛盾的基础，私人劳动和社会劳动的矛盾决定着商品生产者的命运。（5分）2.结合私人劳动与社会劳动的矛盾是以私有制为基础的商品经济的基本矛盾这一理论进行阐述。第一级：能联系实际对私人劳动与社会劳动的矛盾是以私有制为基础的商品经济的基本矛盾这一理论进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（11—15分）第二级：能联系实际对私人劳动与社会劳动的矛盾是以私有制为基础的商品经济的基本矛盾这一理论进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（6—10分）第三级：能联系实际对私人劳动与社会劳动的矛盾是以私有制为基础的商品经济的基本矛盾这一理论进行一定论述，观点正确，有主动思考意识。（1—5分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":10,"q":"习近平总书记在2025年11月20日纪念胡耀邦同志诞辰110周年座谈会上指出：“全党同志都要坚定对共产主义的信仰、对中国特色社会主义的信念、对实现中华民族伟大复兴的信心，锤炼坚强党性，积极投身中国式现代化建设，为实现远大理想和共同理想奋力拼搏。”如何理解共产主义远大理想与中国特色社会主义共同理想的关系？（20分）","o":[],"a":"1.统一关系：共产主义远大理想与中国特色社会主义共同理想是辩证统一的，二者相辅相成、相互促进。（4分） 2.方向与阶段：从时间和层次看，远大理想是最终目标和最高纲领，共同理想是阶段性目标和基本纲领；远大理想为共同理想指明方向，共同理想是远大理想在现阶段的具体体现，是“最终理想”与“阶段性理想”、“最高纲领”与“最低纲领”的统一。（8分） 3.实践联系：要把坚定理想信念与投身中国式现代化建设结合起来，立足本职、脚踏实地，为实现远大理想和共同理想奋力拼搏。学生结合实际进行阐述，言之有理即可给分。（8分）"},{"t":3,"n":11,"q":"社会主义事业是一项长期的历史事业，不可能一蹴而就。当前，我国仍处于并将长期处于社会主义初级阶段，发展不平衡不充分问题依然存在；世界范围内社会主义和资本主义两种制度的竞争与较量长期存在，社会主义发展会遇到各种风险挑战。同时，社会主义没有现成的模板，只能在实践中不断探索、不断改革创新，在应对新问题新挑战中开拓前进。请结合社会主义建设的长期性、社会主义在实践中开拓前进的原理，谈谈如何理解社会主义是在曲折中发展、在开拓中前进的。（20 分）","o":[],"a":"1.社会主义建设具有长期性，社会主义发展是前进性与曲折性的统一，社会主义从来都是在实践中开拓前进的。经济文化相对落后国家建设社会主义任务艰巨，社会主义改革探索没有现成答案，曲折性是发展过程中的正常现象，总体方向是前进上升的。（5分） 2.结合原理阐述。第一级：能够结合实际准确阐释长期性、前进性与曲折性辩证关系，联系中国特色社会主义实践展开论述，逻辑完整，认识正确深刻。（11-15分）第二级：能够联系实际阐述相关原理，观点正确，层次分明，有一定个人认识。（6-10分）第三级：能够对原理进行简单阐述，观点正确，有主动思考意识。（1-5分）第四级：存在知识性错误、论证严重偏离题意或仅作空洞表态而无知识内容的。（0分）"},{"t":3,"n":12,"q":"材料：2025年6月30日，亚马逊公司公布，其在全球仓库部署的机器人数量已突破100万台，与仓库内人类员工的数量基本持平。公司称，目前约75%的全球配送业务已在不同程度上由机器人协助完成：金属机械臂负责从货架上取货，轮式机器人负责搬运，自动化系统负责分拣和打包。据美国《华尔街日报》分析，2024年亚马逊每个仓库的平均员工约为670人，为16年来最低；自2015年以来，每名员工年均配送包裹量由约175件上升到约3870件。亚马逊公司还表示，将在仓库中进一步推广人工智能技术，并在未来几年削减员工总数。 材料来源：《参考消息》2025年7月4日《亚马逊仓库机器人数量将超雇员》（转引美国《华尔街日报》2025年6月30日报道）。 （1）结合材料，说明资本家提高对工人剥削程度的两种基本方法，并分析机器人在全行业普及后，资本家所获得的剩余价值形式会发生怎样的变化。（10分） （2）运用所学知识，论述亚马逊公司的变化对我国企业发展的启示。（10分）","o":[],"a":"1.（1）绝对剩余价值生产：在必要劳动时间不变的条件下，通过延长工作日长度、提高劳动强度来增加剩余价值（3分）。 （2）相对剩余价值生产：在工作日长度不变的条件下，通过提高社会劳动生产率、缩短必要劳动时间，相对延长剩余劳动时间而增加剩余价值（3分）。 （3）“每名员工年均配送包裹量由约175件上升到约3870件”正是劳动生产率大幅提高的直接表现。机器人在全行业普及后，机器人规模化应用使全行业劳动生产率普遍提高，从而单位商品所包含的必要劳动时间缩短。工作日长度虽并未延长，但是工人的必要劳动时间相对缩短，剩余劳动时间相对延长，资本家获得了更多的相对剩余价值（4分）。 2.能结合材料，从资本有机构成提高、机器排挤工人、企业加大技术投入、劳动力素质要求提升等角度，围绕我国企业如何应对智能化变革、推动转型升级进行论述，观点正确、逻辑清晰、论述充分（10分）。 第一级：能结合材料从上述多个角度对启示进行充分论述，观点正确，逻辑清晰，并能形成正确的个人认识。（8—10分） 第二级：能结合材料从若干角度进行一定论述，观点正确，有一定的逻辑，层次分明。（5—7分） 第三级：能对启示作出基本正确的说明，有主动思考意识。（1—4分） 第四级：存在知识性错误、论述严重偏离题意或仅作空洞表态而无知识内容的。（0分）"},{"t":3,"n":13,"q":"随着AI换脸技术的升级与普及，利用该技术实施犯罪的现象愈演愈烈。内蒙古李女士收到自称老同学“贾某”的视频通话。接通后，她确信是与老同学本人交流。对方以“遇到急事需要资金周转”为由，诱骗李女士转账40万元。警方调查发现，这些足以以假乱真的视频全部是通过“AI换脸”技术伪造的。材料来源：羊城晚报《“眼见为实”不再可靠，AI换脸速度已达毫秒级！你我该如何防范？》（2026年4月13日）运用“现象与本质的辩证关系”原理，结合材料，论述AI换脸诈骗现象对大学生的启示。（20分）","o":[],"a":"1.现象和本质是对立统一的关系。（2分）2.现象是表面的、可感知的，本质是内在的，只能靠抽象思维把握；现象是个别的、具体的，本质是共性的、普遍的、深刻的；现象是多变的，本质是稳定的。（6分）3.任何事物都是现象和本质的统一，本质决定现象，现象表现本质。（4分）4.学生结合材料分析真象与假象，说明本质决定现象、必须透过现象把握本质。（8分）（能够结合材料准确分析AI换脸诈骗的假象及其掩盖的本质，得3分；能够运用现象与本质的辩证关系，说明透过现象把握本质的方法，得3分；能够联系大学生实际提出合理的防范措施和认识启示，得2分。观点正确、分析合理的其他表述，可酌情给分。）"},{"t":3,"n":14,"q":"材料一：毛泽东在《实践论》中指出：“在绝对的总的宇宙发展过程中，各个具体过程的发展都是相对的，因而在绝对真理的长河中，人们对于在各个一定发展阶段上的具体过程的认识只具有相对的真理性。无数相对真理之总和，就是绝对真理。” 材料来源：《毛泽东选集》第一卷，人民出版社1991年版，第295页。 材料二：党的二十大报告指出：“推进马克思主义中国化时代化是一个追求真理、揭示真理、笃行真理的过程。我们坚持以马克思主义为指导，是要运用其科学的世界观和方法论解决中国的问题，而不是要背诵和重复其具体结论和词句，更不能把马克思主义当成一成不变的教条。” 材料来源：习近平《高举中国特色社会主义伟大旗帜，为全面建设社会主义现代化国家而团结奋斗——在中国共产党第二十次全国代表大会上的报告》，人民出版社，2022年，第17页。 依据真理的绝对性与相对性的辩证关系原理，结合上述材料，论述应当如何科学对待马克思主义。（20分）","o":[],"a":"1.真理的绝对性是指真理主客观统一的确定性和发展的无限性。真理的相对性是指人们在一定条件下对客观事物及其本质和发展规律的正确认识总是有限度的、不完善的。真理的绝对性和相对性是辩证统一的。从真理的两重性上看，真理的绝对性与相对性相互依存，任何真理都既是绝对的，又是相对的，真理的绝对性与相对性又是相互包含的，绝对中有相对，相对中有绝对。（5分）2.结合材料对真理的绝对性与相对性进行合理阐述。第一级：能联系材料对真理的绝对性与相对性原理进行比较充分的论述，观点正确，逻辑清晰，并形成正确的个人认识。（11—15分）第二级：能联系材料对真理的绝对性与相对性进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（6—10分）第三级：能联系材料对真理的绝对性与相对性原理进行一般性论述，观点正确，有主动思考意识。（1—5分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":15,"q":"2025年，我国自主研发的第四代先进核能系统——钍基熔盐实验堆在甘肃武威建成并实现钍－铀转化，项目整体国产化率超90%，关键核心设备实现100%国产化。该技术严格遵循核物理与核工程的客观规律，充分利用我国丰富的钍资源优势，是清洁高效的新型能源技术。项目的成功落地，不仅助力我国“双碳”目标实现、保障国家能源安全，更实现了科技自立自强突破，兼具重大科技价值与民生社会价值。 运用马克思主义认识论相关知识，论述真理与价值如何在实践中实现辩证统一。（20分）","o":[],"a":"1.真理尺度和价值尺度是紧密联系不可分割的辩证统一关系。一方面，价值尺度必须以真理为前提；另一方面，人类自身需要的内在尺度，推动着人类不断发现新的真理。任何成功的实践都是真理尺度和价值尺度的统一，是合规律性和合目的性的统一。（5分）2.结合真理尺度和价值尺度关系原理合理阐述。第一级：能联系材料对真理尺度和价值尺度关系原理进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（11—15分）第二级：能联系材料对真理尺度和价值尺度关系原理进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（6—10分）第三级：能联系材料对真理尺度和价值尺度关系原理进行一般性论述，观点正确，有主动思考意识。（1—5分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":16,"q":"随着ChatGPT等强大的人工智能产品的出现，人类对一种无所不能技术的向往似乎正在日益变成现实，但很多人似乎并没有因此欣喜若狂，反而陷入了恐慌。在ChatGPT面前，人类的很多工作好像都退化为原始的低级劳动。正如控制论之父维纳所说：“现在的工业革命便在于人脑的贬值，至少人脑所起的较简单的较具有常规性质的判断作用将要贬值。”人类好像越发难以寻找到新的意义空间，不断面临着前所未有的迷茫。请思考这段话，谈谈你对“人工智能将会取代人类智能”这种观点的看法。（20分）","o":[],"a":"1.人工智能不可能完全取代人类智能。最先进的智能机器也无法真正具有人的意识，不可能超越人类智能。（2分）第一，人类意识是知情意的统一体，而人工智能只是对人类的理性智能的模拟和扩展，不具备情感、信念、意志等人类意识形式。第二，社会性是人的意识所固有的本质属性，而人工智能不可能真正具备人类的社会属性。第三，人类的自然语言是思维的物质外壳和意识的现实形式，而人工智能难以完全具备理解自然语言真实意义的能力。第四，人工智能能够获得人类意识中可以化约为数字信号的内容，但在人脑中总有许多东西是无法被化约的。（5分）第一级 ：观点明确，能够准确完整地阐述人工智能不可能取代人类智能的四点原因，紧密结合材料进行分析，如指出ChatGPT只能模拟常规性判断、没有社会责任感、不能真正理解语言的意义、缺乏潜意识和直觉等，论述充分，逻辑清晰，并能形成正确的个人认识。（9—13分）第二级：观点正确，能够基本阐明人工智能无法取代人类智能的主要原因，能够联系材料进行一定分析，逻辑较为清晰，有一定的个人认识。（ 5—8分）第三级：观点基本正确，对原理有初步理解，能简单表明立场或仅作原理陈述，有主动思考意识但论述不够充分。（ 1—4分）第四级 ：存在政治立场、意识形态严重错误，或明确认为人工智能可以完全取代人类智能。（0分）"},{"t":3,"n":17,"q":"马克思指出：“物质生活的生产方式制约着整个社会生活、政治生活和精神生活的过程。” 人类社会能够不断向前更迭、持续发展，背后有着深层的内在推动力量。请结合唯物史观相关知识，论述社会基本矛盾在社会历史发展中的作用。（20分）","o":[],"a":"社会基本矛盾即生产力与生产关系、经济基础与上层建筑的矛盾，它贯穿于人类社会发展全过程，是历史发展的根本动力。（2分）1.生产力是社会基本矛盾运动中最基本的动力因素，是人类社会发展和进步的最终决定力量。（请联系实际对原理进行阐述）（6分）2.社会基本矛盾特别是生产力和生产关系的矛盾，决定着社会中其他矛盾的存在和发展。（请联系实际对原理进行阐述）（6分）3.社会的基本矛盾具有不同的表现形式和解决方式，并从根本上影响和促进社会形态的变化和发展。（请联系实际对原理进行阐述）（6分）"},{"t":3,"n":18,"q":"有人说，当今资本主义社会经历了第三次科技革命，机器人、数控机床等自动化装置在生产中得到比较普遍的应用，因此，技术和科学成为价值的源泉，马克思的剩余价值学说已不适用于现代资本主义了。请你结合所学知识，对这一观点进行分析。（20分）","o":[],"a":"1.这种观点是错误的，剩余价值学说仍然适用于当代社会。机器人、自动化生产线在本质上依然属于不变资本，只能转移其价值，不能创造剩余价值。雇佣工人的剩余劳动仍然是剩余价值的唯一源泉，创造价值的主体依然是工人，只不过他们创造剩余价值的场地从台前换到了幕后。（5分）2.结合劳动价值论进行阐述。第一级：能联系实际对劳动价值论进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（11—15分）第二级：能联系实际对劳动价值论进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（6—10分）第三级：能联系实际对劳动价值论进行一定论述，观点正确，有主动思考意识。（1—5分）第四级：存在政治立场、意识形态严重错误。（0分）"},{"t":3,"n":19,"q":"近年来，随着我国经济的快速发展和城市化进程的加快，一些城市在建设过程中出现了“千城一面”的现象。许多城市在规划和建筑风格上过度追求现代化和国际化，导致城市的历史文化特色逐渐被忽视。然而，随着人们对文化自信的重视，越来越多的城市开始重新审视自身的文化资源，将历史文化元素融入城市建设中，打造具有独特文化魅力的城市风貌。理论联系实际，谈谈你对社会存在与社会意识辩证关系的认识。（20分）","o":[],"a":"社会存在和社会意识的辩证关系为：1.社会存在决定社会意识。社会存在是社会意识内容的客观来源，社会意识是人们进行社会物质交往的产物，社会意识随着社会的发展变化而变化。（4分）2.社会意识对社会存在能动的反作用。先进的社会意识对社会发展起着积极的促进作用；落后的社会意识对社会发展起着消极的阻碍作用。（4分）3.结合社会存在和社会意识辩证关系原理合理阐述。第一级：能联系实际对社会存在和社会意识辩证关系原理进行一定论述，观点正确，论述较为充分，逻辑清晰，并形成正确的个人认识。（9—12分）第二级：能联系实际对社会存在和社会意识辩证关系原理进行一定论述，观点正确，有一定的逻辑，层次分明，并有一定的个人认识。（5—8分）第三级：能联系实际对社会存在和社会意识辩证关系原理进行一般性论述，观点正确，有主动思考意识。（1—4分）第四级：存在政治立场、意识形态严重错误。（0分）"}]</script>
+<script id="logic">
+// Mist over a river. Draw once at double resolution, from distant ridges to foreground pines.
+function landscape(){
+ const canvas=document.getElementById('hills'), c=canvas.getContext('2d'); if(!c)return;
+ const W=1200,H=150; c.setTransform(2,0,0,2,0,0);
+ let seed=37279; const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const grad=(a,b,u,v,stops)=>{let g=c.createLinearGradient(a,b,u,v);stops.forEach(([p,t])=>g.addColorStop(p,t));return g};
+ const patch=(x,y,w,h,col,rot=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,rot,0,Math.PI*2);c.fill()};
+ const line=(x,y,u,v,col,width=.6)=>{c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()};
+ const shape=(points,col)=>{c.fillStyle=col;c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()};
+ c.fillStyle=grad(0,0,0,H,[[0,'#e5ede4'],[.62,'#f6f4e8'],[1,'#e4ede3']]);c.fillRect(0,0,W,H);
+ const tight=canvas.clientWidth<810, sunX=tight?941:824, sunY=tight?31:52, rad=tight?16:22, rx=rad*8*canvas.clientHeight/canvas.clientWidth;let sun=c.createRadialGradient(sunX,sunY,14,sunX,sunY,150);sun.addColorStop(0,'#fff2d9');sun.addColorStop(1,'rgba(252,237,216,0)');c.fillStyle=sun;c.fillRect(0,0,W,H);
+ patch(sunX,sunY,rx,rad,grad(0,sunY-rad,0,sunY+rad,[[0,'#d75d3f'],[.65,'#e97851'],[1,'#efa887']]));
+ function fog(x,y,dx,dy,alpha){c.save();c.translate(x,y);c.scale(dx,dy);const glow=c.createRadialGradient(0,0,0,0,0,1);glow.addColorStop(0,'rgba(249,248,236,'+alpha+')');glow.addColorStop(1,'rgba(249,248,236,0)');c.fillStyle=glow;c.fillRect(-1,-1,2,2);c.restore()}
+ function rough(points,amp){const v=[points[0]];function step(a,b,h){if(b[0]-a[0]<1.3){v.push(b);return}let x=.35+r()*.30,mid=[a[0]+(b[0]-a[0])*x,a[1]+(b[1]-a[1])*x+(r()-.5)*h];step(a,mid,h*.68);step(mid,b,h*.68)}for(let n=1;n<points.length;n++)step(points[n-1],points[n],amp);return v}
+ function ridge(pts,col,end,amp=7,texture=.3){
+  const a=rough(pts,amp),base=Math.min(...a.map(v=>v[1]));
+  c.save();c.beginPath();a.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(a.at(-1)[0],end);c.lineTo(a[0][0],end);c.closePath();
+  c.fillStyle=grad(0,base,0,end,[[0,col],[.26,col+'d9'],[.79,col+'35'],[1,col+'00']]);c.fill();c.clip();
+  for(let i=0;i<a.length;i+=1){let [x,y]=a[i],k=r()-.45;
+   c.globalAlpha=texture*(.13+r()*.68);
+   const d=3+r()*(end-y)*.72,skew=(r()*.35+.28)*d;
+   c.fillStyle=grad(x,y,x,y+d,[[0,col],[1,col+'00']]);c.beginPath();c.moveTo(x-3,y);c.quadraticCurveTo(x-2,y+d*.4,x-skew,y+d);c.lineTo(x+3+k*6,y+2);c.fill();
+   c.globalAlpha=.08+r()*.11;line(x,y,x+1-skew*.29,y+d*.44,'#f9f8eb',r()*1.8);
+  } c.restore();return a
+ }
+ ridge([[210,123],[340,88],[403,97],[461,68],[483,79],[547,44],[613,87],[690,47],[712,63],[730,55],[803,91],[870,54],[896,68],[942,34],[962,47],[1001,15],[1053,45],[1097,20],[1150,60],[1200,20]],'#c4d5cb',113,11);
+ fog(693,76,185,34,.62);fog(1004,67,133,40,.48);
+ ridge([[253,113],[420,97],[492,74],[518,82],[572,51],[595,62],[626,50],[687,95],[723,81],[765,100],[809,90],[831,88],[906,69],[943,55],[965,61],[1040,39],[1077,65],[1144,19],[1200,34]],'#9cbab0',123,8);
+ fog(705,99,313,26,.9);fog(1056,67,186,22,.67);
+ for(let i=0;i<17;i++){let x=500+r()*640;fog(x,56+r()*49,r()*110+21,r()*4+.6,.5)}
+ ridge([[790,109],[848,95],[900,82],[932,88],[984,60],[1012,73],[1055,50],[1103,48],[1159,28],[1200,36]],'#759e92',122,9,.7);
+ ridge([[270,142],[420,87],[463,91],[547,78],[606,99],[638,82],[671,92],[693,82],[743,107],[761,104],[799,115]],'#7fa397',134,7,.58);
+ fog(827,111,245,17,.95);fog(595,121,226,29,.81);
+ for(let i=0;i<230;i++){let x=427+r()*690,y=113+r()*40,k=r();line(x,y,x+1+r()*53,y-.3,k>.5?'#fdfbf090':'#68948633',.22+r()*.62)}
+ function pine(x,y,h,col){
+  const lean=r()*.26-.12;
+  line(x,y,x+lean*h,y-h,col,h*.044);
+  for(let j=0;j<7;j++){let l=.32+j*.096,dir=(j%2?1:-1),xx=x+lean*h*l, yy=y-h*l,L=(1-l)*h*(.18+r()*.38)*dir;
+   line(xx,yy,xx+L,yy-h*.13,col,h*.024);
+   for(let t=0;t<6;t++)patch(xx+L*(.5+r()*.8),yy-h*(.105+r()*.098),h*(.04+.08*r()),h*(r()*.04+.014),col,(r()-.5)*.6)
+  }
+ }
+ function land(pts,col,scale,flat){
+  const a=rough(pts,scale*3.7);
+  shape([...a,[a.at(-1)[0],flat],[a[0][0],flat]],grad(0,flat-30*scale,0,flat,[[0,col],[1,col+'a1']]));
+  for(let i=0;i<a.length;i++){
+   const [x,y]=a[i],v=r();if(v>.58)pine(x,y+scale,(2.5+r()*10)*scale,col+(r()>.5?'df':'ad'));
+   patch(x,y,scale*(1+r()*3),scale*(.5+r()*1.9),col+'db');
+   if(i%3===0)line(x,y+1,x-4*r()*scale,y+(flat-y)*r(),col+'7a',r()*1.2);
+  }
+ }
+ land([[790,118],[878,108],[912,98],[935,102],[998,81],[1020,94],[1100,87],[1200,47]],'#507f73',.76,119);
+ fog(938,122,212,17,.8);
+ land([[309,164],[415,116],[462,112],[515,94],[572,110],[629,111],[685,128],[765,136]],'#598678',.87,138);
+ fog(607,143,197,19,.78);
+ land([[380,156],[506,120],[556,129],[610,140],[624,150]],'#315f54',1.32,156);
+ function pagoda(x,y,s){
+  c.save();c.translate(x,y);c.scale(s,s);
+  const ink='#1b4a40';
+  for(let i=0;i<5;i++){
+   const w=17-i*1.65,ht=-i*10;
+   c.fillStyle=ink;c.fillRect(-w*.5,ht-9,w,10);
+   for(let j=-2;j<=2;j++){c.fillStyle=j%2?'#e3c795':'#9b8665';c.fillRect(j*w*.181-.61,ht-6,1.22,4.3)}
+   c.beginPath();c.moveTo(-w,ht-12);c.quadraticCurveTo(-w*.77,ht-8,-w*.25,ht-14);c.lineTo(0,ht-(i===4?21:15));c.lineTo(w*.25,ht-14);c.quadraticCurveTo(w*.73,ht-8,w,ht-12);c.quadraticCurveTo(w*.88,ht-6,0,ht-7);c.quadraticCurveTo(-w*.88,ht-6,-w,ht-12);c.fillStyle=ink;c.fill();
+   line(-w*.7,ht-.4,w*.7,ht-.4,ink,1.3);
+   line(-w,ht-12,-w,ht-13.6,ink,.72);line(w,ht-12,w,ht-13.6,ink,.72);
+  }
+  line(0,-58,0,-72,ink,1.2);for(let j=0;j<4;j++)patch(0,-60-j*2.7,1.85-j*.3,1,ink);c.restore()
+ }
+ pagoda(1045,103,1.12);
+ land([[824,150],[937,120],[966,122],[1008,102],[1044,98],[1082,98],[1120,112],[1150,95],[1200,75]],'#2a6053',1.28,161);
+ fog(1020,148,186,31,.55);
+ land([[952,157],[1042,138],[1118,114],[1154,94],[1200,80]],'#16493f',1.82,163);
+ for(let i=0;i<27;i++){let x=1120+r()*87;pine(x,130-(x-1120)*.35,r()*29+15,'#173e35e0')}
+ for(const [x,y,s] of [[717,48,1],[740,40,.8],[761,46,.5],[704,61,.56],[757,29,.45],[885,63,.6]]){
+  c.save();c.translate(x,y);c.scale(s,s);c.rotate(-.19);c.beginPath();c.moveTo(-7,-3);c.quadraticCurveTo(-2,-3,0,0);c.quadraticCurveTo(2,-4,8,-4);c.quadraticCurveTo(3,-3,0,2);c.quadraticCurveTo(-2,-1,-7,-3);c.fillStyle='#284b41';c.fill();c.restore()
+ }
+ // A skiff on the river.
+ shape([[762,126],[774,127],[793,125],[788,129],[767,129]],'#33574b');line(780,126,781,119,'#2d5143',1.7);patch(781,119,1.4,1.4,'#33574b');line(778,121,792,131,'#3a594e',.7);line(764,131,790,131,'#77968c',.7);
+ c.fillStyle=grad(0,0,662,0,[[0,'#eff2eaff'],[.34,'#eff2eaff'],[.53,'#eff2eafa'],[.7,'#eff2eac7'],[1,'#eff2ea00']]);c.fillRect(0,0,665,H);
+ let img=c.getImageData(0,0,2400,300),px=img.data;for(let i=0;i<px.length;i+=4){let v=(r()-.5)*13;px[i]+=v;px[i+1]+=v;px[i+2]+=v}c.putImageData(img,0,0)
+}
+
+// A custom paper has its own order, answers, drafts and position, separate from the full bank.
+let groups,limits;
+const sumOf=a=>a.reduce((x,y)=>x+y,0);
+function drafts(){return state.tab===3?(session.drafts??={}):state.drafts}
+function apportioned(size,capacities){
+ const total=sumOf(capacities);
+ if(!Number.isInteger(size)||size<1||size>total)throw RangeError('题量超出题库范围');
+ const counts=capacities.map(n=>Math.floor(n*size/total));
+ const ranking=capacities.map((n,i)=>({i,fraction:n*size%total})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i);
+ for(let j=0,left=size-sumOf(counts);j<left;j++)counts[ranking[j].i]++;
+ return counts
+}
+function packItems(ids,counts,mix){
+ if(!Array.isArray(counts)||counts.length!==ids.length||counts.some((v,i)=>!Number.isInteger(v)||v<0||v>ids[i].length)||sumOf(counts)<1)throw RangeError('请检查每种题型的数量');
+ const items=ids.flatMap((pool,i)=>shuffled(pool).slice(0,counts[i]));
+ return mix?shuffled(items):items
+}
+function configDefault(){return {total:20,counts:apportioned(20,limits),mix:true}}
+function initBuilder(){
+ groups=TYPES.map((_,n)=>all.filter(i=>bank[i].t===n));
+ limits=groups.map(a=>a.length);state.cfg??=configDefault();
+}
+function stepper(k,title,min,max){
+ return '<div class="stepper">'+btn('minus'+k,ic('minus'),'step','aria-label="减少'+title+'"')+
+ '<input type="number" min="'+min+'" max="'+max+'" step="1" inputmode="numeric" autocomplete="off" aria-label="'+title+'" id="num'+k+'" data-field="'+k+'">'+
+ btn('plus'+k,ic('plus'),'step','aria-label="增加'+title+'"')+'</div>'
+}
+function builder(){
+ const currentPaper=state.sets[3],count=currentPaper?Object.keys(currentPaper.done).length:0;
+ const resume=currentPaper?'<section class="resume card"><div>'+ic('book')+'<span>上次组卷</span><small>已完成 '+count+' / '+currentPaper.list.length+' 题</small></div>'+btn('resume',count===currentPaper.list.length?'回看练习':'继续练习','light')+'</section>':'';
+ const sizes=[10,20,50,100,bank.length].map(n=>btn('size'+n,n===bank.length?'全部':n+' 题','preset')).join('');
+ const ranges=TYPES.map((title,i)=>'<div class="range-row t'+i+'"><div class="kind"><span class="swatch">'+ic(['single','multi','text','pen'][i])+'</span><div><strong>'+title+'</strong><small>共 '+limits[i]+' 题</small></div></div>'+
+ '<input class="slider" type="range" id="range'+i+'" min="0" max="'+limits[i]+'" step="1" data-field="'+i+'" aria-label="调节'+title+'数量">'+stepper(i,title+'数量',0,limits[i])+'</div>').join('');
+ $('builder').innerHTML=resume+'<div class="assemble"><section class="card paper-controls">'+
+ '<div class="row formtitle"><h2>'+ic('sliders')+'自定义组卷</h2>'+btn('defaults',ic('reset')+'恢复默认','expand')+'</div>'+
+ '<div class="totalrow"><div class="row"><h3>总题数</h3><span class="mini">1 – '+bank.length+' 题</span></div><div class="presets"><div class="preset-buttons">'+sizes+'</div>'+stepper(4,'总题数',1,bank.length)+'</div></div>'+
+ '<div class="dist"><div class="row"><h3>题型分配</h3><div class="tools-dist">'+btn('autoFill','按比例分配','light')+btn('randomFill',ic('dice')+'随机分配','light')+'</div></div>'+
+ ranges+'</div></section>'+
+ '<aside class="card paper-overview"><h2>'+ic('pie')+'本次练习</h2><div class="ratio-wrap">'+
+ '<div class="donut" aria-hidden="true"><div><strong id="ringTxt"></strong><span>已分配</span></div></div>'+
+ '<div class="counts">'+TYPES.map((t,i)=>'<div class="t'+i+'"><i></i>'+t+'<b id="part'+i+'"></b></div>').join('')+'</div></div>'+
+ '<div class="paper-options"><div>'+ic('random')+'混排题型'+btn('mix','','switch','role="switch" aria-label="混排题型"')+'</div><div>'+ic('order')+'打乱选项'+btn('shuffleopts','','switch','role="switch" aria-label="打乱选项"')+'</div></div>'+
+ '<div class="startarea"><div class="mobilebar" id="bar"></div><div class="allocation" aria-live="polite"><span id="allocation"></span>'+btn('syncsize','','syncsize')+'</div>'+
+ btn('begin',ic('pen')+'开始练习','action solid','id="begin"')+
+ '<p class="tiny-note">每套随机抽题，同一套内不重复</p></div></aside></div>';
+ updateConfig()
+}
+function updateConfig(active){
+ const cfg=state.cfg,items=cfg.counts,total=cfg.total,allocated=sumOf(items);
+ const inputs=items.concat(total),maxes=limits.concat(bank.length);
+ const bad=inputs.findIndex((x,i)=>!Number.isInteger(x)||x<(i===4?1:0)||x>maxes[i]);
+ const query=s=>$('builder').querySelector(s);
+ for(let i=0;i<5;i++){
+  const field=$('num'+i),v=inputs[i];
+  if(active!==field)field.value=v===null?'':v;
+  const invalid=v===null||!Number.isInteger(v)||v<(i===4?1:0)||v>maxes[i];
+  field.setAttribute('aria-invalid',String(invalid));
+  query('[data-act="minus'+i+'"]').disabled=v<=(i===4?1:0)&&!invalid;
+  query('[data-act="plus'+i+'"]').disabled=v>=maxes[i]&&!invalid;
+  if(i===4)continue;
+  const range=$('range'+i);
+  if(active!==range)range.value=Math.max(0,Math.min(v||0,maxes[i]));
+  range.style.setProperty('--pct',range.value/maxes[i]*100+'%');
+  $('part'+i).textContent=invalid?'—':v+' 题'
+ }
+ for(const b of $('builder').querySelectorAll('.preset')){
+  const checked=Number(b.dataset.act.slice(4))===total;
+  b.classList.toggle('active',checked);b.setAttribute('aria-pressed',String(checked));
+ }
+ for(const [field,val] of [['mix',cfg.mix],['shuffleopts',state.opt.shuffle]]){
+  const b=query('[data-act="'+field+'"]');b.classList.toggle('on',val);b.setAttribute('aria-checked',String(val))
+ }
+ const noTotal=!Number.isInteger(total)||total<1||total>bank.length;
+ for(const name of ['autoFill','randomFill'])query('[data-act="'+name+'"]').disabled=noTotal;
+ const segments=[];let d=0;
+ if(bad<0&&allocated>0){
+  for(let i=0;i<4;i++){
+   if(items[i]===0)continue;
+   const next=d+items[i]/Math.max(total,allocated)*100,gap=items[i]<allocated?Math.min(.38,(next-d)/3):0;
+   segments.push('var(--c'+i+') '+d+'% '+(next-gap)+'%','var(--paper) '+(next-gap)+'% '+next+'%');
+   d=next;
+  }
+ }
+ if(d<99.999)segments.push('var(--line) '+d+'% 100%');
+ query('.donut').style.background='conic-gradient('+segments.join(',')+')';
+ $('bar').style.background='linear-gradient(90deg,'+segments.join(',')+')';
+ $('ringTxt').textContent=bad<0?allocated:'—';
+ let message=bad>=0?(bad===4?'总题数':TYPES[bad])+'请输入 '+(bad===4?1:0)+'–'+maxes[bad]+' 的整数':allocated<total?'还需分配 '+(total-allocated)+' 题':allocated>total?'多分配了 '+(allocated-total)+' 题':'已分配 '+allocated+' / '+total+' 题';
+ const valid=bad<0&&total===allocated;
+ $('allocation').innerHTML=(valid?ic('tick'):'')+message;
+ query('.allocation').classList.toggle('notice',!valid);
+ const fix=query('.syncsize');fix.hidden=bad>=0||valid||allocated<1;fix.textContent='总数改为 '+allocated+' 题';
+ $('begin').disabled=!valid;
+ if(bad===-1)save()
+}
+function changeSize(n){
+ state.cfg.total=n;if(Number.isInteger(n)&&n>=1&&n<=bank.length)state.cfg.counts=apportioned(n,limits)
+}
+function editConfig(el){
+ if(!el.hasAttribute('data-field'))return;
+ let i=+el.dataset.field,v=el.value===''?null:Number(el.value);
+ if(i===4)changeSize(v);else state.cfg.counts[i]=v;
+ updateConfig(el)
+}
+function newPaper(){
+ const {counts,total,mix}=state.cfg;
+ if(sumOf(counts)!==total||$('begin').disabled)return;
+ const pool=packItems(groups,counts,mix);
+ state.setup=false;state.tab=3;
+ session=state.sets[3]={filter:-1,mode:0,pool,list:pool.slice(),pos:0,done:{},perms:{},multi:{},drafts:{}};
+ go(0)
+}
+function builderAction(a,n){
+ if(a==='setup'){if(dialog.open)dialog.close();state.setup=true;paint();topPage();return true}
+ if(a==='readset'){session.mode=read()?0:2;prepare();paint();return true}
+ if(!state.setup)return false;
+ const cfg=state.cfg;
+ switch(a){
+ case 'resume':setTab(3);return true;
+ case 'defaults':state.cfg=configDefault();state.opt.shuffle=false;Object.values(state.sets).forEach(s=>s.perms={});break;
+ case 'size':changeSize(n);break;
+ case 'autoFill':changeSize(cfg.total);break;
+ case 'randomFill':{
+  const counts=[0,0,0,0];
+  shuffled(all).slice(0,cfg.total).forEach(id=>counts[bank[id].t]++);
+  cfg.counts=counts;break
+ }
+ case 'plus':case 'minus':{
+  const val=n===4?cfg.total:cfg.counts[n];
+  const next=Math.min(n===4?bank.length:limits[n],Math.max(n===4?1:0,Math.round(val||0)+(a==='plus'?1:-1)));
+  if(n===4)changeSize(next);else cfg.counts[n]=next;
+  break
+ }
+ case 'syncsize':cfg.total=sumOf(cfg.counts);break;
+ case 'mix':cfg.mix=!cfg.mix;break;
+ case 'shuffleopts':state.opt.shuffle=!state.opt.shuffle;Object.values(state.sets).forEach(s=>s.perms={});break;
+ case 'begin':{
+  const prev=state.sets[3];
+  if(prev&&Object.keys(prev.done).length<prev.list.length&&(Object.keys(prev.done).length||Object.keys(prev.drafts).length||Object.values(prev.multi).some(Boolean))){
+   openModal('replace','开始一套新题？','<p>上一套还有 '+(prev.list.length-Object.keys(prev.done).length)+' 道题未完成。重新抽题会替换上次组卷的进度与提纲，错题和收藏会保留。</p><div class="modalactions">'+btn('close','取消','action')+btn('beginConfirm','重新抽题','action solid')+'</div>')
+  }else newPaper();
+  return true
+ }
+ case 'beginConfirm':dialog.close();newPaper();return true;
+ default:return false
+ }
+ updateConfig();return true
+}
+
+const $=id=>document.getElementById(id), bank=JSON.parse($('bank').textContent);
+const icons={
+ sheets:'<rect x="5" y="4" width="15" height="18" rx="2"/><rect x="9" y="2" width="7" height="4" fill="var(--paper)" rx="1.5"/><path d="M9 11h7M9 16h5"/>',
+ minus:'<path d="M5 12h14"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',
+ single:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+ multi:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7.5 12 3 3 6-6"/>',
+ text:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 16h.1M12 12h.1M16 8h.1M8 16h.1" stroke-width="2.9"/>',
+ sliders:'<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+
+ pen:'<path d="m15 5 4 4M4 20l4.7-1 12-12a2.9 2.9 0 0 0-4-4l-12 12L4 20ZM13 20h8"/>',
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ layers:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+ wrong:'<rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M3 8h4m-4 8h4m4-6 5 5m0-5-5 5"/>',
+ star:'<path d="m12 2 3.08 6.24L22 9.26l-5 4.87L18.18 21 12 17.76 5.82 21 7 14.13 2 9.26l6.92-1.02z"/>',
+ search:'<circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/>',
+ gear:'<path d="m9 4 .7-2h4.6l.7 2 2.1 1.3 2.2-.4 2.3 4-1.5 1.7v2.8l1.5 1.7-2.3 4-2.2-.4L15 20l-.7 2H9.7L9 20l-2.1-1.3-2.2.4-2.3-4 1.5-1.7v-2.8L2.4 8.9l2.3-4 2.2.4z"/><circle cx="12" cy="12" r="3.5"/>',
+ order:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" stroke-width="2.1"/>',
+ random:'<path d="M3 6h2c5 0 9 12 14 12h2m-5 1.8 4-1.8-3.5-3M3 18h2q2 0 4.5-3.5m5-6Q17 5.5 19 6h2m-4-3 4 3-3 3"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ eye:'<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ pie:'<path d="M10 3a9.1 9.1 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z"/>',
+ expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ reset:'<path d="M3 4v6h6M3.4 9a9 9 0 1 1 .2 7"/>',
+ check:'<path d="m4 12 5 5L20 6" stroke-width="2.4"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18" stroke-width="2.2"/>',
+ lamp:'<path d="M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4"/>',
+ tick:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+ cross:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>'
+};
+const ic=(name,fill=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const btn=(act,txt,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+attrs+'>'+txt+'</button>';
+const TYPES=['单选题','多选题','材料题','论述题'],NAMES=['题库练习','错题本','收藏','组卷练习'],MODES=['顺序练习','随机练习','背题模式'],LETTERS='ABCD';
+const all=bank.map((q,i)=>i),key='jounialisa-mayuan-2026-v1';
+const initial=()=>({tab:0,setup:true,wrong:[],stars:[],sets:{},opt:{dark:false,big:false,shuffle:false,auto:false},drafts:{}});
+let state=initial(),session,see=false,selected='',page=0,timeout,toastTime,modal='',status='all';
+const dialog=$('dialog'),PAGE=30;
+const offlineSrc='<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jounialisa · 马克思主义基本原理</title>'+document.getElementById('theme').outerHTML+'</head><body>'+[document.querySelector('header'),document.querySelector('main'),dialog,$('toast'),$('bank'),$('logic')].map(e=>e.outerHTML).join('')+'</body></html>';
+try{const v=JSON.parse(localStorage.getItem(key));if(v&&v.sets&&v.wrong&&v.opt)state=v}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('warning').hidden=false}}
+function shuffled(a){let ar=a.slice();for(let i=ar.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ar[i],ar[j]]=[ar[j],ar[i]]}return ar}
+function base(tab=state.tab){
+ if(tab===3)return state.sets[3]?.pool?.slice()||[];
+ return (tab===0?all:tab===1?state.wrong:state.stars).slice().sort((a,b)=>a-b)
+}
+function newSet(){return {filter:-1,mode:0,list:base(),pos:0,done:{},perms:{},multi:{}}}
+function updateList(f=session.filter,m=session.mode,keep=false,src=base()){
+ const id=current(),ss=session,items=src.filter(i=>f===-1||bank[i].t===f);
+ ss.filter=f;ss.mode=m;ss.list=m===1?shuffled(items):items;ss.pos=keep&&ss.list.includes(id)?ss.list.indexOf(id):0;
+}
+const current=()=>session?.list[session.pos],item=()=>bank[current()],done=()=>session.done[current()],read=()=>session.mode===2;
+function setTab(tab,init=false){
+ const old=state.tab;if(!init)state.setup=false;state.tab=tab;session=state.sets[tab]??=newSet();
+ if(!init&&(tab===1||tab===2)){
+  let fresh=base();
+  if(!fresh.some(i=>bank[i].t===session.filter))session.filter=-1;
+  if(tab===1){session=newSet();state.sets[1]=session}
+  else updateList(session.filter,session.mode,true,fresh);
+ }
+ 
+ prepare();paint();if(!init)topPage()
+}
+function prepare(){
+ clearTimeout(timeout);see=false;selected=session.multi[current()]||'';page=Math.floor(session.pos/PAGE);
+ if(item()?.o.length&&state.opt.shuffle&&!session.perms[current()])session.perms[current()]=shuffled([0,1,2,3]);
+}
+function perm(){return state.opt.shuffle&&session.perms[current()]||[0,1,2,3]}
+function letters(a){return perm().map((n,k)=>a.includes(LETTERS[n])?LETTERS[k]:'').join('')}
+function topPage(){window.scrollTo({top:0,behavior:'instant'})}
+function go(p){
+ if(p<0||p>=session.list.length)return;
+ session.pos=p;prepare();paint();topPage()
+}
+function toast(msg){clearTimeout(toastTime);$('toast').textContent=msg;$('toast').className='show';toastTime=setTimeout(()=>$('toast').className='',1900)}
+function toggle(arr,i,want){const idx=arr.indexOf(i);if(want&&idx<0)arr.push(i);if(!want&&idx>=0)arr.splice(idx,1)}
+function nav(){
+ $('nav').innerHTML=[3,0,1,2].map(i=>btn(i===3?'setup':'tab'+i,ic(['book','wrong','star','sheets'][i])+NAMES[i]+(i===1&&state.wrong.length?'<span class="counter">'+state.wrong.length+'</span>':''),'navbtn '+((state.setup?3:state.tab)===i?'active':''),(state.setup?3:state.tab)===i?'aria-current="page"':'')).join('')
+}
+function toolbar(){
+ const m=session.mode;
+ if(state.tab===3){
+  $('toolbar').innerHTML='<div class="modes">'+btn('setup',ic('sheets')+'重新组卷','mode')+btn('readset',ic(read()?'pen':'book')+(read()?'答题模式':'背题模式'),'mode '+(read()?'active':''))+'</div>'+btn('summary',ic('pie')+'本轮小结','filter');
+  return
+ }
+ $('toolbar').innerHTML='<div class="modes">'+MODES.map((name,i)=>btn('mode'+i,ic(['order','random','book'][i])+name,'mode '+(m===i?'active':''),'aria-pressed="'+(m===i)+'"')).join('')+'</div>'+btn('filter',(TYPES[session.filter]||'全部题型')+ic('down'),'filter')
+}
+function starButton(){
+ const on=state.stars.includes(current());
+ return btn('star',ic('star',on)+(on?'已收藏':'收藏'),'light '+(on?'lit':''),'aria-label="'+(on?'已收藏':'收藏')+'" aria-pressed="'+on+'"')
+}
+function optionHTML(q,reveal){
+ return '<div class="options '+(q.t===1?'multi':'')+'">'+perm().map((orig,k)=>{
+  const l=LETTERS[orig],sel=(read()?'':done()?.pick||selected).includes(l),correct=q.a.includes(l);
+  const tone=reveal?(correct?'good':sel?'bad':''):(sel?'chosen':'');
+  return btn('opt'+k,'<span class="letter">'+LETTERS[k]+'</span><span>'+esc(q.o[orig])+'</span>'+(reveal&&tone?ic(correct?'check':'close'):sel?ic('check'):''),'opt '+tone,(reveal?'disabled ':'')+'aria-pressed="'+sel+'"')
+ }).join('')+'</div>'
+}
+function feedback(q){
+ let a=done(),graded=a&&!read();
+ return '<section class="result" id="feedback" aria-live="polite"><div class="feedback '+(graded&&!a.ok?'err':'')+'">'+
+ (graded?'<b>'+ic(a.ok?'tick':'cross')+(a.ok?'回答正确':'回答错误')+'</b>':'')+
+ (graded&&!a.ok?'<span>你的答案 '+letters(a.pick)+'</span>':'')+'<strong>正确答案 '+letters(q.a)+'</strong>'+
+ (read()?'':btn('retry','再答一次'))+'</div>'+
+ '<div class="explain"><div class="emHead">'+ic('lamp')+'考点解析</div><p>'+esc(q.e)+'</p></div></section>'
+}
+function paragraphs(raw,answer=false){
+ let s=raw.replace(/\r/g,'').replace(/\s*\n+\s*/g,'\n');
+ if(answer)s=s.replace(/([。；）])\s*(?=\d+[.、]|第[一二三四]级[：:]|（[一二三四1234]）)/g,'$1\n');
+ else s=s.replace(/(。|”|）|\.)\s*(?=材料[一二三四五六][：:]|请结合|请根据|请运用|结合材料|结合上述|（[12]）)/g,'$1\n');
+ return s.split('\n').filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')
+}
+function written(q,reveal){
+ const draft=drafts()[current()]||'';
+ return (read()?'':'<div class="draft"><label for="draft">我的作答<span class="mini">可只写提纲 · 自动保存</span></label><textarea id="draft" placeholder="写下关键词或答题思路，也可以先在心里作答。">'+esc(draft)+'</textarea></div>')+
+ (reveal?'<section class="result" id="feedback"><div class="longanswer"><div class="emHead">'+ic('book')+'学习通参考答案</div>'+paragraphs(q.a,true)+'</div>'+
+ (read()?'':'<div class="marks"><span class="mini">'+(done()?'自评已记录':'对照答案自评')+'</span>'+btn('miss','还需复习','action '+(done()&&!done().ok?'solid':''))+btn('master','已掌握','action '+(!done()||done().ok?'solid':''))+'</div>')+'</section>':'')
+}
+function footer(q,show){
+ const end=session.pos===session.list.length-1,pend=q.t===1&&!show&&selected;
+ let middle=read()?btn('leaveRead',ic('pen')+'去答题','light'):!show?btn('show',ic('eye')+(q.t>=2?'参考答案':'查看答案'),'light'):
+ q.t>=2?btn('retry',ic('reset')+'再练一次','light'):btn('retry',ic('reset')+'重新作答','light');
+ if(show&&q.o.length&&!read())middle=btn('grid',ic('grid')+'答题卡','light');
+ return '<div class="foot">'+btn('prev','上一题','action',session.pos===0?'disabled':'')+
+ middle+(pend?btn('submit','提交答案','action solid'):btn('next',end?'本轮小结':'下一题','action solid'))+'</div>'
+}
+function question(){
+ const q=item(),i=current(),s=session,root=$('question');
+ if(!q){
+ let empty=base().length===0;
+ let label=empty?(state.tab===1?'暂时没有错题':'还没有收藏题目'):'当前题型暂无题目';
+ let desc=empty?(state.tab===1?'答错的选择题和自评还需复习的题目会出现在这里。':'点击题目旁的星标，就能在这里集中复习。'):'可切换至全部题型继续练习。';
+ root.innerHTML='<div class="empty">'+ic(state.tab===1?'tick':'star')+'<h2>'+label+'</h2><p>'+desc+'</p>'+btn(empty?'tab0':'type-1',empty?'返回练习':'全部题型','action solid')+'</div>';return
+ }
+ const show=!!(see||done()||read());
+ const idTag='<span><b>'+String(s.pos+1).padStart(2,'0')+'</b><span class="slash">/</span>'+s.list.length+'</span>';
+ const origin=(s.mode===1||state.tab!==0||s.pos+1!==q.n)?'<span class="mini tinyhide">原题 '+q.n+'</span>':'';
+ let html='<div class="meta"><div class="tags"><span class="badge">'+TYPES[q.t]+'</span>'+idTag+origin+'</div><div class="smallrow">'+starButton()+btn('grid',ic('grid')+'答题卡','light mobile')+'</div></div>';
+ html+=q.t<2?'<h2 class="stem">'+esc(q.q)+'</h2>':'<div class="stem reading">'+paragraphs(q.q)+'</div>';
+ if(q.t===1&&!show)html+='<div class="origin">选择所有符合题意的选项，再提交答案。</div>';
+ html+=q.o.length?(optionHTML(q,show)+(show?feedback(q):'')):written(q,show);
+ root.innerHTML=html+footer(q,show);
+}
+function stats(){
+ let good=0,bad=0,self=0,manualGood=0;
+ for(let i of session.list){let a=session.done[i];if(!a)continue;if(bank[i].t>1){self++;if(a.ok)manualGood++}else if(a.ok)good++;else bad++}
+ let attempted=good+bad,total=session.list.length;
+ return {good,bad,self,manualGood,attempted,completed:attempted+self,total,accuracy:attempted?Math.round(good/attempted*100)+'%':'—'}
+}
+function scoreHTML(){
+ const {good,bad,self,manualGood,completed,total,accuracy}=stats(),sub=session.list.every(i=>bank[i].t>=2);
+ const nums=sub?[[manualGood,'已掌握','good'],[self-manualGood,'需复习','bad'],[total-self,'未自评','']]:[[good,'答对','good'],[bad,'答错','bad'],[accuracy,'正确率','']];
+ return '<div class="row"><h3>'+ic('pie')+'练习进度</h3><span class="fraction"><b>'+completed+'</b> / '+total+'</span></div><div class="progress" role="progressbar" aria-label="已完成" aria-valuenow="'+completed+'" aria-valuemax="'+total+'"><div style="width:'+100*completed/(total||1)+'%"></div></div><div class="stats">'+nums.map(([v,t,c])=>'<div class="stat"><b class="'+c+'">'+v+'</b>'+t+'</div>').join('')+'</div>'+(self&&!sub?'<p class="mini" style="margin-top:12px;text-align:center">已自评 '+self+' 题，正确率仅统计选择题</p>':'')
+}
+function cells(start,end,filter='all'){
+ return session.list.map((id,k)=>{
+  const res=session.done[id],type=res?(res.ok?'right':'wrong'):'none',q=bank[id];
+  if(k<start||k>=end||filter!=='all'&&filter!==type)return '';
+  return btn('jump'+k,String(k+1),'cell '+type+(k===session.pos?' focus':'')+(state.stars.includes(id)?' star':''),'title="'+TYPES[q.t]+'第 '+q.n+' 题" aria-label="序号 '+(k+1)+'，'+TYPES[q.t]+'第 '+q.n+' 题，'+(res?(res.ok?'正确或已掌握':'错误或需复习'):'未答')+'"'+(k===session.pos?' aria-current="true"':''))
+ }).join('')
+}
+const legend='<div class="legend"><span><i class="dot right"></i>正确</span><span><i class="dot wrong"></i>错误</span><span><i class="dot"></i>未答</span></div>';
+function side(){
+ const total=session.list.length,last=Math.ceil(total/PAGE);
+ $('side').hidden=!total;document.querySelector('.layout').classList.toggle('only',!total);
+ if(!total)return;
+ $('side').innerHTML=scoreHTML()+'<div class="divider"></div><div class="row"><h3>'+ic('grid')+'答题卡</h3>'+btn('grid','全部'+ic('expand'),'expand')+'</div>'+
+ '<div class="grid">'+cells(page*PAGE,(page+1)*PAGE)+'</div>'+
+ (last>1?'<div class="pageRow">'+btn('backpage','上一页','page',page===0?'disabled':'')+'<span>'+(page+1)+' / '+last+'</span>'+btn('morepage','下一页','page',page===last-1?'disabled':'')+'</div>':'')+
+ '<div class="bottomrow">'+legend+btn('reset',ic('reset')+'重练','expand')+'</div>'+
+ (state.tab===1?'<p class="muted" style="margin-top:15px">答对后从错题本移出，当前这轮仍可回看。</p>':'')
+}
+function paint(){document.documentElement.classList.toggle('dark',state.opt.dark);document.documentElement.style.setProperty('--size',state.opt.big?1.16:1);nav();
+ $('builder').hidden=!state.setup;document.querySelector('.layout').hidden=!!state.setup;document.body.classList.toggle('in-quiz',!state.setup);
+ if(state.setup)builder();else{toolbar();question();side()}
+ save()}
+function revealScroll(){
+ const el=$('feedback');if(!el)return;
+ const box=el.getBoundingClientRect(),space=innerHeight;
+ if(box.bottom>space-85)window.scrollBy({top:Math.min(box.bottom-space+99,box.top-22),behavior:'instant'})
+}
+function answer(ok,pick=''){
+ const id=current();session.done[id]={ok,pick};delete session.multi[id];toggle(state.wrong,id,!ok);see=false;
+ if(state.tab!==1&&state.sets[1])delete state.sets[1];
+ paint();if(item().t<2)revealScroll();
+ if(item().t>=2)toast(ok?'已标记为掌握':'已加入错题本');
+ if(ok&&state.opt.auto&&item().t<2&&session.pos+1<session.list.length)timeout=setTimeout(()=>go(session.pos+1),900)
+}
+function choose(k){
+ if(!item()?.o[k]||done()||see||read())return;
+ const q=item(),l=LETTERS[perm()[k]];
+ if(q.t===0){selected=l;answer(l===q.a,l)}
+ else{selected=selected.includes(l)?selected.replace(l,''):[...selected,l].sort().join('');session.multi[current()]=selected;question();save()}
+}
+function openModal(type,title,body){
+ clearTimeout(timeout);modal=type;
+ dialog.innerHTML='<div class="row dialoghead"><h2 id="dialog-title">'+title+'</h2>'+btn('close',ic('close'),'square','aria-label="关闭"')+'</div>'+body;
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
+function sheet(){
+ status='all';
+ openModal('grid','答题卡',scoreHTML()+'<div class="divider"></div><div class="row"><div class="flags" id="flags"></div>'+btn('reset',ic('reset')+'重练','expand')+'</div><div class="grid" id="allgrid"></div><div class="bottomrow">'+legend+btn('summary','本轮小结','light')+'</div>');filterGrid();
+ if(session.pos>23)dialog.querySelector('.cell.focus')?.scrollIntoView({block:'center'});
+}
+function filterGrid(){
+ $('flags').innerHTML=[['all','全部'],['none','未答'],['right','正确'],['wrong','错误']].map(([v,label])=>btn('flag'+v,label,v===status?'active':'')).join('');
+ $('allgrid').innerHTML=cells(0,session.list.length,status)||'<p class="muted" style="grid-column:1/-1">还没有这类题目。</p>';
+}
+function typeDialog(){
+ const ids=state.tab===1?Array.from(new Set([...base(),...session.list])):base();
+ openModal('filter','选择题型','<div class="categories">'+[-1,0,1,2,3].map(i=>{
+ const how=ids.filter(id=>i===-1||bank[id].t===i).length;
+ return btn('type'+i,'<span>'+(TYPES[i]||'全部题型')+'</span><small>'+how+' 题</small>','category '+(session.filter===i?'active':''),how?'':'disabled style="opacity:.45"')
+ }).join('')+'</div>')
+}
+function search(){
+ openModal('search','搜索题库','<input type="search" id="keyword" placeholder="输入题干、选项关键词或题目总序号" aria-label="搜索全部 200 题" autocomplete="off"><div class="muted" style="margin-top:12px" id="count"></div><div class="results" id="hits"></div>');hits();$('keyword').focus()
+}
+function hits(){
+ let text=$('keyword').value.trim().toLowerCase(),pool=all.filter(i=>!text||String(i+1)===text||[bank[i].q,...bank[i].o].join(' ').toLowerCase().includes(text));
+ if(/^\d+$/.test(text)&&pool.includes(+text-1))pool=[+text-1,...pool.filter(i=>i!==+text-1)];
+ $('count').textContent=text?'找到 '+pool.length+' 道题':'全部 200 题 · 按作业原顺序排列';
+ $('hits').innerHTML=pool.map(i=>{
+ let q=bank[i],match=[q.q,...q.o].find(s=>s.toLowerCase().includes(text))||q.q,k=match.toLowerCase().indexOf(text),a=Math.max(0,k-19),txt=k>=0&&text?(a?'…':'')+esc(match.slice(a,k))+'<mark>'+esc(match.slice(k,k+text.length))+'</mark>'+esc(match.slice(k+text.length)):esc(match);
+ return btn('find'+i,'<span>'+(i+1)+' · '+TYPES[q.t]+'第 '+q.n+' 题</span><p>'+txt+'</p>','hit')
+ }).join('')||'<p class="muted">试试更短的关键词，例如“剩余价值”。</p>';
+ $('hits').scrollTop=0
+}
+function settings(){
+ const opt=state.opt;
+ const row=(field,title,note='')=>'<div class="toggleline"><div>'+title+'<small>'+note+'</small></div>'+btn('setting'+field,'','switch '+(opt[field]?'on':''),'role="switch" aria-checked="'+!!opt[field]+'" aria-label="'+title+'"')+'</div>';
+ openModal('settings','练习设置',row('auto','答对后自动下一题','选择题答对后停留约 1 秒')+row('shuffle','打乱选项','按当前显示的字母判分，选项内容保持不变')+row('big','放大题目和选项')+row('dark','深色模式')+
+ '<div class="toggleline"><div>离线版<small>含原题和解析，不含本次练习记录</small></div>'+btn('download','下载网页','light')+'</div>'+
+ (state.setup?'':'<div class="toggleline"><div>本轮进度<small>保留错题本和收藏</small></div>'+btn('reset','重新开始','light',item()?'':'disabled')+'</div>')+
+ '<p class="muted" style="margin-top:15px">题目与参考答案来自 2026–2027 学年第一学期学习通作业。选择题解析为辅助讲解。进度、收藏和提纲仅保存在当前浏览器中。</p>');
+}
+function summary(){
+ let s=stats(),n=s.total-s.completed,wrong=s.bad+s.self-s.manualGood;
+ openModal('summary','本轮小结',scoreHTML()+'<div class="divider"></div><p>已完成 '+s.completed+' 题，剩余 '+n+' 题。</p><p class="muted" style="margin-top:9px">'+(s.self?'主观题已掌握 '+s.manualGood+' 题，需复习 '+(s.self-s.manualGood)+' 题。':'')+(wrong?'本轮有 '+wrong+' 道题需要复习。':'')+'</p><div class="modalactions">'+(state.tab===3?btn('setup','重新组卷','action'):btn('reset','重新练习','action'))+(wrong?btn('mistakes','重练错题','action '+(n?'':'solid')):'')+(n?btn('gaps','继续未答题','action solid'):btn('close','回看本轮','action '+(wrong?'':'solid')))+'</div>')
+}
+function confirmReset(){
+ openModal('reset','重新开始本轮练习？','<p>将清除当前列表中 '+session.list.length+' 道题的本轮作答记录。错题本、收藏和主观题提纲会保留。</p><div class="modalactions">'+btn('close','取消','action')+btn('confirm','重新开始','action solid')+'</div>')
+}
+function startMistakes(ids){
+ if(!ids.length)return;
+ state.tab=1;session=state.sets[1]=newSet();session.list=ids.slice();go(0)
+}
+function offline(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([offlineSrc],{type:'text/html;charset=utf-8'}));a.download='Jounialisa_马原刷题.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function act(action){
+ clearTimeout(timeout);const args=action.match(/^([a-z]+)(-?\d+)$/),a=args?args[1]:action,n=args?+args[2]:0;
+ if(builderAction(a,n))return;
+ if(a.startsWith('flag')){status=a.slice(4);filterGrid();return}
+ if(a.startsWith('setting')&&a!=='settings'){
+  let k=a.slice(7);state.opt[k]=!state.opt[k];
+  if(k==='shuffle'){Object.values(state.sets).forEach(s=>s.perms={});prepare()}
+  paint();settings();dialog.querySelector('[data-act="'+a+'"]')?.focus({preventScroll:true});return
+ }
+ if(a==='download'){offline();return}
+ if(dialog.open)dialog.close();
+ switch(a){
+  case 'tab':setTab(n);break;
+  case 'leaveRead':session.mode=session.back===1?1:0;prepare();paint();break;
+  case 'mode':{
+   const old=session.mode;
+   if(n===old&&n!==1)return;
+   if(n===2){session.mode=2;session.back=old;prepare();paint()}
+   else if(old===2&&session.back===n){session.mode=n;prepare();paint()}
+   else{updateList(session.filter,n,old===2,session.list.slice().sort((a,b)=>a-b));go(old===2?session.pos:0);if(n===1)toast('题目顺序已打乱')}
+   break
+  }
+  case 'filter':typeDialog();break;
+  case 'type':{
+   let src=state.tab===1?Array.from(new Set([...base(),...session.list])).sort((a,b)=>a-b):base();
+   if(session.filter===n&&item())break;
+   updateList(n,session.mode,false,src);prepare();paint();topPage();break
+  }
+  case 'star':{
+   let id=current(),want=!state.stars.includes(id);toggle(state.stars,id,want);
+   if(state.tab===2&&!want){session.list.splice(session.pos,1);session.pos=Math.max(0,Math.min(session.pos,session.list.length-1));prepare()}
+   paint();toast(want?'已加入我的收藏':'已取消收藏');break
+  }
+  case 'opt':choose(n);break;
+  case 'submit':if(selected&&item()?.t===1&&!done()&&!see&&!read())answer(selected===item().a,selected);break;
+  case 'prev':go(session.pos-1);break;
+  case 'next':if(session.pos===session.list.length-1)summary();else go(session.pos+1);break;
+  case 'show':see=true;question();revealScroll();break;
+  case 'retry':{
+   const id=current();delete session.done[id];delete session.multi[id];delete session.perms[id];prepare();paint();topPage();break
+  }
+  case 'master':case 'miss':answer(a==='master');break;
+  case 'jump':go(n);break;
+  case 'morepage':page++;side();break;
+  case 'backpage':page--;side();break;
+  case 'grid':sheet();break;
+  case 'settings':settings();break;
+  case 'search':search();break;
+  case 'find':state.setup=false;state.tab=0;session=state.sets[0]??=newSet();updateList(-1,0);go(n);break;
+  case 'summary':summary();break;
+  case 'mistakes':startMistakes(session.list.filter(i=>session.done[i]&&!session.done[i].ok));break;
+  case 'gaps':go(session.list.findIndex(i=>!session.done[i]));break;
+  case 'reset':confirmReset();break;
+  case 'confirm':
+    for(const id of session.list){delete session.done[id];delete session.multi[id];delete session.perms[id]}
+    if(session.mode===1)session.list=shuffled(session.list);go(0);break
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');if(el&&!el.disabled)act(el.dataset.act);
+ if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.closest('#builder'))editConfig(e.target);
+ if(e.target.id==='keyword')hits();
+ if(e.target.id==='draft'){drafts()[current()]=e.target.value;save()}
+});
+document.addEventListener('keydown',e=>{
+ if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,textarea'))return;
+ if(e.key==='/'){e.preventDefault();search();return}if(state.setup||!item())return;
+ let k=LETTERS.indexOf(e.key.toUpperCase());if(k>=0&&e.key.length===1)act('opt'+k);
+ else if(e.key==='ArrowLeft')act('prev');
+ else if(e.key==='ArrowRight')act('next');
+ else if(e.key==='Enter'&&!e.target.closest('button'))act(item().t===1&&selected&&!see&&!done()&&!read()?'submit':'next')
+});
+document.querySelectorAll('[data-ico]').forEach(el=>el.innerHTML=ic(el.dataset.ico));
+try{landscape();let paintTimer;window.addEventListener("resize",()=>{clearTimeout(paintTimer);paintTimer=setTimeout(landscape,160)})}catch{}
+initBuilder();
+setTab(state.tab,true);
+
+</script>
+</body>
+</html>
